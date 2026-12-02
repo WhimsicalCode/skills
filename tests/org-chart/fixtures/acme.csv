@@ -1,76 +1,76 @@
-Employee name,Work email,Job title,Department,Manager,Employment type,Work location,Employment status
-Dev Haddad,dev.haddad@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active
-Ella Ortiz,ella.ortiz@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active
-Lia Moreau,lia.moreau@acme.example,Video Producer,Marketing,Omar Park,Full-time,Remote,Active
-Iris Petrov,iris.petrov@acme.example,Customer Success Manager,Customer Success,Zane Fischer,Full-time,Remote,Active
-Vera Tanaka,vera.tanaka@acme.example,Controller,Finance,Hana Iqbal,Full-time,New York,Active
-Xena Okafor,xena.okafor@acme.example,"Software Engineer, Mobile",Engineering,Jade Petrov,Full-time,Remote,Active
-Jade Mensah,jade.mensah@acme.example,IT Manager,Operations,Alma Moreau,Full-time,Remote,Active
-Faye Mensah,faye.mensah@acme.example,"Sales Manager, EMEA",Sales,Wes Larsen,Full-time,London,Active
-Lia Ortiz,lia.ortiz@acme.example,"Engineering Manager, Payments",Engineering,  IVO OKAFOR ,Full-time,Remote,Active
-Tara Quint,tara.quint@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active
-Cyrus Brennan,cyrus.brennan@acme.example,Senior Accountant,Finance,Vera Tanaka,Full-time,New York,Active
-Pia Novak,pia.novak@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active
-Kofi Quint,kofi.quint@acme.example,"Staff Engineer, Mobile",Engineering,Jade Petrov,Full-time,Remote,Active
-Dina Nakamura,dina.nakamura@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active
-Jade Petrov,jade.petrov@acme.example,"Engineering Manager, Mobile",Engineering,  IVO OKAFOR ,Full-time,Remote,Active
-Gus Haddad,gus.haddad@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active
-Hana Iqbal,hana.iqbal@acme.example,Chief Financial Officer,Finance,Umar Lindqvist,Full-time,New York,Active
-Jade Castillo,jade.castillo@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active
-Yuki Holm,yuki.holm@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active
-Wes Park,wes.park@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active
-Vera Lindqvist,vera.lindqvist@acme.example,Head of People,People,Alma Moreau,Full-time,Remote,Active
-Dev Nakamura,dev.nakamura@acme.example,Chief Technology Officer,Engineering,Umar Lindqvist,Full-time,Remote,Active
-Umar Sato,umar.sato@acme.example,IT Support Specialist,Operations,Jade Mensah,Full-time,Remote,Active
-Hugo Duarte,hugo.duarte@acme.example,FP&A Analyst,Finance,Hana Iqbal,Full-time,New York,Active
-Lia Ibarra,lia.ibarra@acme.example,Brand Designer,Design,Dev Larsen,Contractor,Remote,Active
-Iris Brennan,iris.brennan@acme.example,"Staff Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active
-Faye Nakamura,faye.nakamura@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active
-Dina Abara,dina.abara@acme.example,Head of Data,Data,Dev Nakamura,Full-time,Remote,Active
-Lena Varga,lena.varga@acme.example,Analytics Engineer,Data,Dina Abara,Full-time,Remote,Active
-Omar Rossi,omar.rossi@acme.example,Events Manager,Marketing,Yuki Kowalski,Full-time,Remote,Active
-Jon Fischer,jon.fischer@acme.example,"Senior Software Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active
-Yuki Kowalski,yuki.kowalski@acme.example,VP Marketing,Marketing,Umar Lindqvist,Full-time,Remote,Active
-Dev Larsen,dev.larsen@acme.example,Head of Design,Design,Dev Nakamura,Full-time,Remote,Active
-Omar Park,omar.park@acme.example,Content Lead,Marketing,Yuki Kowalski,Full-time,Remote,Active
-Wes Larsen,wes.larsen@acme.example,Chief Revenue Officer,Sales,Umar Lindqvist,Full-time,London,Active
-Ivo Castillo,ivo.castillo@acme.example,Product Designer,Design,Dev Larsen,Full-time,Remote,Active
-Faye Petrov,faye.petrov@acme.example,Content Writer,Marketing,Omar Park,Full-time,Remote,Active
-Hugo Iqbal,hugo.iqbal@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active
-Zane Quint,zane.quint@acme.example,Executive Assistant,Executive,Umar Lindqvist,Full-time,New York,Active
-Cleo Rossi,cleo.rossi@acme.example,Recruiter,People,Vera Lindqvist,Full-time,Remote,Active
-Nora Iqbal,nora.iqbal@acme.example,Product Designer,Design,Dev Larsen,Full-time,Remote,Active
-Finn Reyes,finn.reyes@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active
-Max Nakamura,max.nakamura@acme.example,Accountant,Finance,Vera Tanaka,Full-time,New York,Active
-Kofi Okafor,kofi.okafor@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active
-Alma Moreau,alma.moreau@acme.example,Chief Operating Officer,Operations,Umar Lindqvist,Full-time,Remote,Active
-Quinn Brennan,quinn.brennan@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,Remote,Terminated
-Kai Weber,kai.weber@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active
-Sam Lindqvist,sam.lindqvist@acme.example,SDR Manager,Sales,Wes Larsen,Full-time,London,Active
-Faye Castillo,faye.castillo@acme.example,Recruiter,People,Vera Lindqvist,Full-time,Remote,Active
-Ella Mensah,ella.mensah@acme.example,"Staff Engineer, Mobile",Engineering,Jade Petrov,Contractor,Remote,Active
-Ella Kowalski,ella.kowalski@acme.example,"Senior Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active
-Otto Quint,otto.quint@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active
-Tara Kowalski,tara.kowalski@acme.example,Data Engineer,Data,Dina Abara,Full-time,Remote,Active
-Omar Ortiz,omar.ortiz@acme.example,"Software Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active
-Xena Mensah,xena.mensah@acme.example,"Engineering Manager, Platform",Engineering,  IVO OKAFOR ,Full-time,Remote,Active
-Lia Novak,lia.novak@acme.example,"Staff Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active
-Ivo Okafor,ivo.okafor@acme.example,VP Engineering,Engineering,Dev Nakamura,Full-time,Remote,Active
-Zane Fischer,zane.fischer@acme.example,Head of Customer Success,Customer Success,Wes Larsen,Full-time,Remote,Active
-Lena Lindqvist,lena.lindqvist@acme.example,Growth Marketer,Marketing,Yuki Kowalski,Full-time,Remote,Active
-Pia Nakamura,pia.nakamura@acme.example,Data Analyst,Data,Dina Abara,Full-time,Remote,Active
-Alma Abara,alma.abara@acme.example,Support Engineer,Customer Success,Zane Fischer,Full-time,Remote,Active
-Rosa Holm,rosa.holm@acme.example,Customer Success Manager,Customer Success,Zane Fischer,Full-time,Remote,Active
-Umar Weber,umar.weber@acme.example,Senior Product Designer,Design,Dev Larsen,Full-time,Remote,Active
-Bo Achebe,bo.achebe@acme.example,Customer Success Manager,Customer Success,Zane Fischer,Full-time,Remote,Active
-Kofi Rossi,kofi.rossi@acme.example,"Sales Manager, Americas",Sales,Wes Larsen,Full-time,New York,Active
-Zane Ibarra,zane.ibarra@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active
-Finn Castillo,finn.castillo@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active
-Jade Reyes,jade.reyes@acme.example,Support Engineer,Customer Success,Zane Fischer,Full-time,Remote,Active
-Kofi Brennan,kofi.brennan@acme.example,"Software Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active
-Ella Bauer,ella.bauer@acme.example,People Partner,People,Vera Lindqvist,Full-time,Remote,Active
-Eli Varga,eli.varga@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active
-Jon Nakamura,jon.nakamura@acme.example,Product Marketing Manager,Marketing,Yuki Kowalski,Full-time,Remote,Active
-Kai Larsen,kai.larsen@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active
-Lena Okafor,lena.okafor@acme.example,"Staff Engineer, Mobile",Engineering,Jade Petrov,Full-time,Remote,Active
-Umar Lindqvist,umar.lindqvist@acme.example,Chief Executive Officer,Executive,,Full-time,New York,Active
+Employee name,Work email,Job title,Department,Manager,Employment type,Work location,Employment status,Photo
+Dev Haddad,dev.haddad@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/dev-haddad.png
+Ella Ortiz,ella.ortiz@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/ella-ortiz.png
+Lia Moreau,lia.moreau@acme.example,Video Producer,Marketing,Omar Park,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/lia-moreau.png
+Iris Petrov,iris.petrov@acme.example,Customer Success Manager,Customer Success,Zane Fischer,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/iris-petrov.png
+Vera Tanaka,vera.tanaka@acme.example,Controller,Finance,Hana Iqbal,Full-time,New York,Active,
+Xena Okafor,xena.okafor@acme.example,"Software Engineer, Mobile",Engineering,Jade Petrov,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/xena-okafor.png
+Jade Mensah,jade.mensah@acme.example,IT Manager,Operations,Alma Moreau,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/jade-mensah.png
+Faye Mensah,faye.mensah@acme.example,"Sales Manager, EMEA",Sales,Wes Larsen,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/faye-mensah.png
+Lia Ortiz,lia.ortiz@acme.example,"Engineering Manager, Payments",Engineering,  IVO OKAFOR ,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/lia-ortiz.png
+Tara Quint,tara.quint@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/tara-quint.png
+Cyrus Brennan,cyrus.brennan@acme.example,Senior Accountant,Finance,Vera Tanaka,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/cyrus-brennan.png
+Pia Novak,pia.novak@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/pia-novak.png
+Kofi Quint,kofi.quint@acme.example,"Staff Engineer, Mobile",Engineering,Jade Petrov,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/kofi-quint.png
+Dina Nakamura,dina.nakamura@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active,
+Jade Petrov,jade.petrov@acme.example,"Engineering Manager, Mobile",Engineering,  IVO OKAFOR ,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/jade-petrov.png
+Gus Haddad,gus.haddad@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/gus-haddad.png
+Hana Iqbal,hana.iqbal@acme.example,Chief Financial Officer,Finance,Umar Lindqvist,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/hana-iqbal.png
+Jade Castillo,jade.castillo@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/jade-castillo.png
+Yuki Holm,yuki.holm@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/yuki-holm.png
+Wes Park,wes.park@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/wes-park.png
+Vera Lindqvist,vera.lindqvist@acme.example,Head of People,People,Alma Moreau,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/vera-lindqvist.png
+Dev Nakamura,dev.nakamura@acme.example,Chief Technology Officer,Engineering,Umar Lindqvist,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/dev-nakamura.png
+Umar Sato,umar.sato@acme.example,IT Support Specialist,Operations,Jade Mensah,Full-time,Remote,Active,
+Hugo Duarte,hugo.duarte@acme.example,FP&A Analyst,Finance,Hana Iqbal,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/hugo-duarte.png
+Lia Ibarra,lia.ibarra@acme.example,Brand Designer,Design,Dev Larsen,Contractor,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/lia-ibarra.png
+Iris Brennan,iris.brennan@acme.example,"Staff Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/iris-brennan.png
+Faye Nakamura,faye.nakamura@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/faye-nakamura.png
+Dina Abara,dina.abara@acme.example,Head of Data,Data,Dev Nakamura,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/dina-abara.png
+Lena Varga,lena.varga@acme.example,Analytics Engineer,Data,Dina Abara,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/lena-varga.png
+Omar Rossi,omar.rossi@acme.example,Events Manager,Marketing,Yuki Kowalski,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/omar-rossi.png
+Jon Fischer,jon.fischer@acme.example,"Senior Software Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/jon-fischer.png
+Yuki Kowalski,yuki.kowalski@acme.example,VP Marketing,Marketing,Umar Lindqvist,Full-time,Remote,Active,
+Dev Larsen,dev.larsen@acme.example,Head of Design,Design,Dev Nakamura,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/dev-larsen.png
+Omar Park,omar.park@acme.example,Content Lead,Marketing,Yuki Kowalski,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/omar-park.png
+Wes Larsen,wes.larsen@acme.example,Chief Revenue Officer,Sales,Umar Lindqvist,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/wes-larsen.png
+Ivo Castillo,ivo.castillo@acme.example,Product Designer,Design,Dev Larsen,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/ivo-castillo.png
+Faye Petrov,faye.petrov@acme.example,Content Writer,Marketing,Omar Park,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/faye-petrov.png
+Hugo Iqbal,hugo.iqbal@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/hugo-iqbal.png
+Zane Quint,zane.quint@acme.example,Executive Assistant,Executive,Umar Lindqvist,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/zane-quint.png
+Cleo Rossi,cleo.rossi@acme.example,Recruiter,People,Vera Lindqvist,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/cleo-rossi.png
+Nora Iqbal,nora.iqbal@acme.example,Product Designer,Design,Dev Larsen,Full-time,Remote,Active,
+Finn Reyes,finn.reyes@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/finn-reyes.png
+Max Nakamura,max.nakamura@acme.example,Accountant,Finance,Vera Tanaka,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/max-nakamura.png
+Kofi Okafor,kofi.okafor@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/kofi-okafor.png
+Alma Moreau,alma.moreau@acme.example,Chief Operating Officer,Operations,Umar Lindqvist,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/alma-moreau.png
+Quinn Brennan,quinn.brennan@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,Remote,Terminated,
+Kai Weber,kai.weber@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/kai-weber.png
+Sam Lindqvist,sam.lindqvist@acme.example,SDR Manager,Sales,Wes Larsen,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/sam-lindqvist.png
+Faye Castillo,faye.castillo@acme.example,Recruiter,People,Vera Lindqvist,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/faye-castillo.png
+Ella Mensah,ella.mensah@acme.example,"Staff Engineer, Mobile",Engineering,Jade Petrov,Contractor,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/ella-mensah.png
+Ella Kowalski,ella.kowalski@acme.example,"Senior Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active,
+Otto Quint,otto.quint@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/otto-quint.png
+Tara Kowalski,tara.kowalski@acme.example,Data Engineer,Data,Dina Abara,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/tara-kowalski.png
+Omar Ortiz,omar.ortiz@acme.example,"Software Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/omar-ortiz.png
+Xena Mensah,xena.mensah@acme.example,"Engineering Manager, Platform",Engineering,  IVO OKAFOR ,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/xena-mensah.png
+Lia Novak,lia.novak@acme.example,"Staff Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/lia-novak.png
+Ivo Okafor,ivo.okafor@acme.example,VP Engineering,Engineering,Dev Nakamura,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/ivo-okafor.png
+Zane Fischer,zane.fischer@acme.example,Head of Customer Success,Customer Success,Wes Larsen,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/zane-fischer.png
+Lena Lindqvist,lena.lindqvist@acme.example,Growth Marketer,Marketing,Yuki Kowalski,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/lena-lindqvist.png
+Pia Nakamura,pia.nakamura@acme.example,Data Analyst,Data,Dina Abara,Full-time,Remote,Active,
+Alma Abara,alma.abara@acme.example,Support Engineer,Customer Success,Zane Fischer,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/alma-abara.png
+Rosa Holm,rosa.holm@acme.example,Customer Success Manager,Customer Success,Zane Fischer,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/rosa-holm.png
+Umar Weber,umar.weber@acme.example,Senior Product Designer,Design,Dev Larsen,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/umar-weber.png
+Bo Achebe,bo.achebe@acme.example,Customer Success Manager,Customer Success,Zane Fischer,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/bo-achebe.png
+Kofi Rossi,kofi.rossi@acme.example,"Sales Manager, Americas",Sales,Wes Larsen,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/kofi-rossi.png
+Zane Ibarra,zane.ibarra@acme.example,Sales Development Representative,Sales,Sam Lindqvist,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/zane-ibarra.png
+Finn Castillo,finn.castillo@acme.example,"Software Engineer, Platform",Engineering,Xena Mensah,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/finn-castillo.png
+Jade Reyes,jade.reyes@acme.example,Support Engineer,Customer Success,Zane Fischer,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/jade-reyes.png
+Kofi Brennan,kofi.brennan@acme.example,"Software Engineer, Payments",Engineering,Lia Ortiz,Full-time,Remote,Active,
+Ella Bauer,ella.bauer@acme.example,People Partner,People,Vera Lindqvist,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/ella-bauer.png
+Eli Varga,eli.varga@acme.example,"Account Executive, EMEA",Sales,Faye Mensah,Full-time,London,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/eli-varga.png
+Jon Nakamura,jon.nakamura@acme.example,Product Marketing Manager,Marketing,Yuki Kowalski,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/jon-nakamura.png
+Kai Larsen,kai.larsen@acme.example,"Account Executive, Americas",Sales,Kofi Rossi,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/kai-larsen.png
+Lena Okafor,lena.okafor@acme.example,"Staff Engineer, Mobile",Engineering,Jade Petrov,Full-time,Remote,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/lena-okafor.png
+Umar Lindqvist,umar.lindqvist@acme.example,Chief Executive Officer,Executive,,Full-time,New York,Active,https://raw.githubusercontent.com/WhimsicalCode/skills/main/docs/examples/org-chart/avatars/umar-lindqvist.png

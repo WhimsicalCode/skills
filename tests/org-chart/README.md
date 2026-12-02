@@ -10,7 +10,9 @@ skills/org-chart/
   scripts/
     orgchart.py             import (CSV and the columns the agent picked), check, layout
 tests/org-chart/            tests for the script, offline
-  fixtures/acme.csv         a fictional HR export: 74 people, one who left, a manager typed in capitals
+  fixtures/acme.csv         a fictional HR export: 74 people, one who left, a manager typed in capitals,
+                            and a photo for most, from docs/examples/org-chart/avatars
+  make_avatars.cjs          draws those avatars with Boring Avatars (MIT), on your machine
 ```
 
 From the repository root:

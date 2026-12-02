@@ -345,3 +345,12 @@ def test_import_reads_a_photo_column(tmp_path):
     doc, _ = orgchart.import_people(path, {"name": ["Name"], "manager": "Manager", "photo": "Photo"})
     assert doc["people"]["ada-park"]["photo"] == "https://photos.example/ada.png"
     assert "photo" not in doc["people"]["ben-ortiz"]
+
+
+def test_the_acme_export_has_a_photo_for_most_people_and_each_is_in_the_repo():
+    cols = dict(ACME_COLUMNS, photo="Photo")
+    doc, _ = orgchart.import_people(FIXTURES / "acme.csv", cols, ["Employment status=Active"])
+    photos = [p["photo"] for p in doc["people"].values() if "photo" in p]
+    assert 60 < len(photos) < len(doc["people"])          # a few left without, to show their initials
+    avatars = FIXTURES.parents[2] / "docs" / "examples" / "org-chart" / "avatars"
+    assert all((avatars / url.rsplit("/", 1)[1]).is_file() for url in photos)
