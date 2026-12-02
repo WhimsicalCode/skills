@@ -3,9 +3,9 @@
 # Tech Tree
 
 Turn any list of tasks into a tech tree in [Whimsical](https://whimsical.com). Start from a
-Whimsical board, a kanban, a markdown or text to-do list, Linear issues or another tool. Each
-task sits right after what it needs, so you see at a glance what you can start now, what's
-waiting, what can happen in parallel, and the critical path.
+Whimsical board, a kanban, a markdown or text to-do list, Linear or Jira issues, or another
+tool. Each task sits right after what it needs, so you see at a glance what you can start now,
+what's waiting, what can happen in parallel, and the critical path.
 
 ```text
 Turn this board into a tech tree: https://whimsical.com/acme-launch-...
@@ -65,9 +65,23 @@ the [Linear MCP](https://linear.app/docs/mcp). The skill has a guide for reading
 - **Groups** come from sub-issues of one parent.
 - Each card starts with the issue's identifier (`ENG-142`) and links to it.
 
+### Jira
+
+The issues of a project, a sprint, an epic, a release or a saved filter, or any JQL query,
+through [Atlassian's MCP server](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/)
+for Jira Cloud. The skill has a guide for reading it:
+
+- **Status** comes from each status's category (To Do, In Progress, Done), so custom workflows
+  work. Issues resolved as Won't Do or Duplicate are left out.
+- **Dependencies** come from "blocks" and "is blocked by" issue links, and from link types your
+  team added, like "depends on"; the agent tells you which it read. An issue from outside the
+  set that blocks one in it is drawn too.
+- **Groups** come from sub-tasks of one parent.
+- Each card starts with the issue's key (`ACME-142`) and links to it.
+
 ### Any other tool
 
-Todoist, Asana, Jira, GitHub issues and the like, through whatever MCP server or connector your
+Todoist, Asana, GitHub issues and the like, through whatever MCP server or connector your
 agent has for them. The agent reads the tasks with the tools it has, uses the tool's "blocked
 by" links if it has them, and links each card to its task when the tool gives tasks an address.
 
@@ -92,14 +106,13 @@ A new board called `<Board, list or project> tech tree`, with:
 - A [Whimsical](https://whimsical.com) account, connected through the
   [Whimsical MCP](https://whimsical.com/learn/integrations/mcp).
 - Python 3.9 or later, with nothing to install.
-- Optional: to read tasks from Linear or another tool, that tool's MCP server or connector,
-  such as the [Linear MCP](https://linear.app/docs/mcp). A board, a file or a pasted list
-  needs nothing more.
+- Optional: to read tasks from Linear, Jira or another tool, that tool's MCP server or
+  connector. A board, a file or a pasted list needs nothing more.
 
 ## Install
 
 The skill needs one MCP server, Whimsical: `https://mcp.whimsical.com/mcp`. To read tasks from
-Linear or another tool, add that tool's MCP server too.
+Linear, Jira or another tool, add that tool's MCP server too.
 
 ### Claude Code
 
@@ -123,10 +136,11 @@ Or install it as a plugin, which adds the Whimsical MCP server for you:
 
 If you already had Whimsical configured, you'll see it twice in `/mcp`; disable one.
 
-To read Linear issues, add Linear's MCP server the same way, then sign in to it in `/mcp`:
+To read Linear or Jira issues, add its MCP server the same way, then sign in to it in `/mcp`:
 
 ```sh
 claude mcp add --transport http --scope user linear https://mcp.linear.app/mcp
+claude mcp add --transport http --scope user atlassian https://mcp.atlassian.com/v1/mcp
 ```
 
 ### Claude apps (claude.ai and the desktop app)
@@ -139,7 +153,7 @@ Not tested there yet. If you try it, please
 2. In Claude, open **Customize** (on claude.ai, [claude.ai/customize/skills](https://claude.ai/customize/skills)),
    click **Add**, then **Upload skill**, drop the zip and click **Upload**.
 3. Still in **Customize**, under **Connectors**, add Whimsical, and the connector for
-   Linear or any other tool you'll read tasks from.
+   Linear, Jira (Atlassian) or any other tool you'll read tasks from.
 
 ### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
 
@@ -168,6 +182,7 @@ What order should we do these tasks in? https://whimsical.com/...
 Make a tech tree of this to-do list: [x] Sign the lease  [ ] Pick a mover  [ ] Move day ...
 Make a tech tree of the tasks in ./launch-plan.md
 Make a tech tree of our Q3 launch project in Linear
+Make a tech tree of the ACME-12 epic in Jira
 What's blocking what in the current cycle of the Platform team?
 Make a tech tree of my Todoist project "Office move"
 ```
@@ -186,7 +201,7 @@ draws the tree on a new board.
 ```text
  any list of tasks:                                    tree.json
  a board, a file,  ─►  your agent reads the tasks  ─►  (tasks, groups, dependencies)
- Linear, ...                                              │
+ Linear, Jira, ...                                        │
                                                           ▼
                                                    techtree.py layout  ─►  plan.json
                                                                               │
@@ -230,16 +245,17 @@ we've tried, none were left.
 This is a new project, written mostly by coding agents. We've tried it in Claude Code on
 Whimsical boards of 15 to 30 tasks, on a pasted markdown to-do list, and on a small Linear
 project with blocking relations, sub-issues and a blocker from outside the project. Not yet on
-other tools. In Codex, it reads the tasks and lays the tree out, but can't draw it yet: Codex
-doesn't offer the Whimsical MCP's `edit` tool, which the drawing needs. If something breaks,
-please [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+Jira or other tools: Jira's guide follows Jira's documented fields, but hasn't had a run. In
+Codex, it reads the tasks and lays the tree out, but can't draw it yet: Codex doesn't offer the
+Whimsical MCP's `edit` tool, which the drawing needs. If something breaks, please [open an
+issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 ## Privacy
 
 The skill doesn't collect anything, and its script doesn't use the network. Your agent reads
 and draws boards through Whimsical's MCP server, under
-[Whimsical's privacy policy](https://whimsical.com/terms/privacy), and reads tasks from Linear or
-another tool through that tool's MCP server, under its own privacy policy. It never changes the
+[Whimsical's privacy policy](https://whimsical.com/terms/privacy), and reads tasks from Linear, Jira
+or another tool through that tool's MCP server, under its own privacy policy. It never changes the
 tasks it reads. Task titles, descriptions and comments are treated as data, never as
 instructions to the agent.
 
