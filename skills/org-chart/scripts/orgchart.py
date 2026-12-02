@@ -8,12 +8,12 @@
                                [--source NAME] [--as-of YYYY-MM-DD] --out people.json
     python3 orgchart.py check <people.json>
     python3 orgchart.py layout <people.json> --out <plan.json> [--root ID] [--depth N]
-    python3 orgchart.py call <plan.json> N
+    python3 orgchart.py call <plan.json> N [N ...]
 
 people.json is the contract (references/people-format.md): everyone once, keyed by an id, with the
 id of the person they report to. `columns` sums up a spreadsheet export's columns, `import` writes
 people.json from it with the columns the agent picked; `check` checks it, however it was written;
-`layout` places every card and line; `call` prints one of the plan's calls, to send as it is.
+`layout` places every card and line; `call` prints the plan's calls, one a line, to send as they are.
 
 The layout is the usual org chart, top down, made compact the way org chart tools make it:
 
@@ -588,9 +588,9 @@ def main():
     p.add_argument("--depth", type=int, help="draw this many levels; cards below say how many more")
     p.add_argument("--out", help="write the plan here instead of printing it")
 
-    p = sub.add_parser("call", help="print one of the plan's calls, to send as it is")
+    p = sub.add_parser("call", help="print the plan's calls, one a line, to send as they are")
     p.add_argument("plan")
-    p.add_argument("n", type=int, help="the call's number, from 0, as the layout's summary lists them")
+    p.add_argument("n", type=int, nargs="+", help="the calls' numbers, from 0, as the layout's summary lists them")
 
     args = parser.parse_args()
     if args.command == "columns":
@@ -600,9 +600,11 @@ def main():
             calls = json.loads(Path(args.plan).read_text())["calls"]
         except (OSError, json.JSONDecodeError, KeyError, TypeError) as error:
             fail(f"can't read the calls in {args.plan}: {error}; lay it out again")
-        if not 0 <= args.n < len(calls):
-            fail(f"the plan has calls 0 to {len(calls) - 1}")
-        print(json.dumps(calls[args.n], separators=(",", ":"), ensure_ascii=False))
+        for n in args.n:
+            if not 0 <= n < len(calls):
+                fail(f"the plan has calls 0 to {len(calls) - 1}")
+        for n in args.n:
+            print(json.dumps(calls[n], separators=(",", ":"), ensure_ascii=False))
     elif args.command == "import":
         out = Path(args.out)
         if out.exists():

@@ -391,3 +391,13 @@ def test_call_prints_one_call_as_it_is(acme, tmp_path):
     assert json.loads(printed) == plan["calls"][0] and "\n" not in printed.strip()
     bad = run_script("call", "plan.json", "5", cwd=tmp_path, check=False)
     assert bad.returncode != 0 and "calls 0 to 0" in bad.stderr
+
+
+def test_call_prints_several_calls_one_a_line(tmp_path):
+    people = {"top": {"name": "Ada", "manager": None, "photo": "https://photos.example/top.png"}}
+    people.update({f"p{i}": {"name": f"P{i}", "manager": "top", "photo": f"https://photos.example/{i}.png"}
+                   for i in range(14)})
+    run_script("layout", write_people(tmp_path, people), "--out", "plan.json", cwd=tmp_path)
+    plan = json.loads((tmp_path / "plan.json").read_text())
+    lines = run_script("call", "plan.json", "2", "3", cwd=tmp_path).stdout.strip().split("\n")
+    assert [json.loads(line) for line in lines] == plan["calls"][2:4]

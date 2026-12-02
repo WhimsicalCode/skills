@@ -18,7 +18,9 @@ required.
 export with the columns you pick, checking `people.json`, and placing every card and line. It
 never calls Whimsical or any other tool; you send its calls as they are. Run every command from
 the folder you were started in; the working files go in `org-charts/<name>/` there, where
-`<name>` is a short name for the company or team (`acme`).
+`<name>` is a short name for the company or team (`acme`). Run each command on its own, as
+written here, with the skill's folder spelled out: no shell variables, loops or pipes, which
+the user would be asked to approve.
 
 ## Step 1: Find the people
 
@@ -129,11 +131,11 @@ board) and `fetch` (reads a board, as text or as an image).
    `operations` set to the call's operations as they are in `plan.json`: don't change
    coordinates, colours, anchors or ids. The layout's summary lists the calls: first the chart
    (the ids in it, `temp_id`, are names for that call; the lines refer to them), then, with
-   photos, the circles with people's initials and the photos over them, 10 a call. To get one
-   call's operations on their own:
+   photos, the circles with people's initials and the photos over them, 10 a call. To get the
+   calls' operations on their own, one call a line (give one number, or several):
 
    ```bash
-   python3 <this skill's folder>/scripts/orgchart.py call org-charts/<name>/plan.json <number>
+   python3 <this skill's folder>/scripts/orgchart.py call org-charts/<name>/plan.json <number> [<number> ...]
    ```
 
    Each call is all or nothing:
@@ -141,9 +143,10 @@ board) and `fetch` (reads a board, as text or as an image).
    - **A photo that can't be fetched** (an error naming a URL or the server's answer): send that
      call's photos one per call, and leave out the ones that fail. Their initials show instead.
      List those people in your report.
-3. Check the board. Count what's on it with `fetch`, once for each kind in the summary's
-   `expect` (`select_kinds: ["shape"]`, then `text`, `connector`, `attachment`, each with
-   `limit: 1`: the reply's first line gives the total), and compare with `expect`. Fewer
+3. Check the board, without reading the replies to `edit_board`: they can be very long. Count
+   what's on it with `fetch`, once for each kind in the summary's `expect` (`select_kinds:
+   ["shape"]`, then `text`, `connector`, `attachment`, each with `limit: 1`: the reply's first
+   line gives the total), and compare with `expect`. Fewer
    photos than expected are the ones that couldn't be fetched; anything else missing, or more
    than expected, is a call that partly succeeded or went twice: say so, and don't send calls
    again before you've counted. Then look at it: `fetch` with `image: true`, for the key above
