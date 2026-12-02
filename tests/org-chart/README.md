@@ -8,7 +8,7 @@ skills/org-chart/
   references/
     people-format.md        people.json, the contract every source is read into
   scripts/
-    orgchart.py             import (CSV and the columns the agent picked), check, layout
+    orgchart.py             columns, import (a CSV with the columns the agent picked), check, layout, call
 tests/org-chart/            tests for the script, offline
   fixtures/acme.csv         a fictional HR export: 74 people, one who left, a manager typed in capitals,
                             and a photo for most, from docs/examples/org-chart/avatars

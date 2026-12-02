@@ -148,7 +148,7 @@ def acme(tmp_path):
 
 
 def cards(plan, people):
-    return {op["temp_id"]: op for op in plan["ops"] if op.get("type") == "shape" and op["temp_id"] in people}
+    return {op["temp_id"]: op for op in plan["calls"][0] if op.get("type") == "shape" and op["temp_id"] in people}
 
 
 def overlap(a, b):
@@ -163,12 +163,12 @@ def test_everyone_gets_one_card_and_no_two_overlap(acme):
     assert set(placed) == set(people)
     boxes = list(placed.values())
     assert not [(a["temp_id"], b["temp_id"]) for i, a in enumerate(boxes) for b in boxes[i + 1:] if overlap(a, b)]
-    assert plan["summary"]["people"] == 74 and plan["summary"]["ops"] == len(plan["ops"]) <= orgchart.MAX_OPS
+    assert plan["summary"]["people"] == 74 and len(plan["calls"]) == 1 and len(plan["calls"][0]) <= orgchart.MAX_OPS
 
 
 def test_one_line_from_each_manager_to_each_report(acme):
     people = json.loads(acme.read_text())["people"]
-    lines = [(op["from_id"], op["to_id"]) for op in orgchart.layout(acme)["ops"] if op.get("type") == "conn"]
+    lines = [(op["from_id"], op["to_id"]) for op in orgchart.layout(acme)["calls"][0] if op.get("type") == "conn"]
     assert sorted(lines) == sorted((p["manager"], pid) for pid, p in people.items() if p["manager"])
 
 
@@ -176,7 +176,7 @@ def test_reports_stand_below_their_manager_and_a_column_right_of_it(acme):
     people = json.loads(acme.read_text())["people"]
     plan = orgchart.layout(acme)
     placed = cards(plan, people)
-    for op in plan["ops"]:
+    for op in plan["calls"][0]:
         if op.get("type") != "conn":
             continue
         boss, report = placed[op["from_id"]], placed[op["to_id"]]
@@ -222,16 +222,16 @@ def test_contractors_are_dashed_and_open_roles_empty(tmp_path):
         "c": {"name": "Open role", "title": "Staff Engineer", "manager": "a", "department": "Eng", "vacant": True},
     })
     plan = orgchart.layout(path)
-    placed = {op["temp_id"]: op for op in plan["ops"] if op.get("temp_id") in ("a", "b", "c")}
+    placed = {op["temp_id"]: op for op in plan["calls"][0] if op.get("temp_id") in ("a", "b", "c")}
     assert (placed["a"]["color"], placed["a"]["deco"]) == ("blue", "fill")
     assert (placed["b"]["color"], placed["b"]["deco"]) == ("blue", "dashes")
     assert (placed["c"]["color"], placed["c"]["deco"]) == ("none", "dashes")
-    labels = [op["text"] for op in plan["ops"] if op.get("temp_id", "").endswith("-label")]
+    labels = [op["text"] for op in plan["calls"][0] if op.get("temp_id", "").endswith("-label")]
     assert labels == ["Eng", "Contractor", "Open role"]
 
 
 def test_the_key_credits_the_source(acme):
-    title = orgchart.layout(acme)["ops"][0]
+    title = orgchart.layout(acme)["calls"][0][0]
     assert title["text"] == "From Acme HR export · as of 2026-12-02 · 74 people"
 
 
@@ -240,7 +240,7 @@ def test_departments_past_the_palette_share_other(tmp_path):
     for i in range(1, 10):
         people[f"p{i}"] = {"name": f"P{i}", "manager": "top", "department": f"D{i}"}
     plan = orgchart.layout(write_people(tmp_path, people))
-    labels = [op["text"] for op in plan["ops"] if op.get("temp_id", "").endswith("-label")]
+    labels = [op["text"] for op in plan["calls"][0] if op.get("temp_id", "").endswith("-label")]
     assert len(labels) == len(orgchart.PALETTE) + 1 and labels[-1] == "Other"
 
 
@@ -255,7 +255,7 @@ def test_a_chart_too_big_for_one_call_says_what_to_do(tmp_path):
 def test_the_command_line_writes_the_plan(acme, tmp_path):
     result = run_script("layout", acme, "--depth", "3", "--out", "plan.json", cwd=tmp_path)
     assert json.loads(result.stdout)["people"] == 22
-    assert len(json.loads((tmp_path / "plan.json").read_text())["ops"]) > 22
+    assert len(json.loads((tmp_path / "plan.json").read_text())["calls"][0]) > 22
 
 
 def test_the_command_line_makes_the_folders_it_writes_to(tmp_path):
@@ -271,7 +271,7 @@ def test_no_date_unless_one_is_given(tmp_path):
     assert doc["source"] == {"name": "export.csv"}
     path = tmp_path / "people.json"
     path.write_text(json.dumps(doc))
-    assert orgchart.layout(path)["ops"][0]["text"] == "From export.csv · 1 person"
+    assert orgchart.layout(path)["calls"][0][0]["text"] == "From export.csv · 1 person"
 
 
 # ---------------------------------------------------------------- photos
@@ -291,14 +291,14 @@ def photo_people(tmp_path, photos=("a", "b")):
 
 def test_without_photos_nothing_changes(tmp_path):
     plan = orgchart.layout(photo_people(tmp_path, photos=()))
-    assert plan["photos"] == []
-    assert all(op.get("type") != "image" and op.get("deco") != "outline" for op in plan["ops"])
+    assert len(plan["calls"]) == 1
+    assert all(op.get("type") != "image" and op.get("deco") != "outline" for op in plan["calls"][0])
 
 
 def test_with_photos_every_card_has_its_text_beside_the_photo(tmp_path):
     plan = orgchart.layout(photo_people(tmp_path))
-    cards = {op["temp_id"]: op for op in plan["ops"] if op.get("type") == "shape" and op["temp_id"] in "abcd"}
-    texts = {op["temp_id"]: op for op in plan["ops"] if op.get("temp_id", "").endswith("-text")}
+    cards = {op["temp_id"]: op for op in plan["calls"][0] if op.get("type") == "shape" and op["temp_id"] in "abcd"}
+    texts = {op["temp_id"]: op for op in plan["calls"][0] if op.get("temp_id", "").endswith("-text")}
     assert set(texts) == {"a-text", "b-text", "c-text", "d-text"}
     for pid, card in cards.items():
         assert card["text"] == "" and card["height"] == orgchart.PHOTO_CARD_H
@@ -311,13 +311,15 @@ def test_with_photos_every_card_has_its_text_beside_the_photo(tmp_path):
 
 def test_every_card_gets_initials_under_its_photo(tmp_path):
     plan = orgchart.layout(photo_people(tmp_path))
-    circles, *photo_calls = plan["photos"]
+    chart, circles, *photo_calls = plan["calls"]
     assert sorted(op["text"] for op in circles) == ["", "AP", "BO", "CS"]       # an open role's is empty
     images = [op for call in photo_calls for op in call]
     assert [op["url"] for op in images] == ["https://photos.example/a.png", "https://photos.example/b.png"]
     by_place = {(op["x"], op["y"]) for op in circles}
     assert all((op["x"], op["y"]) in by_place and op["width"] == orgchart.PHOTO for op in images)
-    assert plan["summary"]["photos"] == 2 and plan["summary"]["photo_calls"] == 2
+    assert plan["summary"]["expect"]["attachment"] == 2 and len(plan["calls"]) == 3
+    assert [c.split(",")[0] for c in plan["summary"]["calls"]] == \
+        ["0: the chart: key", "1: initials circles", "2: photos"]
 
 
 def test_photos_go_ten_a_call(tmp_path):
@@ -325,8 +327,8 @@ def test_photos_go_ten_a_call(tmp_path):
     people.update({f"p{i}": {"name": f"P{i}", "manager": "top", "photo": f"https://photos.example/{i}.png"}
                    for i in range(24)})
     plan = orgchart.layout(write_people(tmp_path, people))
-    assert [len(c) for c in plan["photos"]] == [25, 10, 10, 5]
-    assert all(op["type"] == "image" for call in plan["photos"][1:] for op in call)
+    assert [len(c) for c in plan["calls"][1:]] == [25, 10, 10, 5]
+    assert all(op["type"] == "image" for call in plan["calls"][2:] for op in call)
 
 
 def test_a_photo_must_be_an_https_address(tmp_path):
@@ -354,3 +356,38 @@ def test_the_acme_export_has_a_photo_for_most_people_and_each_is_in_the_repo():
     assert 60 < len(photos) < len(doc["people"])          # a few left without, to show their initials
     avatars = FIXTURES.parents[2] / "docs" / "examples" / "org-chart" / "avatars"
     assert all((avatars / url.rsplit("/", 1)[1]).is_file() for url in photos)
+
+
+# ---------------------------------------------------------------- columns, calls and counts
+
+
+def test_columns_shows_few_values_and_hides_many(tmp_path):
+    path = write_csv(tmp_path, "Name,Status,Salary\nAda Park,Active,100\nBen Ortiz,Active,90\nCleo Sato,Left,80\n")
+    cols = orgchart.columns(path)["columns"]
+    assert cols["Status"] == {"filled": 3, "values": {"Active": 2, "Left": 1}}
+    assert orgchart.columns(FIXTURES / "acme.csv")["columns"]["Employee name"] == {"filled": 75, "different": 75}
+    assert "values" not in orgchart.columns(FIXTURES / "acme.csv")["columns"]["Work email"]
+
+
+def test_the_expected_counts_match_the_calls(acme):
+    doc = json.loads(acme.read_text())
+    for pid, p in doc["people"].items():
+        if len(pid) % 3:
+            p["photo"] = f"https://photos.example/{len(pid)}.png"
+    acme.write_text(json.dumps(doc))
+    plan = orgchart.layout(acme)
+    ops = [op for call in plan["calls"] for op in call]
+    expect = plan["summary"]["expect"]
+    assert expect["connector"] == 73 == sum(op.get("type") == "conn" for op in ops)
+    assert expect["attachment"] == sum(1 for p in doc["people"].values() if p.get("photo"))
+    assert expect["shape"] == sum(op.get("type") == "shape" for op in ops)
+    assert expect["text"] == sum(op.get("type") == "text" for op in ops)
+
+
+def test_call_prints_one_call_as_it_is(acme, tmp_path):
+    run_script("layout", acme, "--out", "plan.json", cwd=tmp_path)
+    plan = json.loads((tmp_path / "plan.json").read_text())
+    printed = run_script("call", "plan.json", "0", cwd=tmp_path).stdout
+    assert json.loads(printed) == plan["calls"][0] and "\n" not in printed.strip()
+    bad = run_script("call", "plan.json", "5", cwd=tmp_path, check=False)
+    assert bad.returncode != 0 and "calls 0 to 0" in bad.stderr

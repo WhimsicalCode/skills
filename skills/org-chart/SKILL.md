@@ -45,7 +45,15 @@ them, and the script refuses any it doesn't know.
 
 ## Step 2: Write people.json
 
-**From a CSV**: read its header and first few rows (not the whole file), and pick the columns:
+**From a CSV**: sum up its columns:
+
+```bash
+python3 <this skill's folder>/scripts/orgchart.py columns <export.csv>
+```
+
+It gives each column's name, how many rows fill it, and the values of columns that have few
+(a status, a department, an employment type). If a column's name doesn't say what it holds,
+read a few rows. Then pick the columns:
 
 - the person's name (one column, or first and last name columns);
 - their manager: the manager's id (email, employee id) is best, else their name;
@@ -117,22 +125,29 @@ board) and `fetch` (reads a board, as text or as an image).
 1. Create the board: `create_file`, `type: "board"`, titled `<company or team> org chart`, in
    the user's Private section unless they say where. An org chart is sensitive: don't put it in
    a shared folder unless the user asks.
-2. Call `edit_board` with the new board's id and `operations` set to the `ops` list from
-   `plan.json`, all of it, in one call, as it is: don't change coordinates, colours, anchors or
-   ids. The ids in it (`temp_id`) are names for the call; the lines refer to them, so they must
-   all go in the same call.
-3. If the plan's `photos` list isn't empty, send each call in it, in order, with `edit_board`
-   on the same board: first the circles with people's initials, then the photos over them, 10
-   a call. These calls are all or nothing:
+2. Send the plan's `calls` in order, each as one `edit_board` call on the new board, with
+   `operations` set to the call's operations as they are in `plan.json`: don't change
+   coordinates, colours, anchors or ids. The layout's summary lists the calls: first the chart
+   (the ids in it, `temp_id`, are names for that call; the lines refer to them), then, with
+   photos, the circles with people's initials and the photos over them, 10 a call. To get one
+   call's operations on their own:
+
+   ```bash
+   python3 <this skill's folder>/scripts/orgchart.py call org-charts/<name>/plan.json <number>
+   ```
+
+   Each call is all or nothing:
    - **"Rate limited. Retry after N seconds"**: wait that long, then send the same call again.
    - **A photo that can't be fetched** (an error naming a URL or the server's answer): send that
      call's photos one per call, and leave out the ones that fail. Their initials show instead.
      List those people in your report.
-4. Check the board: `fetch` with `image: true`. A big chart makes a small picture, so check that
-   it's all there, the key above the top left, and that the reply to the first `edit_board`
-   created as many objects as the plan has operations, less one for the key's `group`. If a
-   call failed or something's missing, `fetch` before trying again: a call can partly succeed,
-   and repeating it draws things twice.
+3. Check the board. Count what's on it with `fetch`, once for each kind in the summary's
+   `expect` (`select_kinds: ["shape"]`, then `text`, `connector`, `attachment`, each with
+   `limit: 1`: the reply's first line gives the total), and compare with `expect`. Fewer
+   photos than expected are the ones that couldn't be fetched; anything else missing, or more
+   than expected, is a call that partly succeeded or went twice: say so, and don't send calls
+   again before you've counted. Then look at it: `fetch` with `image: true`, for the key above
+   the top left and the chart under it.
 
 ## Step 5: Report
 

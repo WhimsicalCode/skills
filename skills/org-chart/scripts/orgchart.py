@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
 """Turn a list of people into an org chart for a Whimsical board.
 
+    python3 orgchart.py columns <export.csv>
     python3 orgchart.py import <export.csv> --name COL [COL] --manager COL [--id COL] [--title COL]
                                [--department COL] [--location COL] [--type COL] [--photo COL]
                                [--only COL=VALUE]
                                [--source NAME] [--as-of YYYY-MM-DD] --out people.json
     python3 orgchart.py check <people.json>
     python3 orgchart.py layout <people.json> --out <plan.json> [--root ID] [--depth N]
+    python3 orgchart.py call <plan.json> N
 
 people.json is the contract (references/people-format.md): everyone once, keyed by an id, with the
-id of the person they report to. `import` writes it from a spreadsheet export, with the columns
-the agent picked; `check` checks it, however it was written; `layout` places every card and line.
+id of the person they report to. `columns` sums up a spreadsheet export's columns, `import` writes
+people.json from it with the columns the agent picked; `check` checks it, however it was written;
+`layout` places every card and line; `call` prints one of the plan's calls, to send as it is.
 
 The layout is the usual org chart, top down, made compact the way org chart tools make it:
 
@@ -22,10 +25,12 @@ The layout is the usual org chart, top down, made compact the way org chart tool
 
 When anyone has a photo, every card gets a circle with the person's initials on its left, and
 their photo over it. Circles and photos hold no lines, so they come after the chart, in calls of
-their own (`photos`, a list of calls: the circles, then the photos, 10 a call, the most one call
-takes). A photo that can't be fetched loses only itself, and its initials show instead.
+their own: the circles, then the photos, 10 a call, the most one call takes. A photo that can't be
+fetched loses only itself, and its initials show instead.
 
-The plan lists the edit operations to send, in order: the key, the cards, then the lines.
+The plan is a list of calls to send in order, each a list of edit operations: first the chart
+(the key, the cards, then the lines), then the circles and photos, if any. Its summary says what
+each call holds, and how many of each kind of object the board has once they're all sent.
 """
 
 import argparse
@@ -38,6 +43,7 @@ from pathlib import Path
 
 FIELDS = ("name", "title", "manager", "department", "location", "type", "vacant", "url", "photo")
 TYPES = ("employee", "contractor")
+FEW_VALUES = 12              # a column with no more values than this shows them, in `columns`
 
 CARD_W, CARD_H = 240, 80
 PHOTO_CARD_H = 88            # a card with a photo: the name and a title on two lines beside it
@@ -186,6 +192,26 @@ def import_people(path, cols, only=(), source=None, as_of=None):
     if as_of:                     # only a date the user gave: an export's date isn't in it
         doc["source"]["as_of"] = as_of
     return doc, report
+
+
+def columns(path):
+    """Each column of an export: how many rows fill it, and its values when there are few, such as
+    a status or a department. Columns with many values (names, emails, pay) aren't shown."""
+    names, rows = read_rows(path)
+    out = {}
+    for c in names:
+        values = [" ".join(str(r.get(c) or "").split()) for r in rows]
+        filled = [v for v in values if v]
+        counts = {}
+        for v in filled:
+            counts[v] = counts.get(v, 0) + 1
+        col = {"filled": len(filled)}
+        if counts and len(counts) <= FEW_VALUES:
+            col["values"] = dict(sorted(counts.items(), key=lambda kv: -kv[1]))
+        else:
+            col["different"] = len(counts)
+        out[c] = col
+    return {"rows": len(rows), "columns": out}
 
 
 # --- check: people.json, however it was written ---------------------------------------------------
@@ -500,20 +526,27 @@ class Layout:
         ops += [self.line(*ln) for ln in self.lines]
         xs = [x for x, _ in self.pos.values()]
         ys = [y for _, y in self.pos.values()]
+        if len(ops) > MAX_OPS:
+            fail(f"the chart takes {len(ops)} operations, more than the {MAX_OPS} one edit call takes: "
+                 "draw part of it, with --root (someone's part of the org) or --depth (fewer levels)")
+        calls = [ops] + self.photo_calls()
+        what = ["the chart: key, cards and lines"]
+        for call in calls[1:]:
+            what.append("photos" if call[0]["type"] == "image" else "initials circles")
+        kinds = {"shape": "shape", "text": "text", "conn": "connector", "image": "attachment"}
+        expect = {k: 0 for k in kinds.values()}
+        for call in calls:
+            for op in call:
+                if op.get("type") in kinds:
+                    expect[kinds[op["type"]]] += 1
         summary = {
             "people": len(self.pos),
             "left_off": sum(self.cut.values()),
             "size": {"width": max(xs) + CARD_W - min(xs), "height": max(ys) + self.h - min(ys)},
-            "ops": len(ops),
+            "calls": [f"{i}: {w}, {len(c)} operations" for i, (w, c) in enumerate(zip(what, calls))],
+            "expect": {k: v for k, v in expect.items() if v},
         }
-        photos = self.photo_calls()
-        if self.photos:
-            summary["photos"] = sum(1 for c in photos for op in c if op["type"] == "image")
-            summary["photo_calls"] = len(photos)
-        if len(ops) > MAX_OPS:
-            fail(f"the chart takes {len(ops)} operations, more than the {MAX_OPS} one edit call takes: "
-                 "draw part of it, with --root (someone's part of the org) or --depth (fewer levels)")
-        return {"summary": summary, "ops": ops, "photos": photos}
+        return {"summary": summary, "calls": calls}
 
 
 def layout(path, root=None, depth=None):
@@ -528,6 +561,9 @@ def layout(path, root=None, depth=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = parser.add_subparsers(dest="command", required=True)
+
+    p = sub.add_parser("columns", help="sum up a CSV export's columns, to pick them for import")
+    p.add_argument("export")
 
     p = sub.add_parser("import", help="write people.json from a CSV export, with the columns you pick")
     p.add_argument("export")
@@ -552,8 +588,22 @@ def main():
     p.add_argument("--depth", type=int, help="draw this many levels; cards below say how many more")
     p.add_argument("--out", help="write the plan here instead of printing it")
 
+    p = sub.add_parser("call", help="print one of the plan's calls, to send as it is")
+    p.add_argument("plan")
+    p.add_argument("n", type=int, help="the call's number, from 0, as the layout's summary lists them")
+
     args = parser.parse_args()
-    if args.command == "import":
+    if args.command == "columns":
+        print(json.dumps(columns(args.export), indent=1, ensure_ascii=False))
+    elif args.command == "call":
+        try:
+            calls = json.loads(Path(args.plan).read_text())["calls"]
+        except (OSError, json.JSONDecodeError, KeyError, TypeError) as error:
+            fail(f"can't read the calls in {args.plan}: {error}; lay it out again")
+        if not 0 <= args.n < len(calls):
+            fail(f"the plan has calls 0 to {len(calls) - 1}")
+        print(json.dumps(calls[args.n], separators=(",", ":"), ensure_ascii=False))
+    elif args.command == "import":
         out = Path(args.out)
         if out.exists():
             fail(f"{out} already exists; it may hold changes. Give another --out, or delete it first")
