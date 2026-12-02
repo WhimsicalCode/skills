@@ -1,6 +1,6 @@
 ---
 name: tech-tree
-description: Turn any list of tasks into a tech tree on a new Whimsical board, showing what depends on what, what can start now and the critical path. Reads a Whimsical board of cards or a kanban, a markdown or pasted to-do list, Linear issues (a project, cycle, team or label), or another tool's tasks. Use when the user asks for a tech tree, a dependency graph or map, the order to do tasks in, what blocks what, what can start now, the critical path, or a roadmap from a board, Linear or a to-do list, even if they don't say "skill".
+description: Turn any list of tasks into a tech tree on a new Whimsical board, showing what depends on what, what can start now and the critical path. Reads a Whimsical board of cards or a kanban, a markdown or pasted to-do list, Linear or Jira issues (a project, cycle, sprint, epic or label), or another tool's tasks. Use when the user asks for a tech tree, a dependency graph or map, the order to do tasks in, what blocks what, what can start now, the critical path, or a roadmap from a board, Linear, Jira or a to-do list, even if they don't say "skill".
 ---
 
 # Tech Tree
@@ -11,16 +11,18 @@ rectangle, the critical path in orange, and each card coloured by where it stand
 progress, start now, waiting).
 
 The tasks can come from any list: whatever the source, you read it into `tree.json`
-(`references/tree-format.md`), and the rest of the run is the same. Two sources have their own
-reference, for what they add (columns, arrows, relations):
+(`references/tree-format.md`), and the rest of the run is the same. Three sources have their
+own reference, for what they add (columns, arrows, relations, links):
 
 - **A Whimsical board**: its cards, columns and arrows. `references/source-whimsical.md`.
 - **Linear**: issues of a project, a cycle, a team or a label, with their relations.
   `references/source-linear.md`.
+- **Jira**: issues of a project, a sprint, an epic, a release or a filter, with their links.
+  `references/source-jira.md`.
 
 Anything else, a pasted list, a markdown file or another tool you have tools for, you read
-directly into `tree.json`. Only the Whimsical MCP is required; Linear or another tool is only
-needed when the tasks are there.
+directly into `tree.json`. Only the Whimsical MCP is required; Linear, Jira or another tool is
+only needed when the tasks are there.
 
 You read the source and judge the dependencies; `<this skill's folder>/scripts/techtree.py`
 does the layout, deterministically: where every card and arrow goes, with as few crossing arrows
@@ -32,10 +34,11 @@ Run every command from the folder you were started in; the working files go in
 
 1. Work out the source from the request: a list in the message or a file is read as it is; a
    `whimsical.com` link or a board's name is a Whimsical board; a `linear.app` link, or a Linear
-   project, cycle, team or label, is Linear; another tool's name or link is that tool. If it's
-   unclear, ask.
-2. Read it: a Whimsical board or Linear as its reference says, anything else with the tools you
-   have, into `tree.json` as `references/tree-format.md` describes. If the source is a tool you
+   project, cycle, team or label, is Linear; an `atlassian.net` link, an issue key like
+   `ACME-142`, JQL, or a Jira project, sprint or epic is Jira; another tool's name or link is
+   that tool. If it's unclear, ask.
+2. Read it: a Whimsical board, Linear or Jira as its reference says, anything else with the tools
+   you have, into `tree.json` as `references/tree-format.md` describes. If the source is a tool you
    have no tools for (no Linear MCP, say), tell the user in one line that its MCP server or
    connector needs adding, or that they can paste the list, and stop.
    Never change the source: no edits to the board, the issues or the tasks. The tree goes on a
@@ -118,7 +121,8 @@ Give the board link, then in a few lines:
 - what can start now (the green cards);
 - the groups, and why their tasks go together;
 - the dependencies you inferred and the user hasn't confirmed, with why;
-- for Linear: issues left out (canceled, duplicate) and blockers from outside the set;
+- for Linear or Jira: issues left out (canceled, duplicate, won't do) and blockers from outside
+  the set;
 - arrows the layout merged or dropped, if any, in a word;
 - red arrows left, if any.
 
