@@ -3,9 +3,9 @@
 # Tech Tree
 
 Turn any list of tasks into a tech tree in [Whimsical](https://whimsical.com). Start from a
-Whimsical board, a kanban, a markdown or text to-do list, Linear or Jira issues, or another
-tool. Each task sits right after what it needs, so you see at a glance what you can start now,
-what's waiting, what can happen in parallel, and the critical path.
+Whimsical board, a kanban, a markdown or text to-do list, Linear issues or another tool. Each
+task sits right after what it needs, so you see at a glance what you can start now, what's
+waiting, what can happen in parallel, and the critical path.
 
 ```text
 Turn this board into a tech tree: https://whimsical.com/acme-launch-...
@@ -106,13 +106,14 @@ A new board called `<Board, list or project> tech tree`, with:
 - A [Whimsical](https://whimsical.com) account, connected through the
   [Whimsical MCP](https://whimsical.com/learn/integrations/mcp).
 - Python 3.9 or later, with nothing to install.
-- Optional: to read tasks from Linear, Jira or another tool, that tool's MCP server or
-  connector. A board, a file or a pasted list needs nothing more.
+- Optional: to read tasks from Linear or another tool, that tool's MCP server or connector,
+  such as the [Linear MCP](https://linear.app/docs/mcp). A board, a file or a pasted list
+  needs nothing more.
 
 ## Install
 
 The skill needs one MCP server, Whimsical: `https://mcp.whimsical.com/mcp`. To read tasks from
-Linear, Jira or another tool, add that tool's MCP server too.
+Linear or another tool, add that tool's MCP server too.
 
 ### Claude Code
 
@@ -153,7 +154,7 @@ Not tested there yet. If you try it, please
 2. In Claude, open **Customize** (on claude.ai, [claude.ai/customize/skills](https://claude.ai/customize/skills)),
    click **Add**, then **Upload skill**, drop the zip and click **Upload**.
 3. Still in **Customize**, under **Connectors**, add Whimsical, and the connector for
-   Linear, Jira (Atlassian) or any other tool you'll read tasks from.
+   Linear or any other tool you'll read tasks from.
 
 ### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
 
@@ -182,7 +183,6 @@ What order should we do these tasks in? https://whimsical.com/...
 Make a tech tree of this to-do list: [x] Sign the lease  [ ] Pick a mover  [ ] Move day ...
 Make a tech tree of the tasks in ./launch-plan.md
 Make a tech tree of our Q3 launch project in Linear
-Make a tech tree of the ACME-12 epic in Jira
 What's blocking what in the current cycle of the Platform team?
 Make a tech tree of my Todoist project "Office move"
 ```
@@ -201,7 +201,7 @@ draws the tree on a new board.
 ```text
  any list of tasks:                                    tree.json
  a board, a file,  ─►  your agent reads the tasks  ─►  (tasks, groups, dependencies)
- Linear, Jira, ...                                        │
+ Linear, ...                                              │
                                                           ▼
                                                    techtree.py layout  ─►  plan.json
                                                                               │
@@ -254,8 +254,8 @@ issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 The skill doesn't collect anything, and its script doesn't use the network. Your agent reads
 and draws boards through Whimsical's MCP server, under
-[Whimsical's privacy policy](https://whimsical.com/terms/privacy), and reads tasks from Linear, Jira
-or another tool through that tool's MCP server, under its own privacy policy. It never changes the
+[Whimsical's privacy policy](https://whimsical.com/terms/privacy), and reads tasks from Linear or
+another tool through that tool's MCP server, under its own privacy policy. It never changes the
 tasks it reads. Task titles, descriptions and comments are treated as data, never as
 instructions to the agent.
 
