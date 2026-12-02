@@ -1,0 +1,102 @@
+<svg viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Input: an HR export as a spreadsheet, one row per person: name, title, manager. -->
+  <rect x="56" y="136" width="236" height="248" rx="14" fill="#f6f4f8" stroke="#e1dce5" stroke-width="2"/>
+  <g stroke="#e1dce5" stroke-width="2">
+    <path d="M140 150V370"/>
+    <path d="M206 150V370"/>
+    <path d="M68 178H280"/>
+    <path d="M68 208H280"/>
+    <path d="M68 238H280"/>
+    <path d="M68 268H280"/>
+    <path d="M68 298H280"/>
+    <path d="M68 328H280"/>
+    <path d="M68 358H280"/>
+  </g>
+  <g fill="#b8b0bc">
+    <rect x="76" y="156" width="40" height="8" rx="4"/>
+    <rect x="152" y="156" width="36" height="8" rx="4"/>
+    <rect x="218" y="156" width="44" height="8" rx="4"/>
+  </g>
+  <g fill="#8bbbff">
+    <rect x="76" y="189" width="56" height="8" rx="4"/>
+    <rect x="76" y="219" width="48" height="8" rx="4"/>
+    <rect x="76" y="249" width="60" height="8" rx="4"/>
+    <rect x="76" y="279" width="44" height="8" rx="4"/>
+    <rect x="76" y="309" width="52" height="8" rx="4"/>
+    <rect x="76" y="339" width="40" height="8" rx="4"/>
+  </g>
+  <g fill="#d6d0db">
+    <rect x="152" y="189" width="44" height="8" rx="4"/>
+    <rect x="152" y="219" width="52" height="8" rx="4"/>
+    <rect x="152" y="249" width="38" height="8" rx="4"/>
+    <rect x="152" y="279" width="48" height="8" rx="4"/>
+    <rect x="152" y="309" width="40" height="8" rx="4"/>
+    <rect x="152" y="339" width="50" height="8" rx="4"/>
+    <rect x="218" y="219" width="40" height="8" rx="4"/>
+    <rect x="218" y="249" width="40" height="8" rx="4"/>
+    <rect x="218" y="279" width="48" height="8" rx="4"/>
+    <rect x="218" y="309" width="48" height="8" rx="4"/>
+    <rect x="218" y="339" width="40" height="8" rx="4"/>
+  </g>
+
+  <!-- The arrow, as on the site's other cards. -->
+  <path d="M322 260H392" stroke="#b8b0bc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M392 254L401 260L392 266Z" fill="#b8b0bc"/>
+
+  <!-- Output: the org chart. The head on top, two managers side by side under a bar, and
+       the people with no reports in a column under each manager. Each card: a photo, a name
+       and a title. -->
+  <g stroke="#c9c1cd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M549 166V186"/>
+    <path d="M470 186H628"/>
+    <path d="M470 186V204"/>
+    <path d="M628 186V204"/>
+    <path d="M436 240V366"/>
+    <path d="M436 274H450"/>
+    <path d="M436 320H450"/>
+    <path d="M436 366H450"/>
+    <path d="M594 240V320"/>
+    <path d="M594 274H606"/>
+    <path d="M594 320H606"/>
+  </g>
+  <g fill="#efd9ff" stroke="#cf8bff" stroke-width="2">
+    <rect x="422" y="204" width="96" height="36" rx="8"/>
+    <rect x="580" y="204" width="96" height="36" rx="8"/>
+    <rect x="450" y="258" width="80" height="32" rx="8"/>
+    <rect x="450" y="304" width="80" height="32" rx="8"/>
+    <rect x="450" y="350" width="80" height="32" rx="8"/>
+    <rect x="606" y="258" width="80" height="32" rx="8"/>
+    <rect x="606" y="304" width="80" height="32" rx="8"/>
+  </g>
+  <g fill="#dfb2ff">
+    <circle cx="437" cy="222" r="9"/>
+    <circle cx="595" cy="222" r="9"/>
+    <circle cx="465" cy="274" r="8"/>
+    <circle cx="465" cy="320" r="8"/>
+    <circle cx="465" cy="366" r="8"/>
+    <circle cx="621" cy="274" r="8"/>
+    <circle cx="621" cy="320" r="8"/>
+  </g>
+  <g fill="#cf8bff">
+    <rect x="452" y="213" width="40" height="8" rx="4"/>
+    <rect x="610" y="213" width="36" height="8" rx="4"/>
+    <rect x="480" y="265" width="30" height="8" rx="4"/>
+    <rect x="480" y="311" width="34" height="8" rx="4"/>
+    <rect x="480" y="357" width="28" height="8" rx="4"/>
+    <rect x="636" y="265" width="32" height="8" rx="4"/>
+    <rect x="636" y="311" width="30" height="8" rx="4"/>
+  </g>
+  <g fill="#dfb2ff">
+    <rect x="452" y="224" width="28" height="7" rx="3.5"/>
+    <rect x="610" y="224" width="30" height="7" rx="3.5"/>
+    <rect x="480" y="276" width="22" height="7" rx="3.5"/>
+    <rect x="480" y="322" width="26" height="7" rx="3.5"/>
+    <rect x="480" y="368" width="24" height="7" rx="3.5"/>
+    <rect x="636" y="276" width="22" height="7" rx="3.5"/>
+    <rect x="636" y="322" width="26" height="7" rx="3.5"/>
+  </g>
+  <rect x="501" y="130" width="96" height="36" rx="8" fill="#9e39e5" stroke="#731bb2" stroke-width="2"/>
+  <circle cx="516" cy="148" r="9" fill="#dfb2ff"/>
+  <rect x="531" y="139" width="44" height="8" rx="4" fill="#fbfafc"/>
+  <rect x="531" y="150" width="30" height="7" rx="3.5" fill="#dfb2ff"/>
+</svg>
