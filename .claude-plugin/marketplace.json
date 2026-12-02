@@ -101,6 +101,29 @@
       "license": "MIT",
       "keywords": ["tech-tree", "dependencies", "dependency-graph", "critical-path", "roadmap", "planning", "tasks", "kanban", "project-management", "linear", "whimsical", "mcp"],
       "category": "productivity"
+    },
+    {
+      "name": "org-chart",
+      "version": "0.1.0",
+      "description": "Turn your HR tool's export, a spreadsheet or a list of people into an org chart in Whimsical: who reports to whom, coloured by department, compact enough to read even for a whole company.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/org-chart"],
+      "mcpServers": {
+        "whimsical": {
+          "type": "http",
+          "url": "https://mcp.whimsical.com/mcp"
+        }
+      },
+      "author": {
+        "name": "Whimsical",
+        "url": "https://whimsical.com"
+      },
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/org-chart.md",
+      "repository": "https://github.com/WhimsicalCode/skills",
+      "license": "MIT",
+      "keywords": ["org-chart", "organizational-chart", "org-structure", "reporting-lines", "hr", "hris", "people", "rippling", "bamboohr", "whimsical", "mcp"],
+      "category": "productivity"
     }
   ]
 }

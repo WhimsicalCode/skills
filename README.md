@@ -8,6 +8,7 @@ Codex, GitHub Copilot, Gemini CLI and other agents that read skills.
 | Skill | What it does | Try |
 | --- | --- | --- |
 | [App Wireframe](docs/app-wireframe.md) | Turns any app into editable lo-fi wireframes: name an app to pull its screens from Mobbin, or bring your own screenshots. [See 20 example boards](https://whimsical.com/templates/wireframes). | `Make wireframes of Airbnb` |
+| [Org Chart](docs/org-chart.md) | Turns your HR tool's export, a spreadsheet or a list of people into an org chart: who reports to whom, with names, titles and photos, coloured by department, and compact enough for a whole company. | `Make an org chart from ./people.csv` |
 | [Renewal Timeline](docs/renewal-timeline.md) | Turns the emails behind a customer or contract renewal into a timeline of every offer and counter-offer, with a pricing table, and writes the renewal summary: terms, NRR, usage, open items. | `Build the renewal timeline for Initech` |
 | [Tech Tree](docs/tech-tree.md) | Turns any list of tasks into a tech tree. Start from a Whimsical board, a kanban, a markdown or text to-do list, Linear issues or another tool, and see what depends on what, what you can start now, and the critical path. | `Turn this board into a tech tree` |
 | [Website Sitemap](docs/website-sitemap.md) | Draws any website's sitemap from its sitemap.xml, as a mind map or a flowchart of section tables. Main pages and sections first, repeated pages grouped, the rest counted, so even big sites fit. | `Make a sitemap of acme.com` |
