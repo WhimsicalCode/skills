@@ -272,3 +272,76 @@ def test_no_date_unless_one_is_given(tmp_path):
     path = tmp_path / "people.json"
     path.write_text(json.dumps(doc))
     assert orgchart.layout(path)["ops"][0]["text"] == "From export.csv · 1 person"
+
+
+# ---------------------------------------------------------------- photos
+
+
+def photo_people(tmp_path, photos=("a", "b")):
+    people = {
+        "a": {"name": "Ada Park", "manager": None, "department": "Eng"},
+        "b": {"name": "Ben Ortiz", "title": "Senior Software Engineer, Payments", "manager": "a", "department": "Eng"},
+        "c": {"name": "Cleo Sato", "manager": "a", "department": "Eng"},
+        "d": {"name": "Open role", "manager": "a", "department": "Eng", "vacant": True},
+    }
+    for pid in photos:
+        people[pid]["photo"] = f"https://photos.example/{pid}.png"
+    return write_people(tmp_path, people)
+
+
+def test_without_photos_nothing_changes(tmp_path):
+    plan = orgchart.layout(photo_people(tmp_path, photos=()))
+    assert plan["photos"] == []
+    assert all(op.get("type") != "image" and op.get("deco") != "outline" for op in plan["ops"])
+
+
+def test_with_photos_every_card_has_its_text_beside_the_photo(tmp_path):
+    plan = orgchart.layout(photo_people(tmp_path))
+    cards = {op["temp_id"]: op for op in plan["ops"] if op.get("type") == "shape" and op["temp_id"] in "abcd"}
+    texts = {op["temp_id"]: op for op in plan["ops"] if op.get("temp_id", "").endswith("-text")}
+    assert set(texts) == {"a-text", "b-text", "c-text", "d-text"}
+    for pid, card in cards.items():
+        assert card["text"] == "" and card["height"] == orgchart.PHOTO_CARD_H
+        text = texts[f"{pid}-text"]
+        assert text["x"] >= card["x"] + orgchart.PHOTO_PAD + orgchart.PHOTO
+        assert text["x"] + text["width"] <= card["x"] + card["width"]
+    assert texts["b-text"]["text"] == "**Ben Ortiz**\nSenior Software Engineer, Payments"
+    assert cards["a"]["deco"] == "outline" and cards["d"]["deco"] == "dashes"
+
+
+def test_every_card_gets_initials_under_its_photo(tmp_path):
+    plan = orgchart.layout(photo_people(tmp_path))
+    circles, *photo_calls = plan["photos"]
+    assert sorted(op["text"] for op in circles) == ["", "AP", "BO", "CS"]       # an open role's is empty
+    images = [op for call in photo_calls for op in call]
+    assert [op["url"] for op in images] == ["https://photos.example/a.png", "https://photos.example/b.png"]
+    by_place = {(op["x"], op["y"]) for op in circles}
+    assert all((op["x"], op["y"]) in by_place and op["width"] == orgchart.PHOTO for op in images)
+    assert plan["summary"]["photos"] == 2 and plan["summary"]["photo_calls"] == 2
+
+
+def test_photos_go_ten_a_call(tmp_path):
+    people = {"top": {"name": "Ada", "manager": None, "photo": "https://photos.example/top.png"}}
+    people.update({f"p{i}": {"name": f"P{i}", "manager": "top", "photo": f"https://photos.example/{i}.png"}
+                   for i in range(24)})
+    plan = orgchart.layout(write_people(tmp_path, people))
+    assert [len(c) for c in plan["photos"]] == [25, 10, 10, 5]
+    assert all(op["type"] == "image" for call in plan["photos"][1:] for op in call)
+
+
+def test_a_photo_must_be_an_https_address(tmp_path):
+    path = write_people(tmp_path, {"a": {"name": "Ada", "manager": None, "photo": "file:///me.png"}})
+    with pytest.raises(SystemExit, match="photo 'file:///me.png'"):
+        orgchart.load_people(path)
+
+
+def test_initials():
+    assert [orgchart.initials(n) for n in ("Ada Park", "Mary-Jane van der Berg", "Cher", "李 小龙")] == \
+        ["AP", "MB", "C", "李小"]
+
+
+def test_import_reads_a_photo_column(tmp_path):
+    path = write_csv(tmp_path, "Name,Manager,Photo\nAda Park,,https://photos.example/ada.png\nBen Ortiz,Ada Park,\n")
+    doc, _ = orgchart.import_people(path, {"name": ["Name"], "manager": "Manager", "photo": "Photo"})
+    assert doc["people"]["ada-park"]["photo"] == "https://photos.example/ada.png"
+    assert "photo" not in doc["people"]["ben-ortiz"]

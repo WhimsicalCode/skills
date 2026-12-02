@@ -50,7 +50,8 @@ them, and the script refuses any it doesn't know.
 - the person's name (one column, or first and last name columns);
 - their manager: the manager's id (email, employee id) is best, else their name;
 - their id: work email or employee id. Without one, ids are made from names;
-- if there: title, department, location, and employment type (contractor or not);
+- if there: title, department, location, employment type (contractor or not), and a photo
+  column holding `https://` addresses (`--photo`);
 - a status column, to keep only current people: `--only "Status=Active"` (`A|B` for either).
 
 Then import it:
@@ -72,6 +73,13 @@ of two people is meant.
 **From anything else** (an MCP server's replies, a pasted list, a small table): write
 `org-charts/<name>/people.json` yourself, as `references/people-format.md` says, with your
 file-writing tool.
+
+**Photos**, when the user asks for them and the source has none: find them with the tools you
+have, such as the profile pictures of the company's chat (Slack, Microsoft Teams) or its HR tool,
+matching people by work email, never by name alone. Add each one as the person's `photo`. A
+photo has to be an `https://` address anyone with the link can open; one that needs signing in
+won't load. Don't look for photos the user didn't ask for, and don't search the web for them.
+If you have no tools that give photos, say so and draw the chart without them.
 
 Then check it:
 
@@ -113,11 +121,18 @@ board) and `fetch` (reads a board, as text or as an image).
    `plan.json`, all of it, in one call, as it is: don't change coordinates, colours, anchors or
    ids. The ids in it (`temp_id`) are names for the call; the lines refer to them, so they must
    all go in the same call.
-3. Check the board: `fetch` with `image: true`. A big chart makes a small picture, so check that
-   it's all there, the key above the top left, and that the reply to `edit_board` created as
-   many objects as the plan has operations, less one for the key's `group`. If a call failed or
-   something's missing, `fetch` before trying again: a call can partly succeed, and repeating it
-   draws things twice.
+3. If the plan's `photos` list isn't empty, send each call in it, in order, with `edit_board`
+   on the same board: first the circles with people's initials, then the photos over them, 10
+   a call. These calls are all or nothing:
+   - **"Rate limited. Retry after N seconds"**: wait that long, then send the same call again.
+   - **A photo that can't be fetched** (an error naming a URL or the server's answer): send that
+     call's photos one per call, and leave out the ones that fail. Their initials show instead.
+     List those people in your report.
+4. Check the board: `fetch` with `image: true`. A big chart makes a small picture, so check that
+   it's all there, the key above the top left, and that the reply to the first `edit_board`
+   created as many objects as the plan has operations, less one for the key's `group`. If a
+   call failed or something's missing, `fetch` before trying again: a call can partly succeed,
+   and repeating it draws things twice.
 
 ## Step 5: Report
 
@@ -126,8 +141,9 @@ Give the board link, then in a few lines:
 - how many people, and who's at the top;
 - what you left out and why (people who left, a part or levels not drawn, with how many);
 - managers you set to `null` or matched by judgement, and anything the user should check;
-- that the board is in their Private section, and holds people's names and titles: share it
-  with care.
+- with photos: how many people have one, where they came from, and whose couldn't be added;
+- that the board is in their Private section, and holds people's names and titles (and
+  photos): share it with care.
 
 ## Things to watch
 

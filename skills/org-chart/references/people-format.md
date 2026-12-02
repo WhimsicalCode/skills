@@ -39,6 +39,9 @@ finds, each with what to do.
   - `vacant`: `true` for an open role, a seat with nobody in it yet. Its `name` is what the card
     says (`Open role`, `Hiring`).
   - `url`: their page in the source (`https://...`); their name on the card links to it.
+  - `photo`: the address of their photo (`https://...`), a picture anyone with the link can
+    open: Whimsical fetches it once and keeps a copy on the board. When anyone has a photo,
+    every card gets one: theirs, or their initials in a circle.
 
 Nothing else goes in a person's entry: the script refuses any other field. An org chart is shown
 to people who shouldn't see pay, personal emails, home addresses, birth dates or performance

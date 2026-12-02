@@ -2,7 +2,8 @@
 """Turn a list of people into an org chart for a Whimsical board.
 
     python3 orgchart.py import <export.csv> --name COL [COL] --manager COL [--id COL] [--title COL]
-                               [--department COL] [--location COL] [--type COL] [--only COL=VALUE]
+                               [--department COL] [--location COL] [--type COL] [--photo COL]
+                               [--only COL=VALUE]
                                [--source NAME] [--as-of YYYY-MM-DD] --out people.json
     python3 orgchart.py check <people.json>
     python3 orgchart.py layout <people.json> --out <plan.json> [--root ID] [--depth N]
@@ -19,6 +20,11 @@ The layout is the usual org chart, top down, made compact the way org chart tool
    their own part of the chart under them.
 3. A manager with both keeps the column under them and the row of managers to its right.
 
+When anyone has a photo, every card gets a circle with the person's initials on its left, and
+their photo over it. Circles and photos hold no lines, so they come after the chart, in calls of
+their own (`photos`, a list of calls: the circles, then the photos, 10 a call, the most one call
+takes). A photo that can't be fetched loses only itself, and its initials show instead.
+
 The plan lists the edit operations to send, in order: the key, the cards, then the lines.
 """
 
@@ -30,10 +36,13 @@ import re
 import sys
 from pathlib import Path
 
-FIELDS = ("name", "title", "manager", "department", "location", "type", "vacant", "url")
+FIELDS = ("name", "title", "manager", "department", "location", "type", "vacant", "url", "photo")
 TYPES = ("employee", "contractor")
 
 CARD_W, CARD_H = 240, 80
+PHOTO_CARD_H = 88            # a card with a photo: the name and a title on two lines beside it
+PHOTO, PHOTO_PAD = 56, 12    # the photo's size, and its margin in the card
+PHOTOS_PER_CALL = 10         # the most images one edit call takes
 STACK_GAP = 16               # between two cards of a column
 INDENT = 40                  # a column's left edge, right of its manager's
 SPINE = 20                   # the line down a column, right of its manager's left edge
@@ -86,6 +95,11 @@ def norm(value):
     return " ".join(str(value or "").split()).casefold()
 
 
+def initials(name):
+    words = [w for w in re.split(r"[\s-]+", name) if w and w[0].isalpha()]
+    return "".join(w[0].upper() for w in (words[:1] + words[1:][-1:]))
+
+
 def slug(name):
     return re.sub(r"[\W_]+", "-", norm(name)).strip("-") or "person"     # letters of any alphabet
 
@@ -94,7 +108,7 @@ def import_people(path, cols, only=(), source=None, as_of=None):
     """Read an export with the columns the agent picked. Returns people.json's content and a
     report: what was left out and why, and the managers that matched no one."""
     columns, rows = read_rows(path)
-    wanted = [c for key in ("id", "title", "department", "location", "type") if cols.get(key)
+    wanted = [c for key in ("id", "title", "department", "location", "type", "photo") if cols.get(key)
               for c in [cols[key]]] + cols["name"] + [cols["manager"]]
     wanted += [f.split("=", 1)[0].strip() for f in only]
     for c in wanted:
@@ -141,6 +155,8 @@ def import_people(path, cols, only=(), source=None, as_of=None):
                 person[key] = cell(row, cols[key])
         if cols.get("type") and "contract" in norm(row.get(cols["type"])):
             person["type"] = "contractor"
+        if cols.get("photo") and cell(row, cols["photo"]).startswith("https://"):
+            person["photo"] = cell(row, cols["photo"])
         person["manager"] = cell(row, cols["manager"]) or None
         people[pid] = person
         by_name.setdefault(norm(name), []).append(pid)
@@ -201,8 +217,9 @@ def check_people(doc):
             errors.append(f"{pid} has type {p['type']!r}; use employee or contractor")
         if "vacant" in p and not isinstance(p["vacant"], bool):
             errors.append(f"{pid} has vacant {p['vacant']!r}; use true or false")
-        if p.get("url") and not str(p["url"]).startswith("https://"):
-            errors.append(f"{pid} has url {p['url']!r}; give its https:// address, or leave it out")
+        for key in ("url", "photo"):
+            if p.get(key) and not str(p[key]).startswith("https://"):
+                errors.append(f"{pid} has {key} {p[key]!r}; give its https:// address, or leave it out")
         m = p.get("manager")
         if m is None:
             continue
@@ -278,6 +295,9 @@ class Org:
             "contractors": sum(p.get("type") == "contractor" for p in people.values()),
             "open_roles": sum(bool(p.get("vacant")) for p in people.values()),
         }
+        photos = sum(bool(p.get("photo")) for p in people.values())
+        if photos:
+            out["photos"] = photos
         if len(self.roots) > 1:
             out["note"] = (f"{len(self.roots)} people report to nobody: "
                            + ", ".join(people[r]["name"] for r in self.roots[:8])
@@ -302,6 +322,8 @@ class Layout:
         self.lines = []                # (from id, to id, kind)
         self.cut = {}                  # id -> people under them left off by --depth
         self.colors = self.department_colors()
+        self.photos = any(p.get("photo") for p in org.people.values())
+        self.h = PHOTO_CARD_H if self.photos else CARD_H
 
     def shown(self, pid, level):
         if self.depth is not None and level >= self.depth - 1:
@@ -315,18 +337,18 @@ class Layout:
         places relative to the block's top left."""
         under = self.shown(pid, level)
         if not under:
-            return CARD_W, CARD_H, {pid: (0, 0)}
+            return CARD_W, self.h, {pid: (0, 0)}
         leaves = [c for c in under if not self.shown_any(c, level + 1)]
         bosses = [c for c in under if c not in leaves]
-        places, top = {}, CARD_H + ROW_GAP
-        width, height = CARD_W, CARD_H
+        places, top = {}, self.h + ROW_GAP
+        width, height = CARD_W, self.h
         if leaves:                                        # the column under the manager
             for i, c in enumerate(leaves):
                 self.shown(c, level + 1)                  # notes the people --depth leaves off
-                places[c] = (INDENT, top + i * (CARD_H + STACK_GAP))
+                places[c] = (INDENT, top + i * (self.h + STACK_GAP))
                 self.lines.append((pid, c, "column"))
             width = INDENT + CARD_W
-            height = top + len(leaves) * (CARD_H + STACK_GAP) - STACK_GAP
+            height = top + len(leaves) * (self.h + STACK_GAP) - STACK_GAP
         if bosses:                                        # the row of managers
             x = width + SIBLING_GAP if leaves else 0
             for c in bosses:
@@ -364,24 +386,64 @@ class Layout:
         return self
 
     def card(self, pid):
+        """A person's card: a shape, and with photos, their text beside the photo's place, and a
+        circle with their initials when they have no photo."""
         p = self.org.people[pid]
         name = f"**{p['name']}**"
         if p.get("url"):
             name = f"**[{p['name']}]({p['url']})**"
+        if pid in self.cut and self.photos:       # no room for a third line beside a photo
+            name += f" *+{self.cut[pid]}*"
         lines = [name]
         if p.get("title"):
             lines.append(p["title"])
-        if pid in self.cut:
+        if pid in self.cut and not self.photos:
             lines.append(f"*+{self.cut[pid]} more*")
         x, y = self.pos[pid]
         op = {"op": "add", "type": "shape", "shape_type": "rect", "temp_id": pid, "text": "\n".join(lines),
-              "x": x, "y": y, "width": CARD_W, "height": CARD_H}
+              "x": x, "y": y, "width": CARD_W, "height": self.h}
         if p.get("vacant"):
             op.update(color="none", deco="dashes")
         else:
             op["color"] = self.colors.get(p.get("department"), OTHER)
-            op["deco"] = "dashes" if p.get("type") == "contractor" else "fill"
-        return op
+            # With photos, a pale tint of the colour: dark text, and photos, read on it
+            op["deco"] = "dashes" if p.get("type") == "contractor" else "outline" if self.photos else "fill"
+        if not self.photos:
+            return [op]
+        # The shape's text would run under the photo: it goes in a text beside it instead
+        op["text"] = ""
+        left = x + PHOTO_PAD + PHOTO + 10
+        ops = [op, {"op": "add", "type": "text", "temp_id": f"{pid}-text", "text": "\n".join(lines),
+                    "x": left, "y": y + 10, "width": x + CARD_W - 8 - left, "text_align": "left"}]
+        return ops
+
+    def initials(self, pid):
+        """The circle under a photo, which shows when there's none or it can't be fetched."""
+        p = self.org.people[pid]
+        x, y = self.photo_place(pid)
+        return {"op": "add", "type": "shape", "shape_type": "ellipse",
+                "text": "" if p.get("vacant") else initials(p["name"]),
+                "color": "none" if p.get("vacant") else OTHER, "deco": "dashes" if p.get("vacant") else "outline",
+                "x": x, "y": y, "width": PHOTO, "height": PHOTO}
+
+    def photo_place(self, pid):
+        x, y = self.pos[pid]
+        return x + PHOTO_PAD, y + (self.h - PHOTO) // 2
+
+    def photo_calls(self):
+        """The calls after the chart: the initials circles, then the photos over them."""
+        if not self.photos:
+            return []
+        people = sorted(self.pos, key=lambda p: (self.pos[p][1], self.pos[p][0]))
+        circles = [self.initials(pid) for pid in people]
+        images = []
+        for pid in people:
+            if self.org.people[pid].get("photo"):
+                x, y = self.photo_place(pid)
+                images.append({"op": "add", "type": "image", "url": self.org.people[pid]["photo"],
+                               "x": x, "y": y, "width": PHOTO, "height": PHOTO})
+        return ([circles[i:i + MAX_OPS] for i in range(0, len(circles), MAX_OPS)]
+                + [images[i:i + PHOTOS_PER_CALL] for i in range(0, len(images), PHOTOS_PER_CALL)])
 
     def line(self, a, b, kind):
         if kind == "column":     # down the column's left side, into each card's left edge
@@ -423,7 +485,7 @@ class Layout:
             elif color == "vacant":
                 swatch.update(color="none", deco="dashes")
             else:
-                swatch.update(color=color, deco="fill")
+                swatch.update(color=color, deco="outline" if self.photos else "fill")
             ops.append(swatch)
             ops.append({"op": "add", "type": "text", "temp_id": f"{k}-label", "text": label,
                         "x": w + 16, "y": y, "width": 320, "text_align": "left"})
@@ -433,20 +495,25 @@ class Layout:
 
     def plan(self):
         ops = self.key()
-        ops += [self.card(p) for p in sorted(self.pos, key=lambda p: (self.pos[p][1], self.pos[p][0]))]
+        for p in sorted(self.pos, key=lambda p: (self.pos[p][1], self.pos[p][0])):
+            ops += self.card(p)
         ops += [self.line(*ln) for ln in self.lines]
         xs = [x for x, _ in self.pos.values()]
         ys = [y for _, y in self.pos.values()]
         summary = {
             "people": len(self.pos),
             "left_off": sum(self.cut.values()),
-            "size": {"width": max(xs) + CARD_W - min(xs), "height": max(ys) + CARD_H - min(ys)},
+            "size": {"width": max(xs) + CARD_W - min(xs), "height": max(ys) + self.h - min(ys)},
             "ops": len(ops),
         }
+        photos = self.photo_calls()
+        if self.photos:
+            summary["photos"] = sum(1 for c in photos for op in c if op["type"] == "image")
+            summary["photo_calls"] = len(photos)
         if len(ops) > MAX_OPS:
             fail(f"the chart takes {len(ops)} operations, more than the {MAX_OPS} one edit call takes: "
                  "draw part of it, with --root (someone's part of the org) or --depth (fewer levels)")
-        return {"summary": summary, "ops": ops}
+        return {"summary": summary, "ops": ops, "photos": photos}
 
 
 def layout(path, root=None, depth=None):
@@ -469,6 +536,7 @@ def main():
     p.add_argument("--id", help="each person's id column, such as their work email (best) or employee id")
     for key in ("title", "department", "location", "type"):
         p.add_argument(f"--{key}")
+    p.add_argument("--photo", help="a column of photo addresses (https://), if the export has one")
     p.add_argument("--only", action="append", default=[], metavar="COLUMN=VALUE",
                    help="keep only rows with this value (VALUE|VALUE for either), such as 'Status=Active'")
     p.add_argument("--source", help="what the people came from, such as Rippling (default: the file's name)")
@@ -490,7 +558,8 @@ def main():
         if out.exists():
             fail(f"{out} already exists; it may hold changes. Give another --out, or delete it first")
         out.parent.mkdir(parents=True, exist_ok=True)
-        cols = {k: getattr(args, k) for k in ("name", "manager", "id", "title", "department", "location", "type")}
+        cols = {k: getattr(args, k) for k in ("name", "manager", "id", "title", "department", "location", "type",
+                                              "photo")}
         doc, report = import_people(args.export, cols, args.only, args.source, args.as_of)
         out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
         if report["not_found"] or report["ambiguous"]:
