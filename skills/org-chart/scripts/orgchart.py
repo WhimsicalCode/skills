@@ -28,7 +28,6 @@ import io
 import json
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 FIELDS = ("name", "title", "manager", "department", "location", "type", "vacant", "url")
@@ -167,8 +166,9 @@ def import_people(path, cols, only=(), source=None, as_of=None):
         else:
             report["not_found"].setdefault(raw, []).append(pid)
     report["people"] = len(people)
-    doc = {"source": {"name": source or Path(path).name, "as_of": as_of or date.today().isoformat()},
-           "people": people}
+    doc = {"source": {"name": source or Path(path).name}, "people": people}
+    if as_of:                     # only a date the user gave: an export's date isn't in it
+        doc["source"]["as_of"] = as_of
     return doc, report
 
 
@@ -472,7 +472,7 @@ def main():
     p.add_argument("--only", action="append", default=[], metavar="COLUMN=VALUE",
                    help="keep only rows with this value (VALUE|VALUE for either), such as 'Status=Active'")
     p.add_argument("--source", help="what the people came from, such as Rippling (default: the file's name)")
-    p.add_argument("--as-of", help="the date the export is from, YYYY-MM-DD (default: today)")
+    p.add_argument("--as-of", help="the date the export is from, YYYY-MM-DD, if the user says")
     p.add_argument("--out", required=True)
 
     p = sub.add_parser("check", help="check people.json and sum it up")
@@ -489,6 +489,7 @@ def main():
         out = Path(args.out)
         if out.exists():
             fail(f"{out} already exists; it may hold changes. Give another --out, or delete it first")
+        out.parent.mkdir(parents=True, exist_ok=True)
         cols = {k: getattr(args, k) for k in ("name", "manager", "id", "title", "department", "location", "type")}
         doc, report = import_people(args.export, cols, args.only, args.source, args.as_of)
         out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
@@ -503,6 +504,7 @@ def main():
         plan = layout(args.people, args.root, args.depth)
         text = json.dumps(plan, indent=1, ensure_ascii=False)
         if args.out:
+            Path(args.out).parent.mkdir(parents=True, exist_ok=True)
             Path(args.out).write_text(text + "\n")
             print(json.dumps(plan["summary"], indent=1, ensure_ascii=False))
         else:

@@ -24,8 +24,8 @@ finds, each with what to do.
 ```
 
 - **source**: where the people came from. `name` is the tool or file (`Rippling`,
-  `acme-people.csv`), and `as_of` the date the data is from (`YYYY-MM-DD`). The board credits
-  both.
+  `acme-people.csv`), and `as_of` the date the data is from (`YYYY-MM-DD`), only if the user
+  or the source says it: an export doesn't. The board credits both.
 - **people**: one entry per person, keyed by an id. Use the source's own id for a person: their
   work email when there is one, else the tool's employee id. Never make one up from a name when
   the source has ids; names repeat. Each entry has:

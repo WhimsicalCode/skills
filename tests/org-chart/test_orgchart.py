@@ -256,3 +256,19 @@ def test_the_command_line_writes_the_plan(acme, tmp_path):
     result = run_script("layout", acme, "--depth", "3", "--out", "plan.json", cwd=tmp_path)
     assert json.loads(result.stdout)["people"] == 22
     assert len(json.loads((tmp_path / "plan.json").read_text())["ops"]) > 22
+
+
+def test_the_command_line_makes_the_folders_it_writes_to(tmp_path):
+    run_script("import", FIXTURES / "acme.csv", "--name", "Employee name", "--id", "Work email", "--manager",
+               "Manager", "--out", "org-charts/acme/people.json", cwd=tmp_path)
+    run_script("layout", "org-charts/acme/people.json", "--out", "org-charts/acme/plan.json", cwd=tmp_path)
+    assert (tmp_path / "org-charts" / "acme" / "plan.json").exists()
+
+
+def test_no_date_unless_one_is_given(tmp_path):
+    doc, _ = orgchart.import_people(write_csv(tmp_path, "Name,Manager\nAda Park,\n"),
+                                    {"name": ["Name"], "manager": "Manager"})
+    assert doc["source"] == {"name": "export.csv"}
+    path = tmp_path / "people.json"
+    path.write_text(json.dumps(doc))
+    assert orgchart.layout(path)["ops"][0]["text"] == "From export.csv · 1 person"
