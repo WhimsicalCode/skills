@@ -49,3 +49,17 @@ that isn't a task, a loop). How to read a Whimsical board or Linear into it is i
   judgement (`dependencies.md`), and the user should know. Either end can be a task or a group; an edge to a group
   means every task in it needs A, and an edge from a group means B needs every task in it. You
   can also list an edge to each task of a group: the script merges those into one arrow.
+
+## Reading a project management tool
+
+For a tool with no reference here (GitHub issues, Asana, Todoist and the like):
+
+- **Ask for the links.** A tool's list or search often leaves out how tasks relate, unless you
+  ask for that field or read each task on its own. A list with no links isn't a list with no
+  dependencies: find where the tool keeps them ("blocked by", "depends on", "dependencies")
+  before you decide it has none.
+- **Get the direction right.** Read each link as a sentence, "A blocks B" or "B is blocked by
+  A", and write it as `[A, B]`. A link usually shows on both of its tasks: keep it once.
+- **Status from what it means, not what it's called**: if the tool says which statuses are
+  finished or started (a category, a "completed" flag), use that.
+- **Leave out** what was dropped (canceled, won't do, duplicate), and say how many.

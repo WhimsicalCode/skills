@@ -65,9 +65,23 @@ the [Linear MCP](https://linear.app/docs/mcp). The skill has a guide for reading
 - **Groups** come from sub-issues of one parent.
 - Each card starts with the issue's identifier (`ENG-142`) and links to it.
 
+### Jira
+
+The issues of a project, a sprint, an epic, a release or a saved filter, or any JQL query,
+through [Atlassian's MCP server](https://support.atlassian.com/atlassian-ai-gateway/docs/get-started-with-the-atlassian-remote-mcp-server/)
+for Jira Cloud. The skill has a guide for reading it:
+
+- **Status** comes from each status's category (To Do, In Progress, Done), so custom workflows
+  work. Issues resolved as Won't Do or Duplicate are left out.
+- **Dependencies** come from "blocks" and "is blocked by" issue links, and from link types your
+  team added, like "depends on"; the agent tells you which it read. An issue from outside the
+  set that blocks one in it is drawn too.
+- **Groups** come from sub-tasks of one parent.
+- Each card starts with the issue's key (`ACME-142`) and links to it.
+
 ### Any other tool
 
-Todoist, Asana, Jira, GitHub issues and the like, through whatever MCP server or connector your
+Todoist, Asana, GitHub issues and the like, through whatever MCP server or connector your
 agent has for them. The agent reads the tasks with the tools it has, uses the tool's "blocked
 by" links if it has them, and links each card to its task when the tool gives tasks an address.
 
@@ -123,10 +137,11 @@ Or install it as a plugin, which adds the Whimsical MCP server for you:
 
 If you already had Whimsical configured, you'll see it twice in `/mcp`; disable one.
 
-To read Linear issues, add Linear's MCP server the same way, then sign in to it in `/mcp`:
+To read Linear or Jira issues, add its MCP server the same way, then sign in to it in `/mcp`:
 
 ```sh
 claude mcp add --transport http --scope user linear https://mcp.linear.app/mcp
+claude mcp add --transport http --scope user atlassian https://mcp.atlassian.com/v1/mcp
 ```
 
 ### Claude apps (claude.ai and the desktop app)
@@ -230,9 +245,10 @@ we've tried, none were left.
 This is a new project, written mostly by coding agents. We've tried it in Claude Code on
 Whimsical boards of 15 to 30 tasks, on a pasted markdown to-do list, and on a small Linear
 project with blocking relations, sub-issues and a blocker from outside the project. Not yet on
-other tools. In Codex, it reads the tasks and lays the tree out, but can't draw it yet: Codex
-doesn't offer the Whimsical MCP's `edit` tool, which the drawing needs. If something breaks,
-please [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+Jira or other tools: Jira's guide follows Jira's documented fields, but hasn't had a run. In
+Codex, it reads the tasks and lays the tree out, but can't draw it yet: Codex doesn't offer the
+Whimsical MCP's `edit` tool, which the drawing needs. If something breaks, please [open an
+issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 ## Privacy
 

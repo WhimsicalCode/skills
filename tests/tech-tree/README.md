@@ -10,6 +10,7 @@ skills/tech-tree/
     tree-format.md          tree.json, the agent's reading of the source
     source-whimsical.md     how to read a Whimsical board
     source-linear.md        how to read Linear issues
+    source-jira.md          how to read Jira issues
     dependencies.md         how to judge dependencies and groups
   scripts/
     techtree.py             checks the tree and lays it out: columns, order, rows, arrows, polish
@@ -24,11 +25,12 @@ uv run --group dev pytest tests/tech-tree
 ```
 
 To try a change the way a user would, in a fresh folder with only the skill's MCP servers
-connected, and Linear's to try reading Linear:
+connected, and Linear's or Atlassian's to try reading Linear or Jira:
 
 ```sh
 uv run dev/try.py tech-tree --agent claude
 uv run dev/try.py tech-tree --agent claude --mcp linear=https://mcp.linear.app/mcp
+uv run dev/try.py tech-tree --agent claude --mcp atlassian=https://mcp.atlassian.com/v1/mcp
 ```
 
 [CONTRIBUTING.md](../../CONTRIBUTING.md) covers the rest.
