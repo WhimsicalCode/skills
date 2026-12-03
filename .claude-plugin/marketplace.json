@@ -103,6 +103,29 @@
       "category": "productivity"
     },
     {
+      "name": "code-to-flowchart",
+      "version": "0.1.0",
+      "description": "Turn any function into an editable flowchart in Whimsical: every decision, loop, early return and error path, in plain words. Name a function in your repository, point at a file, or paste code in any language or a Mermaid diagram.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/code-to-flowchart"],
+      "mcpServers": {
+        "whimsical": {
+          "type": "http",
+          "url": "https://mcp.whimsical.com/mcp"
+        }
+      },
+      "author": {
+        "name": "Whimsical",
+        "url": "https://whimsical.com"
+      },
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/code-to-flowchart.md",
+      "repository": "https://github.com/WhimsicalCode/skills",
+      "license": "MIT",
+      "keywords": ["flowchart", "code-to-flowchart", "control-flow", "code-visualization", "diagram", "mermaid", "code-review", "documentation", "developer-tools", "whimsical", "mcp"],
+      "category": "development"
+    },
+    {
       "name": "org-chart",
       "version": "0.1.1",
       "description": "Turn your HR tool's export, a spreadsheet or a list of people into an org chart in Whimsical: who reports to whom, coloured by department, compact enough to read even for a whole company.",

@@ -1,0 +1,28 @@
+{
+  "title": "price_order",
+  "source": {"file": "docs/examples/code-to-flowchart/checkout.py", "symbol": "price_order()",
+             "lines": [116, 125], "language": "python"},
+  "steps": [
+    {"id": "start", "kind": "start", "label": "price_order(order, customer)", "lines": [116, 117]},
+    {"id": "subtotal", "kind": "step", "label": "Add up the lines", "lines": 118},
+    {"id": "gold", "kind": "decision", "label": "Gold customer?", "lines": 119},
+    {"id": "gold_off", "kind": "step", "label": "Take 10% off", "lines": 120},
+    {"id": "coupon", "kind": "decision", "label": "Valid coupon?", "lines": 121},
+    {"id": "coupon_off", "kind": "step", "label": "Take the coupon off", "lines": 122},
+    {"id": "free", "kind": "decision", "label": "50 or more?", "lines": 123},
+    {"id": "no_shipping", "kind": "end", "label": "Return it, free shipping", "lines": 124},
+    {"id": "shipping", "kind": "end", "label": "Return it plus 4.90 shipping", "lines": 125}
+  ],
+  "links": [
+    {"from": "start", "to": "subtotal"},
+    {"from": "subtotal", "to": "gold"},
+    {"from": "gold", "to": "coupon", "label": "No"},
+    {"from": "gold", "to": "gold_off", "label": "Yes"},
+    {"from": "coupon", "to": "free", "label": "No"},
+    {"from": "coupon", "to": "coupon_off", "label": "Yes"},
+    {"from": "gold_off", "to": "free"},
+    {"from": "coupon_off", "to": "free"},
+    {"from": "free", "to": "shipping", "label": "No"},
+    {"from": "free", "to": "no_shipping", "label": "Yes"}
+  ]
+}
