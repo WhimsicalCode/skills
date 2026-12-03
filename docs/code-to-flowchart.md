@@ -151,17 +151,7 @@ Make a flowchart of place_order in docs/examples/code-to-flowchart/checkout.py, 
 
 ## How it works
 
-```text
- a function, a file,                        <function>.json
- pasted code      ─►  your agent reads it  ─►  (its steps, the links between them,
-                                               the lines each one stands for)
-                                                              │
-                                                              ▼
-                                         codeflow.py check, build  ─►  <function>.chart.json
-                                                                                  │
-                                                                                  ▼
-                                                     new Whimsical board, drawn by Whimsical
-```
+![How it works: a function, a file or pasted code goes to your agent, which writes function.json with its steps and links and their lines; codeflow.py check and build turn it into function.chart.json, which Whimsical draws on a new board](how-it-works/code-to-flowchart.png)
 
 1. The agent reads the function and writes its flow: each step in plain words, with its kind
    and the lines of code it stands for. Code in any language works the same way:

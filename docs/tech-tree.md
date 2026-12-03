@@ -198,16 +198,7 @@ draws the tree on a new board.
 
 ## How it works
 
-```text
- any list of tasks:                                    tree.json
- a board, a file,  ─►  your agent reads the tasks  ─►  (tasks, groups, dependencies)
- Linear, ...                                              │
-                                                          ▼
-                                                   techtree.py layout  ─►  plan.json
-                                                                              │
-                                                                              ▼
-                                                          new Whimsical board, drawn as planned
-```
+![How it works: any list of tasks (a board, a file, Linear) goes to your agent, which writes tree.json with the tasks, groups and dependencies; techtree.py layout turns it into plan.json, and the agent draws it on a new Whimsical board as planned](how-it-works/tech-tree.png)
 
 1. The agent reads the tasks and writes `tree.json`: every task with its status, the groups,
    and the dependencies. That file is the only thing the layout needs, so any source works;

@@ -146,14 +146,7 @@ and to open.
 
 ## How it works
 
-```text
- robots.txt, sitemap.xml  ─►  sitemap.py fetch  ─►  pages.txt
-                                                       │
- labels.json  ─────────────►  sitemap.py draw   ◄──────┘
-                                     │
-                                     ▼
-                      mindmap.md or flowchart.mmd  ─►  Whimsical board
-```
+![How it works: sitemap.py fetch reads robots.txt and sitemap.xml into pages.txt; sitemap.py draw turns pages.txt and labels.json into mindmap.md or flowchart.mmd, which becomes the Whimsical board](how-it-works/website-sitemap.png)
 
 1. `sitemap.py fetch` finds the sitemap, reads it and every nested sitemap (gzipped ones
    too), and saves the page URLs.
