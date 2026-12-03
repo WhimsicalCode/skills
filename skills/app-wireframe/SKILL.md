@@ -13,9 +13,12 @@ You are the designer: you study each screenshot, write its layout, render it,
 compare the result with the screenshot and fix it. Read these before the first
 draft, in full:
 
-- [references/design.md](references/design.md): what a good wireframe is.
-- [references/techniques.md](references/techniques.md): how to build it with the
-  Whimsical MCP. The patterns there are tested; prefer them over new constructions.
+- The Whimsical MCP's design guide, `how_to` with `{"topic": "wireframe-design"}`:
+  what a good wireframe is, and tested layouts. Prefer them over new constructions.
+- [references/design.md](references/design.md): what's particular to copying app
+  screenshots.
+- [references/techniques.md](references/techniques.md): the draft format, the
+  checker's rules and the patterns the guide doesn't cover.
 - [references/review.md](references/review.md): what the independent reviewer checks.
 
 `scripts/` sits next to this file. Below, `WF` stands for
@@ -67,8 +70,9 @@ the Mobbin MCP (`search_screens`, `get_collection_contents`). If one is missing,
 stop and say which, and how to add it (see the README). You also need `uv` and the
 ability to read images.
 
-Call `how_to` with `{"topic": "wireframe"}` and `{"topic": "wireframe-edit"}` once
-per conversation, as the Whimsical MCP requires, then rely on techniques.md.
+Call `how_to` with `{"topic": "wireframe"}`, `{"topic": "wireframe-edit"}` and
+`{"topic": "wireframe-design"}` once per conversation, as the Whimsical MCP
+requires, then rely on them and techniques.md.
 
 ## 1. Sources
 
@@ -155,14 +159,15 @@ WF init 'wireframes/<Name>'
    folder: one accent color for the app, the type scale, and the shared
    components with their sizes in frame px (top bars, tab bars, search bars, card
    types, sheets, buttons). Later screens reuse these.
-2. List every icon concept the app needs and look them up in one command:
-   `WF icon "share" "notification bell" ...`. Each result says what the icon looks
-   like and whether it's verified as an outline icon. Prefer verified names.
+2. List every icon concept the app needs and look them up in one call:
+   `how_to({"domain": {"type": "icon", "queries": ["share", "notification", ...]}})`
+   (up to 10 per call). Results come best first, and most say what the icon draws
+   in `looks_like`. Pick names whose `looks_like` matches the source icon.
 3. Create the board with `create_file` (`type: "board"`, title
    `<App> iOS wireframes`, `<App> <screen label> wireframe` for one screen, or
    `<Collection> wireframes` for a mixed collection) and
    record it: `WF board <run> --id <board id> --url <url> --accent <color>`.
-4. Icon check, only for picks that aren't verified. Create a scratch board titled
+4. Icon check, only for picks without a `looks_like`. Create a scratch board titled
    `<App> icon check (scratch)` and record it with
    `WF board <run> --id <board id> --swatch-board <scratch id>`.
    `WF swatch <names...>` prints a layout: add it to the scratch board with
@@ -171,7 +176,7 @@ WF init 'wireframes/<Name>'
    `crop_ids: [<frame id>]`). If the response lists `Auto-corrected icon name(s)`,
    the swatch shows the substitute under your label: don't use those names. Try
    more names by re-rendering the same frame with `wireframe_edit`. Record the
-   picks in `app.md` and with `WF icons <run> <names...>`.
+   picks in `app.md`.
 
 ## 3. Build each screen, in order
 
@@ -218,7 +223,7 @@ obvious problems before asking for a review. At most 6 renders per screen.
 prompt, filled in:
 
 > Review one wireframe. Read `<this skill's folder>/references/review.md` and
-> `<this skill's folder>/references/design.md`, then follow them exactly.
+> follow it exactly.
 > source: `<absolute path to the screenshot>`; board_id: `<id>`; frame_id: `<id>`.
 > Return only the JSON object.
 

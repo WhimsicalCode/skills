@@ -59,7 +59,8 @@ def test_tabs_take_item_objects_with_icons():
     (["div", {"layout/style": {"margin": {"top": 4}, "flex-direction": "column"}}], "root div can't take margin"),
     (["div", {}], "flex-direction explicitly"),
     (col(["w-shape", {}, text("x")]), "can't have children"),
-    (col(["w-image", {}]), "unknown tag"),
+    (col(["w-img", {}]), "unknown tag"),
+    (col(["w-map", {"deco": "outline"}]), "doesn't take 'deco'"),
     (col(["icon", {"icon-name": "favorite", "deco": "multicolor", "color": "red",
                    "layout/style": {"width": 20, "height": 20}}]), "multicolor icon can't take color"),
     (col(["icon", {"icon-name": "favorite", "deco": "outline", "wf/color": "red",
@@ -67,7 +68,6 @@ def test_tabs_take_item_objects_with_icons():
     (col(["icon", {"icon-name": "favorite", "layout/style": {"width": 20, "height": 20}}]), "deco: outline"),
     (col(["icon", {"icon-name": "favorite", "deco": "outline"}]), "width and height"),
     (col(["w-icon", {"icon-name": "phone"}]), "draws something else"),
-    (col(["w-icon", {"icon-name": "notification"}]), "isn't in the icon set"),
     (col(["w-dropdown", {"items": [{"text": "Home"}]}]), "must be a string"),
     (col(["w-h-tabs", {"items": [{"label": "Home"}]}]), "takes text (required)"),
     (col(["w-toggle", {}]), "w-toggle state"),
@@ -106,7 +106,7 @@ def test_strip_markdown_matches_rendered_text():
 def test_check_command_exit_code(tmp_path):
     good, bad = tmp_path / "good.json", tmp_path / "bad.json"
     good.write_text(json.dumps(col(text("Hello"))))
-    bad.write_text(json.dumps(col(["w-image", {}])))
+    bad.write_text(json.dumps(col(["w-img", {}])))
     assert cli("check", good).returncode == 0
     assert cli("check", bad, check=False).returncode == 1
 
@@ -198,23 +198,12 @@ def test_links_go_under_each_frame(prepared_run, tmp_path):
 
 # ---------------------------------------------------------------- icons and grid
 
-def test_icon_search_prefers_verified_names_and_hides_cloud_vendor_icons():
-    names = [r["name"] for r in wf.search_icons("search")]
-    assert names[0] == "zoom-2"
-    assert not any(n.startswith(("azure-", "aws-")) for n in names)
-    assert any("close" in c for r in wf.search_icons("close") for c in r["concepts"])
-
-
-def test_icons_records_checked_names_and_refuses_misleading_ones(make_run):
-    run = make_run()
-    undescribed = next(n for n in wf.icon_index()["names"]
-                       if n not in wf.icon_index()["descriptions"] and n not in wf.VERIFIED_ICONS)
-    cli("icons", run, undescribed, "globe")
-    assert json.loads((run / "run.json").read_text())["icons_checked"] == sorted([undescribed, "globe"])
-    assert cli("icons", run, "phone", check=False).returncode != 0
-    draft = col(["icon", {"icon-name": undescribed, "deco": "outline", "layout/style": {"width": 20, "height": 20}}])
-    assert not any("no description" in w for w in wf.lint_layout(draft, [undescribed]).warnings)
-    assert any("no description" in w for w in wf.lint_layout(draft).warnings)
+def test_image_avatar_and_map_presets_pass():
+    draft = col(["w-image", {"color": "light-gray", "layout/style": {"height": 120}}],
+                ["w-avatar", {"color": "light-gray"}], ["w-map", {"layout/style": {"height": 200}}])
+    lint = wf.lint_layout(draft)
+    assert (lint.errors, lint.warnings) == ([], [])
+    assert any("border" in w for w in wf.lint_layout(col(["w-image", {"deco": "outline"}])).warnings)
 
 
 def test_swatch_is_a_valid_layout():

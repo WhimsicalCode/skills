@@ -214,10 +214,13 @@ its wireframe at the same size, and moves its Mobbin link underneath.
 4. Last, it groups each screen's components, adds the Mobbin links and the credit
    line, and reports how each screen went.
 
-The design rules live in
-[`references/design.md`](../skills/app-wireframe/references/design.md), and the layout
-techniques that render well in Whimsical in
-[`references/techniques.md`](../skills/app-wireframe/references/techniques.md).
+The general design rules and tested layouts live in the Whimsical MCP's own
+wireframe design guide, which any agent connected to it can read. The skill adds the
+rules for copying app screenshots in
+[`references/design.md`](../skills/app-wireframe/references/design.md), and its draft
+format and extra layouts in
+[`references/techniques.md`](../skills/app-wireframe/references/techniques.md). Icons
+are found by meaning with the MCP's icon lookup.
 
 `wireframes.py` and `arrange.py` work offline: the agent calls Whimsical and Mobbin
 and hands the results to the scripts. `mobbin_download.py` only fetches the image
