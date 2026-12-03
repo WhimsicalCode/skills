@@ -11,6 +11,8 @@ so anyone can follow what the code does.
 Make a flowchart of place_order in src/checkout.py
 ```
 
+![The checkout of a fictional shop as a flowchart: from the pink start, yellow decisions check the cart and the customer, a grey box holds the loop over the cart's items with its dotted orange arrow back, the order is priced and the payment method chosen, a second box holds up to 3 payment attempts, and the main path runs down to the green return, with red arrows off to the side for each refusal and error](code-to-flowchart.png)
+
 Your agent reads the function, writes down its flow step by step with the lines each step stands
 for, checks that it covered every branch of the code, and draws it on a new board: the path the
 code takes when all goes well runs straight down, and the ways out of it branch off to the side.
