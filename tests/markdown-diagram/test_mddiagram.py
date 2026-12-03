@@ -2,13 +2,13 @@ import base64
 import io
 import re
 
-import docsdiagram
+import mddiagram
 import pytest
 from conftest import EXAMPLE, FIXTURES, MERMAID_GUIDE, ROOT, TINY, png, run_script, write_diagram
 
 
 def blocks_of(path):
-    return [(b["start"], b["kind"]) for b in docsdiagram.find([path])]
+    return [(b["start"], b["kind"]) for b in mddiagram.find([path])]
 
 
 # ---------------------------------------------------------------- find
@@ -24,8 +24,8 @@ def test_find_on_the_example():
 
 
 def test_find_gives_each_block_a_stable_id():
-    first = docsdiagram.find([FIXTURES / "docs.md"])
-    again = docsdiagram.find([FIXTURES / "docs.md"])
+    first = mddiagram.find([FIXTURES / "docs.md"])
+    again = mddiagram.find([FIXTURES / "docs.md"])
     assert [b["id"] for b in first] == [b["id"] for b in again]
     assert len({b["id"] for b in first}) == len(first)
 
@@ -34,13 +34,13 @@ def test_find_skips_an_unclosed_fence_and_dependency_folders(tmp_path):
     (tmp_path / "open.md").write_text("```text\na --> b\nc --> d\n")
     (tmp_path / "node_modules").mkdir()
     (tmp_path / "node_modules" / "x.md").write_text("```\na --> b\nc --> d\n```\n")
-    assert docsdiagram.find([tmp_path]) == []
+    assert mddiagram.find([tmp_path]) == []
 
 
 def test_find_on_the_guides_finds_no_diagram_left():
     # The guides' "How it works" diagrams are images now; the only diagram-like blocks left are
     # the example's, kept to try the skill on.
-    left = [b for b in docsdiagram.find([ROOT / "docs"]) if b["kind"] == "ascii"]
+    left = [b for b in mddiagram.find([ROOT / "docs"]) if b["kind"] == "ascii"]
     assert [file_name(b["doc"]) for b in left] == ["architecture.md"]
 
 
@@ -52,11 +52,11 @@ def file_name(path):
 
 
 def problems_of(text):
-    return docsdiagram.check_mermaid(text)[0]
+    return mddiagram.check_mermaid(text)[0]
 
 
 def test_a_tiny_diagram_is_fine():
-    problems, warnings, facts = docsdiagram.check_mermaid(TINY)
+    problems, warnings, facts = mddiagram.check_mermaid(TINY)
     assert (problems, warnings) == ([], [])
     assert facts["type"] == "flowchart" and facts["nodes"] == 5
     assert facts["kinds"] == ["decision", "result", "source", "step"]
@@ -70,12 +70,12 @@ def test_the_examples_in_the_mermaid_guide_check_clean():
 
 
 def test_the_repositorys_own_diagrams_check_clean():
-    diagrams = docsdiagram.diagram_files([ROOT / "docs"])
+    diagrams = mddiagram.diagram_files([ROOT / "docs"])
     assert len(diagrams) >= 6
     for path in diagrams:
         text = path.read_text()
         assert problems_of(text) == [], path
-        assert docsdiagram.board_of(text).get("url", "").startswith("https://whimsical.com/"), path
+        assert mddiagram.board_of(text).get("url", "").startswith("https://whimsical.com/"), path
 
 
 @pytest.mark.parametrize("text, expected", [
@@ -103,13 +103,13 @@ def test_mermaid_that_is_fine(text):
 
 def test_labels_and_link_text_arent_counted_as_boxes():
     text = 'flowchart LR\n  a["Total (EUR) and more[1]"] -->|send (async)| b{"Ok?"}\n'
-    assert docsdiagram.check_mermaid(text)[2]["nodes"] == 2
+    assert mddiagram.check_mermaid(text)[2]["nodes"] == 2
 
 
 def test_too_many_boxes():
     def chain(n):
         return "flowchart TD\n" + "\n".join(f'  n{i}["Step {i}"] --> n{i + 1}["Step {i + 1}"]' for i in range(n - 1))
-    _, warnings, facts = docsdiagram.check_mermaid(chain(16))
+    _, warnings, facts = mddiagram.check_mermaid(chain(16))
     assert facts["nodes"] == 16 and any("16 nodes" in w for w in warnings)
     assert any("too many for a doc" in p for p in problems_of(chain(41)))
 
@@ -137,7 +137,7 @@ def test_build_follows_the_kinds_as_they_change(tmp_path):
     run_script("build", path)
     text = path.read_text()
     assert "classDef actor" in text and "classDef step" not in text
-    assert text.count(docsdiagram.COLOURS_START) == 1
+    assert text.count(mddiagram.COLOURS_START) == 1
 
 
 def test_build_leaves_classes_you_define_alone(tmp_path):
@@ -178,7 +178,7 @@ def test_save_a_png_and_record_the_board(tmp_path):
                      "--doc", tmp_path / "README.md").stdout
     assert (tmp_path / "diagrams" / "how-a-job-runs.png").read_bytes() == png()
     assert "(400x120)" in out and "](diagrams/how-a-job-runs.png)" in out
-    board = docsdiagram.board_of(diagram.read_text())
+    board = mddiagram.board_of(diagram.read_text())
     assert board == {"url": "https://whimsical.com/AbCdEf123456", "folder_id": "Fold3r"}
     assert diagram.read_text().startswith(TINY)
     assert (tmp_path / "export.png").exists()             # the user's export is left where it was
@@ -257,7 +257,7 @@ def test_a_transparent_snapshot_is_laid_on_white():
     draw = ImageDraw.Draw(image)
     draw.rectangle([10, 10, 50, 40], fill=(112, 16, 192, 255))
     draw.line([60, 30, 110, 30], fill=(120, 130, 140, 128), width=3)
-    flat = docsdiagram.on_white(pillow_png(image))
+    flat = mddiagram.on_white(pillow_png(image))
     expected = Image.new("RGBA", image.size, "white")
     expected.alpha_composite(image)
     got = Image.open(io.BytesIO(flat))
@@ -266,8 +266,8 @@ def test_a_transparent_snapshot_is_laid_on_white():
 
 def test_an_opaque_png_is_kept_as_it_is():
     from PIL import Image
-    assert docsdiagram.on_white(pillow_png(Image.new("RGBA", (40, 20), (10, 20, 30, 255)))) is None
-    assert docsdiagram.on_white(png()) is None                       # RGB, nothing to lay on white
+    assert mddiagram.on_white(pillow_png(Image.new("RGBA", (40, 20), (10, 20, 30, 255)))) is None
+    assert mddiagram.on_white(png()) is None                       # RGB, nothing to lay on white
 
 
 def test_save_lays_the_snapshot_on_white(tmp_path):
@@ -280,9 +280,9 @@ def test_save_lays_the_snapshot_on_white(tmp_path):
 
 
 def test_the_repositorys_diagrams_are_on_white():
-    for path in docsdiagram.diagram_files([ROOT / "docs"]):
-        data = docsdiagram.image_of(path).read_bytes()
-        assert docsdiagram.on_white(data) is None, f"{path}: save it again, to lay it on white"
+    for path in mddiagram.diagram_files([ROOT / "docs"]):
+        data = mddiagram.image_of(path).read_bytes()
+        assert mddiagram.on_white(data) is None, f"{path}: save it again, to lay it on white"
 
 
 # ---------------------------------------------------------------- replace and check
@@ -296,7 +296,7 @@ def saved_repo(tmp_path):
     diagram = write_diagram(tmp_path / "docs" / "diagrams")
     (tmp_path / "export.png").write_bytes(png())
     run_script("save", tmp_path / "export.png", "--diagram", diagram, *BOARD)
-    block = docsdiagram.find([doc])[0]
+    block = mddiagram.find([doc])[0]
     return doc, diagram, block
 
 

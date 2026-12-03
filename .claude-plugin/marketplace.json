@@ -149,12 +149,12 @@
       "category": "productivity"
     },
     {
-      "name": "docs-diagram",
+      "name": "markdown-diagram",
       "version": "0.1.0",
       "description": "Put clear diagrams in your Markdown docs, in place of ASCII art: your agent writes each in Mermaid, Whimsical draws it, and the image goes next to the doc with its Mermaid.",
       "source": "./",
       "strict": false,
-      "skills": ["./skills/docs-diagram"],
+      "skills": ["./skills/markdown-diagram"],
       "mcpServers": {
         "whimsical": {
           "type": "http",
@@ -165,7 +165,7 @@
         "name": "Whimsical",
         "url": "https://whimsical.com"
       },
-      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/docs-diagram.md",
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/markdown-diagram.md",
       "repository": "https://github.com/WhimsicalCode/skills",
       "license": "MIT",
       "keywords": ["diagram", "documentation", "docs", "readme", "markdown", "ascii", "flowchart", "architecture-diagram", "developer-tools", "whimsical", "mcp"],

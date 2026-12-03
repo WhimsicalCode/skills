@@ -38,7 +38,7 @@ flowchart TD
   answer it is; `a -.-> b` dotted, for a path that only sometimes happens. Draw only links that
   exist.
 - **Groups**: `subgraph id ["Title"]` ... `end` around boxes that belong together, sparingly.
-- **Kinds**: end each box with `:::<kind>`, from the table below. `docsdiagram.py build` adds
+- **Kinds**: end each box with `:::<kind>`, from the table below. `mddiagram.py build` adds
   the `classDef` lines that colour them, so don't write those yourself.
 
 ### Kinds
@@ -76,8 +76,8 @@ flowchart, or leave the Mermaid in the doc for GitHub to draw.
 
 ## What build and save add
 
-`build` appends a block between `%% docs-diagram colours` and `%% end of docs-diagram colours`
-with a `classDef` for each kind the diagram uses, and replaces it when the kinds change. `save`
+`build` appends a block between `%% markdown-diagram colours` and
+`%% end of markdown-diagram colours` with a `classDef` for each kind the diagram uses, and replaces it when the kinds change. `save`
 appends two comments, the board's link and its folder:
 
 ```text

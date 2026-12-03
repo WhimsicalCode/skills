@@ -1,9 +1,9 @@
 ---
-name: docs-diagram
+name: markdown-diagram
 description: Draw the diagrams in a repository's Markdown docs with Whimsical and put them in the docs as images, in place of ASCII art. Flowcharts of a process, a pipeline or how the parts of a system connect, and other diagrams Mermaid describes, each kept as a Mermaid file next to its image, so anyone can review and change it. Reads the README or doc being written, an ASCII or Mermaid diagram already in it, and the code it explains. Use when writing or updating a README, guide, design doc or other Markdown doc that explains a flow, steps, a pipeline or an architecture, when about to draw an ASCII diagram, or when the user asks to add a diagram to the docs or replace the ASCII diagrams in them, even if they don't say "skill".
 ---
 
-# Docs Diagram
+# Markdown Diagram
 
 Draws a diagram for a Markdown doc with Whimsical, from Mermaid, exports it as an image and puts
 it in the doc. Readers get a clear diagram that renders anywhere Markdown does; the team keeps
@@ -12,7 +12,7 @@ and edit by hand. Use it instead of drawing a diagram in ASCII.
 
 Each diagram is two files in the repository: `<name>.mmd`, the Mermaid you write
 (`references/mermaid.md`), and `<name>.png`, the image Whimsical draws from it, which the doc
-links to. `<this skill's folder>/scripts/docsdiagram.py` does the deterministic work: finding
+links to. `<this skill's folder>/scripts/mddiagram.py` does the deterministic work: finding
 diagrams in docs, checking the Mermaid and adding its colours, checking and saving images, and
 swapping a code block for an image. It never calls Whimsical; you do, and pass on what it prints
 as it is. Run every command from the repository's root, each on its own, with the skill's folder
@@ -37,7 +37,7 @@ the doc; say so in your report, so the user can keep it or drop it.
   README"): list them.
 
   ```bash
-  python3 <this skill's folder>/scripts/docsdiagram.py find docs README.md
+  python3 <this skill's folder>/scripts/mddiagram.py find docs README.md
   ```
 
   It lists each code block that looks like a diagram, with its lines and a `--block` id: ASCII
@@ -71,7 +71,7 @@ Write `<folder>/<name>.mmd` as `references/mermaid.md` says; read it first.
 ## Step 3: Build it
 
 ```bash
-python3 <this skill's folder>/scripts/docsdiagram.py build <folder>/<name>.mmd
+python3 <this skill's folder>/scripts/mddiagram.py build <folder>/<name>.mmd
 ```
 
 It fails with every problem it finds: fix the file and build again. When it passes, it adds the
@@ -84,7 +84,7 @@ The Whimsical MCP tools here are `create_resource` (creates a folder or a board)
 an image) and `delete_resource`.
 
 1. **The folder**, once per repository: if `find` listed one, use it. Otherwise
-   `create_resource` with `resource_type: "folder"` and the title `<repository name> docs
+   `create_resource` with `resource_type: "folder"` and the title `<repository name>
    diagrams`, where the user says, else as the Whimsical MCP's instructions say. Note its id.
 2. **The board**: `create_resource` with `resource_type: "board"`, the folder as `parent_id`, and
    a title that starts with the project's name and says what the diagram shows (`Acme Shop: how
@@ -109,7 +109,7 @@ The image is the board's snapshot, the one `fetch` with `image: true` returns.
   image matters, like a README's main diagram.
 
 ```bash
-python3 <this skill's folder>/scripts/docsdiagram.py save <the image> --diagram <folder>/<name>.mmd --board-url <board link> --folder-id <folder id> --doc <the doc>
+python3 <this skill's folder>/scripts/mddiagram.py save <the image> --diagram <folder>/<name>.mmd --board-url <board link> --folder-id <folder id> --doc <the doc>
 ```
 
 It checks it's a PNG, lays its transparent background on white (Whimsical's snapshots have one,
@@ -125,7 +125,7 @@ reader who can't see the image gets the same. No line breaks, `[` or `]`.
 - **Replacing a code block**: swap exactly that block, by the id `find` gave it.
 
   ```bash
-  python3 <this skill's folder>/scripts/docsdiagram.py replace <doc> --block <id> --diagram <folder>/<name>.mmd --alt "<alt text>"
+  python3 <this skill's folder>/scripts/mddiagram.py replace <doc> --block <id> --diagram <folder>/<name>.mmd --alt "<alt text>"
   ```
 
   If it says the block changed, run `find` again for its new id.
@@ -138,7 +138,7 @@ open the board: most boards are private, so ask before linking one from a public
 ## Step 7: Check and report
 
 ```bash
-python3 <this skill's folder>/scripts/docsdiagram.py check <the docs' folders and files>
+python3 <this skill's folder>/scripts/mddiagram.py check <the docs' folders and files>
 ```
 
 It checks every diagram's Mermaid, its image and its board, that docs link to each image with
@@ -153,7 +153,7 @@ push unless the user asks.
 diagrams, offer to add this line, and add it only if the user says yes:
 
 ```text
-- Don't draw diagrams in ASCII in the docs. Draw them with the docs-diagram skill: each is a Mermaid file and the image Whimsical draws from it, next to the doc.
+- Don't draw diagrams in ASCII in the docs. Draw them with the markdown-diagram skill: each is a Mermaid file and the image Whimsical draws from it, next to the doc.
 ```
 
 ## Updating a diagram

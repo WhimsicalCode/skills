@@ -5,11 +5,11 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS = ROOT / "skills" / "docs-diagram" / "scripts"
-SCRIPT = SCRIPTS / "docsdiagram.py"
+SCRIPTS = ROOT / "skills" / "markdown-diagram" / "scripts"
+SCRIPT = SCRIPTS / "mddiagram.py"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
-EXAMPLE = ROOT / "docs" / "examples" / "docs-diagram" / "architecture.md"
-MERMAID_GUIDE = ROOT / "skills" / "docs-diagram" / "references" / "mermaid.md"
+EXAMPLE = ROOT / "docs" / "examples" / "markdown-diagram" / "architecture.md"
+MERMAID_GUIDE = ROOT / "skills" / "markdown-diagram" / "references" / "mermaid.md"
 sys.path.insert(0, str(SCRIPTS))
 
 

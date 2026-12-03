@@ -1,6 +1,6 @@
-![Any ASCII art, as a diagram.](covers/docs-diagram.png)
+![Any ASCII art, as a diagram.](covers/markdown-diagram.png)
 
-# Docs Diagram
+# Markdown Diagram
 
 Put clear diagrams in your Markdown docs, drawn by [Whimsical](https://whimsical.com) from
 Mermaid. Your agent writes each diagram in Mermaid, has Whimsical draw it, and puts the image in
@@ -11,7 +11,7 @@ It replaces the ASCII diagrams already there, and draws new ones for the docs it
 Replace the ASCII diagrams in our docs with Whimsical diagrams
 ```
 
-![Before and after: an ASCII diagram of a fictional shop's order flow, made of dashes, pipes and plus signs, and the same flow as a Whimsical flowchart, from the customer placing an order through the Orders API, a stock check, the orders database and the fulfilment worker, to the carrier and the emails](docs-diagram.png)
+![Before and after: an ASCII diagram of a fictional shop's order flow, made of dashes, pipes and plus signs, and the same flow as a Whimsical flowchart, from the customer placing an order through the Orders API, a stock check, the orders database and the fulfilment worker, to the carrier and the emails](markdown-diagram.png)
 
 The images render anywhere Markdown does, GitHub included. To change a diagram, change its
 Mermaid and ask your agent to draw it again, or open its board in Whimsical and edit it by hand.
@@ -60,7 +60,7 @@ agent reads and edits the docs with its own tools.
 With [Node.js](https://nodejs.org) installed, run this in a terminal:
 
 ```sh
-npx skills add WhimsicalCode/skills --skill docs-diagram --agent claude-code -g
+npx skills add WhimsicalCode/skills --skill markdown-diagram --agent claude-code -g
 claude mcp add --transport http --scope user whimsical https://mcp.whimsical.com/mcp
 ```
 
@@ -72,7 +72,7 @@ Or install it as a plugin, which adds the Whimsical MCP server for you:
 
 ```text
 /plugin marketplace add WhimsicalCode/skills
-/plugin install docs-diagram@whimsical
+/plugin install markdown-diagram@whimsical
 ```
 
 If you already had Whimsical configured, you'll see it twice in `/mcp`; disable one.
@@ -83,7 +83,7 @@ Not tested there yet. If you try it, please
 [tell us how it went](https://github.com/WhimsicalCode/skills/issues).
 
 1. Download
-   [`docs-diagram.zip`](https://github.com/WhimsicalCode/skills/releases/latest/download/docs-diagram.zip).
+   [`markdown-diagram.zip`](https://github.com/WhimsicalCode/skills/releases/latest/download/markdown-diagram.zip).
 2. In Claude, open **Customize** (on claude.ai, [claude.ai/customize/skills](https://claude.ai/customize/skills)),
    click **Add**, then **Upload skill**, drop the zip and click **Upload**.
 3. Still in **Customize**, under **Connectors**, add Whimsical.
@@ -95,14 +95,14 @@ Then attach the doc, or paste it into the chat.
 With [Node.js](https://nodejs.org) installed, run this in a terminal:
 
 ```sh
-npx skills add WhimsicalCode/skills --skill docs-diagram --agent cursor -g
+npx skills add WhimsicalCode/skills --skill markdown-diagram --agent cursor -g
 ```
 
 Replace `cursor` with `codex`, `github-copilot`, `gemini-cli` or
 [another agent's name](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 This copies the skill where your agent looks for skills, using the open
 [skills](https://github.com/vercel-labs/skills) installer. Without Node.js, unzip
-[`docs-diagram.zip`](https://github.com/WhimsicalCode/skills/releases/latest/download/docs-diagram.zip)
+[`markdown-diagram.zip`](https://github.com/WhimsicalCode/skills/releases/latest/download/markdown-diagram.zip)
 into that folder yourself. Either way, then add the Whimsical MCP server following your
 agent's MCP guide, or [Whimsical's](https://whimsical.com/learn/integrations/mcp).
 
@@ -137,9 +137,9 @@ yes.
 
 ### Try it on the example
 
-[`examples/docs-diagram/architecture.md`](examples/docs-diagram/architecture.md) explains how an
-order goes through a fictional shop, with an ASCII diagram and a file tree. Copy it into a new
-folder, start your agent there and ask:
+[`examples/markdown-diagram/architecture.md`](examples/markdown-diagram/architecture.md)
+explains how an order goes through a fictional shop, with an ASCII diagram and a file tree. Copy
+it into a new folder, start your agent there and ask:
 
 ```text
 Replace the ASCII diagram in architecture.md with a Whimsical diagram
@@ -149,20 +149,20 @@ It replaces the diagram, as in the picture above, and leaves the file tree as it
 
 ## How it works
 
-![How it works: a doc, or the ASCII diagram in it, goes to your agent, which writes the Mermaid; docsdiagram.py build checks it and adds its colours, and a new Whimsical board draws it; the board's PNG goes through docsdiagram.py save and replace, and the doc ends up with the image](how-it-works/docs-diagram.png)
+![How it works: a doc, or the ASCII diagram in it, goes to your agent, which writes the Mermaid; mddiagram.py build checks it and adds its colours, and a new Whimsical board draws it; the board's PNG goes through mddiagram.py save and replace, and the doc ends up with the image](how-it-works/markdown-diagram.png)
 
-1. `docsdiagram.py find` lists the code blocks in your docs that look like diagrams: ASCII art,
+1. `mddiagram.py find` lists the code blocks in your docs that look like diagrams: ASCII art,
    Mermaid and file trees, each with an id.
 2. The agent writes each diagram in Mermaid, `<name>.mmd`: its boxes, each of a kind (an input,
    a step, a store, a decision, a result) with its shape, and its arrows.
-   [`mermaid.md`](../skills/docs-diagram/references/mermaid.md) describes it.
-3. `docsdiagram.py build` checks the Mermaid and adds the colours for its kinds of box, as
+   [`mermaid.md`](../skills/markdown-diagram/references/mermaid.md) describes it.
+3. `mddiagram.py build` checks the Mermaid and adds the colours for its kinds of box, as
    Mermaid `classDef` lines, so the diagram looks the same everywhere.
 4. The agent has Whimsical draw the Mermaid on a new board, checks a snapshot, and saves the
-   image with `docsdiagram.py save`, which checks it's a PNG, puts its background on white so it
+   image with `mddiagram.py save`, which checks it's a PNG, puts its background on white so it
    reads in dark mode too, and notes the board in the `.mmd` file.
-5. `docsdiagram.py replace` swaps exactly the ASCII block for the image, and nothing else in the
-   doc. `docsdiagram.py check` then checks every diagram, its image and the links to it.
+5. `mddiagram.py replace` swaps exactly the ASCII block for the image, and nothing else in the
+   doc. `mddiagram.py check` then checks every diagram, its image and the links to it.
 
 The script uses only Python's standard library and never calls Whimsical or any other tool.
 

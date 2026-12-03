@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Put Whimsical diagrams in Markdown docs as images, drawn from Mermaid kept next to them.
 
-    python3 docsdiagram.py find [<path> ...] [--json]
-    python3 docsdiagram.py build <name>.mmd
-    python3 docsdiagram.py save <image> --diagram <name>.mmd [--board-url URL [--folder-id ID]] [--doc DOC]
-    python3 docsdiagram.py replace <doc.md> --block ID --diagram <name>.mmd --alt TEXT [--link URL]
-    python3 docsdiagram.py check [<path> ...]
+    python3 mddiagram.py find [<path> ...] [--json]
+    python3 mddiagram.py build <name>.mmd
+    python3 mddiagram.py save <image> --diagram <name>.mmd [--board-url URL [--folder-id ID]] [--doc DOC]
+    python3 mddiagram.py replace <doc.md> --block ID --diagram <name>.mmd --alt TEXT [--link URL]
+    python3 mddiagram.py check [<path> ...]
 
 A diagram is two files side by side, both meant to be committed: `<name>.mmd`, its Mermaid, the
 source anyone can read, review and change; and `<name>.png`, the image Whimsical drew from it,
@@ -53,7 +53,7 @@ KINDS = {
     "decision": "fill:#e3cff3,stroke:#730fc3",                 # a question, {"..."}
     "result":   "fill:#730fc3,stroke:#730fc3,color:#fff",      # where it ends, (["..."])
 }
-COLOURS_START, COLOURS_END = "%% docs-diagram colours", "%% end of docs-diagram colours"
+COLOURS_START, COLOURS_END = "%% markdown-diagram colours", "%% end of markdown-diagram colours"
 BOARD_LINE, FOLDER_LINE = "%% Whimsical board: ", "%% Whimsical folder: "
 WARN_NODES, MAX_NODES = 15, 40
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
@@ -75,7 +75,7 @@ CLASS_DEF = re.compile(r"^\s*classDef\s+([\w,-]+)", re.M)
 
 
 def fail(message):
-    sys.exit(f"docsdiagram: {message}")
+    sys.exit(f"mddiagram: {message}")
 
 
 def plural(n, word):

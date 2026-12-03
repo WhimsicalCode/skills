@@ -12,7 +12,7 @@ before changing a skill and [CONTRIBUTING.md](CONTRIBUTING.md) before adding one
   `uv run --group dev pytest tests/<name>` for each skill you touched.
 - Bump the skill's version in `marketplace.json` when you change it.
 - Don't draw flowcharts or other diagrams in ASCII in the docs. Draw them with Whimsical,
-  following [skills/docs-diagram/SKILL.md](skills/docs-diagram/SKILL.md): each is a PNG with
+  following [skills/markdown-diagram/SKILL.md](skills/markdown-diagram/SKILL.md): each is a PNG with
   its Mermaid, a `.mmd` file, next to it (a guide's "How it works" goes in
   `docs/how-it-works/`), in its blue and dark purple.
 - A new skill needs a cover for whimsical.com/skills: follow
