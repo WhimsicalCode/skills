@@ -8,11 +8,10 @@ skills/app-wireframe/
   SKILL.md                 the workflow the agent follows
   references/              design rules, layout techniques, review and arrange guides
   scripts/
-    wireframes.py          run progress, draft checks, grouping, links, icons, grid
+    wireframes.py          run progress, draft checks, links, icon swatch, grid
     arrange.py             places dropped screenshots next to their wireframes
     mobbin_download.py     downloads and crops the Mobbin screens of a shortlist
     mobbin_link.py         reads a pasted Mobbin link: app, screen tags, search query
-    icon_index.json        icon names, aliases and descriptions for the icon search
 tests/app-wireframe/       tests for the scripts
 ```
 

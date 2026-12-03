@@ -79,6 +79,9 @@ PROPS = {
     "w-lorem": {"color", "size", "font-size", "text-align"},
     "w-block-font": {"color", "size", "font-size", "text-align"},
     "w-icon": {"color", "icon-name"},
+    "w-image": {"color", "deco"},
+    "w-avatar": {"color", "deco"},
+    "w-map": {"color"},
     "shape": {"text", "shape-type", "color", "deco"},
     "text": {"text", "color", "font-size", "text-align"},
     "link": {"text", "url"},
@@ -87,27 +90,6 @@ PROPS = {
 TABS = {"w-h-tabs", "w-v-tabs"}
 TAB_ITEM_KEYS = {"text", "icon-name", "selected"}
 
-# Icon names known to draw the expected glyph as an outline icon.
-VERIFIED_ICONS = {
-    "zoom-2": "search magnifier", "favorite": "heart", "single-01": "person", "single-02": "person (alt)",
-    "basket": "shopping basket", "shopping-cart": "cart (filled look)", "house": "home",
-    "home-2": "home with person", "cutlery": "fork and knife", "apple-2": "apple", "bag-16": "shopping bag",
-    "table": "table", "arrow-right": "arrow right", "ctrl-down": "chevron down", "ctrl-right": "chevron right",
-    "ctrl-left": "chevron left (back)", "e-add": "plus", "e-delete": "minus", "small-add": "small plus",
-    "small-delete": "small minus", "bold-add": "heavy plus (filled)", "tag": "price tag",
-    "grid-interface": "2x2 grid", "gallery-view": "4-pane grid", "apps": "four circles", "box": "archive box",
-    "chat": "speech bubble", "comment": "round speech bubble", "chat-33": "two speech bubbles",
-    "phone-2": "phone handset", "car-2": "car", "menu-8": "hamburger menu", "shield": "shield with star",
-    "upload": "share (tray with up arrow)", "share-2": "share nodes", "upload-2": "upload box",
-    "image": "picture placeholder", "security": "split shield", "lock": "padlock",
-    "calendar": "calendar", "globe": "globe", "briefcase-24": "briefcase", "circle-08": "person in circle",
-    "clock": "clock", "time-clock": "clock with arrow",
-    "launch": "external link (box with arrow out)", "refund": "refund (coin with return arrow)",
-    "alert-circle-i": "info circle", "alert-circle-exc": "alert / report circle with exclamation",
-    "e-remove": "close X", "preferences": "filter sliders", "copy-2": "copy (two squares)",
-    "cart-simple-add": "add to cart", "dots": "more (three horizontal dots)", "arrow-down": "arrow down",
-    "verified": "verified badge with check", "bell-55": "notification bell", "box-2": "package box (orders)",
-}
 # Names that draw a different icon than the word suggests, with what to use instead. The MCP maps
 # plus, minus, close, x, search, heart, home, user, chevron-*, hamburger and bell to the usual glyph.
 BAD_ICONS = {"phone": "phone-2", "shield-check": "shield",
@@ -182,7 +164,7 @@ def cmd_init(args):
     run.mkdir(parents=True, exist_ok=True)
     (run / "drafts").mkdir(exist_ok=True)
     state = {"app": app, "source": str(source), "created": now(), "board_id": None, "board_url": None,
-             "accent": None, "icons_checked": [], "screens": screens}
+             "accent": None, "screens": screens}
     save(run, state)
     print(json.dumps({"run": str(run), "app": app, "screens": [(s["key"], s["label"], s["mobbin_url"])
                                                               for s in screens]}, indent=1, ensure_ascii=False))
@@ -223,17 +205,6 @@ def cmd_set(args):
     print(json.dumps(screen, ensure_ascii=False))
 
 
-def cmd_icons(args):
-    state = load(args.run)
-    known = set(icon_index().get("names", []))
-    bad = [n for n in args.names if n in BAD_ICONS or (known and n not in known)]
-    if bad:
-        sys.exit(f"Not recording names that are misleading or not in the icon set: {', '.join(bad)}")
-    state["icons_checked"] = sorted(set(state.get("icons_checked", [])) | set(args.names))
-    save(args.run, state)
-    print(json.dumps(state["icons_checked"]))
-
-
 def cmd_status(args):
     state = load(args.run)
     print(f"{state['app']}  board: {state.get('board_url') or state.get('board_id')}  accent: {state.get('accent')}"
@@ -251,8 +222,7 @@ def cmd_status(args):
 # ---------------------------------------------------------------- draft checks
 
 class Lint:
-    def __init__(self, checked_icons=()):
-        self.checked_icons = set(checked_icons)
+    def __init__(self):
         self.errors, self.warnings = [], []
         self.leaves = []
         self.groups = {}
@@ -340,7 +310,7 @@ def walk(lint, node, path, depth, parent, group):
             walk(lint, child, f"{path}/{i}", depth + 1, {"flex-direction": direction, **style}, group)
         return
     if tag not in PROPS:
-        lint.error(path, f"unknown tag {tag!r} (there's no w-image, w-map or w-avatar; see techniques.md)")
+        lint.error(path, f"unknown tag {tag!r}")
         return
     if children:
         lint.error(path, f"{tag} can't have children; layer it with a negative margin instead")
@@ -383,7 +353,8 @@ def walk(lint, node, path, depth, parent, group):
         lint.error(path, "pos must be between 0 and 1 (stars round to whole stars: stars / 5)")
     if tag == "w-toggle" and "state" not in attrs:
         lint.error(path, "set w-toggle state (selected or unselected); the default looks on")
-    if tag == "w-shape" and attrs.get("icon-name") == "image" and attrs.get("deco") != "fill":
+    if ((tag == "w-shape" and attrs.get("icon-name") == "image" and attrs.get("deco") != "fill")
+            or (tag == "w-image" and attrs.get("deco", "fill") != "fill")):
         lint.warn(path, "image placeholder with a border looks heavy: use deco fill (light-gray on white, "
                         "white on light-gray surfaces)")
     if (tag == "w-shape" and attrs.get("deco") == "outline" and attrs.get("shape-type", "rect") == "rect"
@@ -422,24 +393,12 @@ def check_items(lint, path, tag, items):
 
 
 def check_icon(lint, path, name):
-    index = icon_index()
-    known = set(index.get("names", []))
     if name in BAD_ICONS:
         lint.error(path, f"icon-name {name!r} draws something else; use {BAD_ICONS[name]}")
-    elif known and name not in known:
-        target = index.get("aliases", {}).get(name)
-        if target:
-            lint.warn(path, f"icon-name {name!r} is an alias of {target!r}; use the real name")
-        else:
-            lint.error(path, f"icon-name {name!r} isn't in the icon set: the MCP refuses it or swaps in a close "
-                             "match. Find a real name with `wireframes.py icon <concept>`")
-    elif (name not in VERIFIED_ICONS and name not in lint.checked_icons
-          and name not in index.get("descriptions", {})):
-        lint.warn(path, f"icon-name {name!r} exists but has no description; check it in a swatch first")
 
 
-def lint_layout(layout, checked_icons=()):
-    lint = Lint(checked_icons)
+def lint_layout(layout):
+    lint = Lint()
     if not is_hiccup(layout) or layout[0] != "div":
         lint.error("$", 'root must be ["div", {...}, ...]')
         return lint
@@ -479,7 +438,7 @@ def cmd_prepare(args):
     if not draft.exists():
         sys.exit(f"Write the draft to {draft} first.")
     layout = json.loads(draft.read_text())
-    lint = lint_layout(layout, state.get("icons_checked", []))
+    lint = lint_layout(layout)
     report(lint)
     if lint.errors:
         sys.exit(f"{len(lint.errors)} error(s); fix the draft before rendering.")
@@ -554,64 +513,6 @@ def cmd_links(args):
 
 
 # ---------------------------------------------------------------- icons
-
-_ICON_INDEX = None
-
-
-def icon_index():
-    global _ICON_INDEX
-    if _ICON_INDEX is None:
-        path = Path(__file__).with_name("icon_index.json")
-        _ICON_INDEX = json.loads(path.read_text()) if path.exists() else {"concepts": {}, "descriptions": {}}
-    return _ICON_INDEX
-
-
-def search_icons(query, limit=8):
-    """Concept-first icon search: aliases and states first, then visual descriptions and verified names."""
-    index = icon_index()
-    descriptions = index["descriptions"]
-    words = [w for w in re.split(r"[^a-z0-9]+", query.lower()) if w]
-    scores = {}
-
-    def add(name, points, concept=None):
-        entry = scores.setdefault(name, {"name": name, "score": 0, "concepts": set()})
-        entry["score"] += points
-        if concept:
-            entry["concepts"].add(concept)
-
-    for concept, data in index["concepts"].items():
-        terms = [concept, *data.get("aliases", [])]
-        exact = query.lower().strip() in terms
-        hits = sum(any(w == t or w in t.split() for t in terms) for w in words)
-        if exact or hits:
-            add(data["icon-name"], 10 if exact else 5 * hits, concept)
-            for label, name in {**data.get("states", {}), **data.get("variants", {})}.items():
-                add(name, 6 if exact else 3 * hits, f"{concept} ({label})")
-    for name, text in descriptions.items():
-        hits = sum(w in text.lower() for w in words) + 2 * sum(w in name for w in words)
-        if hits:
-            add(name, hits)
-    for name, text in VERIFIED_ICONS.items():
-        hits = sum(w in text or w in name for w in words)
-        if hits:
-            add(name, 12 * hits)
-    vendor = re.compile(r"^(aws|amazon|azure|gcp|google-cloud)-")
-    if not any(vendor.match(w + "-") for w in words):
-        scores = {n: e for n, e in scores.items() if not vendor.match(n)}
-    results = []
-    for entry in sorted(scores.values(), key=lambda e: -e["score"])[:limit]:
-        name = entry["name"]
-        results.append({"name": name, "concepts": sorted(entry["concepts"]),
-                        "looks_like": descriptions.get(name) or VERIFIED_ICONS.get(name, ""),
-                        "checked_outline": name in VERIFIED_ICONS,
-                        "avoid": BAD_ICONS.get(name)})
-    return results
-
-
-def cmd_icon(args):
-    for query in args.queries:
-        print(json.dumps({"query": query, "results": search_icons(query, args.limit)}, ensure_ascii=False))
-
 
 def cmd_swatch(args):
     if len(args.names) > 50:
@@ -718,14 +619,6 @@ def main():
     p.add_argument("run")
     p.add_argument("listing")
     p.set_defaults(func=cmd_links)
-    p = sub.add_parser("icon", help="find icon names by meaning, with visual descriptions")
-    p.add_argument("queries", nargs="+", help="one concept per argument, e.g. 'share' 'notification bell'")
-    p.add_argument("--limit", type=int, default=6)
-    p.set_defaults(func=cmd_icon)
-    p = sub.add_parser("icons", help="record icon names you checked by eye in a swatch")
-    p.add_argument("run")
-    p.add_argument("names", nargs="+")
-    p.set_defaults(func=cmd_icons)
     p = sub.add_parser("swatch", help="layout of a labelled icon swatch, to check icons by eye")
     p.add_argument("names", nargs="+")
     p.set_defaults(func=cmd_swatch)

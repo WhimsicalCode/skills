@@ -11,7 +11,8 @@ on your findings, and a pass you didn't mean wastes the user's time.
   `{"id": board_id, "image": true, "crop_ids": [frame_id]}`. If the image is blank
   or clearly not the screen, fetch once more after a few seconds; if it still
   fails, fail with a major finding.
-- The design rules: `design.md` next to this file. Read them first.
+- The design rules: call `how_to` with `{"topic": "wireframe-design"}`, then read
+  `design.md` next to this file. Read both first.
 
 Use only those read-only calls. Never edit the board.
 
@@ -23,24 +24,13 @@ expected; branding, photos and exact hues don't matter. Surface contrast,
 boundaries and control treatment do matter when they carry containment, layering,
 emphasis or interaction type.
 
-1. What belongs together in the source but is separated in the wireframe? What is
-   grouped wrongly? (A title and its rating stay a compact stack, whatever the
-   height of the buttons beside them.)
-2. Are image regions, labels, controls and overlays classified correctly? One
-   placeholder per image region; text printed on products isn't UI.
-3. Are functional controls missing or invented? Are states kept: selected tab or
-   chip, disabled options, filled vs outline icons, toggles, struck prices?
-4. Do relative sizes, order, line counts, spacing between groups and partial
-   visibility (clipped carousel cards, peeking sections) match?
-5. Does anything run past the screen, overlap unintentionally, or get clipped? Do
-   floating controls cover something unobstructed in the source?
-6. Does each icon mean the same thing as the source icon?
-7. Is the type hierarchy right: headings vs body vs metadata, badges secondary?
-8. Lo-fi style: are cards and image placeholders filled, not outlined boxes? Does
-   a modal keep a dimmed backdrop? Are filled buttons still filled and floating
-   calls to action still visible? These are major when they change how the screen
-   reads: a card that looks like an input, a sheet that doesn't read as a modal, a
-   missing floating button.
+Judge against the guide's "Check it" list and `design.md`. In particular: grouping
+(a title and its rating stay a compact stack, whatever the height of the buttons
+beside them), missing or invented controls, lost states, relative sizes and line
+counts, partial content cut like the source, anything past the screen edge or
+overlapping, icon meaning, type hierarchy, and lo-fi style where it changes how the
+screen reads (a card that looks like an input, a sheet without its backdrop, a
+missing floating button).
 
 Report only concrete, visible differences, not pixel measurements. Don't invent
 findings to fill a quota. Pass only when there are no major findings.
