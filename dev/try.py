@@ -95,7 +95,9 @@ def run_headless(agent, servers, prompt, run, env=None):
         # Codex on its own can't ask, so it cancels MCP calls that need approval: approve the skill's servers.
         approve = [arg for name in servers
                    for arg in ["-c", f'mcp_servers.{name}.default_tools_approval_mode="approve"']]
-        command = ["codex", "exec", "--full-auto", "--skip-git-repo-check", *codex_config(servers), *approve, prompt]
+        # Its sandbox has no network unless asked; the skills' scripts need it (website-sitemap fetches).
+        command = ["codex", "exec", "--sandbox", "workspace-write", "-c", "sandbox_workspace_write.network_access=true",
+                   "--skip-git-repo-check", *codex_config(servers), *approve, prompt]
     print(f"\nRunning {agent} on its own in {run}. This takes a few minutes.", flush=True)
     started = time.monotonic()
     result = subprocess.run(command, cwd=run, capture_output=True, text=True, check=False, env=env)
