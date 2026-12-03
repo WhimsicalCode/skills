@@ -1,0 +1,24 @@
+flowchart LR
+  src[/"robots.txt,<br>sitemap.xml"/]:::source
+  fetch["sitemap.py fetch"]:::step
+  pages["pages.txt"]:::data
+  labels["labels.json"]:::data
+  draw["sitemap.py draw"]:::step
+  text["mindmap.md or<br>flowchart.mmd"]:::data
+  board(["Whimsical board"]):::result
+  src --> fetch
+  fetch --> pages
+  pages --> draw
+  draw --> text
+  text --> board
+  labels --> draw
+
+%% markdown-diagram colours
+  classDef source fill:#d4e7f7,stroke:#2987d7
+  classDef step fill:#730fc3,stroke:#730fc3,color:#fff
+  classDef data fill:#e3cff3,stroke:#730fc3
+  classDef result fill:#730fc3,stroke:#730fc3,color:#fff
+%% end of markdown-diagram colours
+
+%% Whimsical board: https://whimsical.com/YN2U276gA6TW8z3uGKdZjr
+%% Whimsical folder: EGejVjSw96RgGurAQmVbuL

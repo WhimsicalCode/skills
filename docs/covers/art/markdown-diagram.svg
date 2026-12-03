@@ -1,0 +1,68 @@
+<svg viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Input: a Markdown doc with an ASCII diagram in it: dashed boxes and dashed arrows, in grey,
+       between lines of text. -->
+  <rect x="56" y="110" width="236" height="300" rx="14" fill="#f6f4f8" stroke="#e1dce5" stroke-width="2"/>
+  <rect x="78" y="132" width="104" height="12" rx="6" fill="#d6d0db"/>
+  <g fill="#e1dce5">
+    <rect x="78" y="160" width="186" height="8" rx="4"/>
+    <rect x="78" y="176" width="150" height="8" rx="4"/>
+    <rect x="78" y="350" width="180" height="8" rx="4"/>
+    <rect x="78" y="366" width="164" height="8" rx="4"/>
+    <rect x="78" y="382" width="120" height="8" rx="4"/>
+  </g>
+  <g stroke="#b8b0bc" stroke-width="2" stroke-dasharray="4 3">
+    <rect x="80" y="208" width="58" height="28"/>
+    <rect x="178" y="208" width="66" height="28"/>
+    <rect x="178" y="286" width="66" height="28"/>
+    <path d="M142 222H170"/>
+    <path d="M211 240V278"/>
+  </g>
+  <g stroke="#b8b0bc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M166 217L172 222L166 227"/>
+    <path d="M206 274L211 280L216 274"/>
+  </g>
+  <g fill="#d6d0db">
+    <rect x="92" y="218" width="34" height="8" rx="4"/>
+    <rect x="192" y="218" width="38" height="8" rx="4"/>
+    <rect x="192" y="296" width="38" height="8" rx="4"/>
+  </g>
+
+  <!-- The arrow, as on the site's other cards. -->
+  <path d="M322 260H392" stroke="#b8b0bc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M392 254L401 260L392 266Z" fill="#b8b0bc"/>
+
+  <!-- Output: the same doc, with the diagram as an image: a blue input, a purple step, a
+       decision, and the result in strong purple. -->
+  <rect x="414" y="110" width="266" height="300" rx="14" fill="#f6f4f8" stroke="#e1dce5" stroke-width="2"/>
+  <rect x="436" y="132" width="104" height="12" rx="6" fill="#d6d0db"/>
+  <g fill="#e1dce5">
+    <rect x="436" y="160" width="214" height="8" rx="4"/>
+    <rect x="436" y="176" width="172" height="8" rx="4"/>
+    <rect x="436" y="350" width="206" height="8" rx="4"/>
+    <rect x="436" y="366" width="186" height="8" rx="4"/>
+    <rect x="436" y="382" width="136" height="8" rx="4"/>
+  </g>
+  <rect x="434" y="198" width="226" height="134" rx="10" fill="#fbfafc" stroke="#eae6ed" stroke-width="2"/>
+  <g stroke="#c9c1cd" stroke-width="2" stroke-linecap="round">
+    <path d="M494 236H506"/>
+    <path d="M552 236H564"/>
+    <path d="M610 236H622"/>
+    <path d="M588 254V282"/>
+  </g>
+  <g fill="#c9c1cd">
+    <path d="M506 231L512 236L506 241Z"/>
+    <path d="M564 231L570 236L564 241Z"/>
+    <path d="M622 231L628 236L622 241Z"/>
+    <path d="M583 282L588 288L593 282Z"/>
+  </g>
+  <path d="M452 224H492L482 248H442Z" fill="#d6e7ff" stroke="#5a9eff" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="512" y="223" width="40" height="26" rx="4" fill="#9e39e5" stroke="#731bb2" stroke-width="2"/>
+  <path d="M588 218L608 236L588 254L568 236Z" fill="#efd9ff" stroke="#cf8bff" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="628" y="225" width="24" height="22" rx="11" fill="#dfb2ff" stroke="#cf8bff" stroke-width="2"/>
+  <rect x="558" y="288" width="60" height="26" rx="13" fill="#9e39e5" stroke="#731bb2" stroke-width="2"/>
+  <g fill="#fbfafc">
+    <rect x="522" y="232" width="20" height="8" rx="4"/>
+    <rect x="572" y="297" width="32" height="8" rx="4"/>
+  </g>
+  <rect x="456" y="232" width="24" height="8" rx="4" fill="#8bbbff"/>
+</svg>

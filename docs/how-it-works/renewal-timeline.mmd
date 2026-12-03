@@ -1,0 +1,22 @@
+flowchart LR
+  src[/"Email, CRM,<br>pasted thread"/]:::source
+  usage[/"Usage numbers<br>(optional)"/]:::source
+  events["events.json"]:::data
+  build["build_board.py"]:::step
+  board(["Whimsical board"]):::result
+  summary(["Renewal summary"]):::result
+  src --> events
+  usage -.-> events
+  events --> build
+  build --> board
+  events --> summary
+
+%% markdown-diagram colours
+  classDef source fill:#d4e7f7,stroke:#2987d7
+  classDef step fill:#730fc3,stroke:#730fc3,color:#fff
+  classDef data fill:#e3cff3,stroke:#730fc3
+  classDef result fill:#730fc3,stroke:#730fc3,color:#fff
+%% end of markdown-diagram colours
+
+%% Whimsical board: https://whimsical.com/LPZU53SyDzkN1ZmvYz2UPV
+%% Whimsical folder: EGejVjSw96RgGurAQmVbuL

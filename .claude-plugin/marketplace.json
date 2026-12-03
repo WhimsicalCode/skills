@@ -147,6 +147,29 @@
       "license": "MIT",
       "keywords": ["org-chart", "organizational-chart", "org-structure", "reporting-lines", "hr", "hris", "people", "rippling", "bamboohr", "whimsical", "mcp"],
       "category": "productivity"
+    },
+    {
+      "name": "markdown-diagram",
+      "version": "0.1.0",
+      "description": "Put clear diagrams in your Markdown docs, in place of ASCII art: your agent writes each in Mermaid, Whimsical draws it, and the image goes next to the doc with its Mermaid.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/markdown-diagram"],
+      "mcpServers": {
+        "whimsical": {
+          "type": "http",
+          "url": "https://mcp.whimsical.com/mcp"
+        }
+      },
+      "author": {
+        "name": "Whimsical",
+        "url": "https://whimsical.com"
+      },
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/markdown-diagram.md",
+      "repository": "https://github.com/WhimsicalCode/skills",
+      "license": "MIT",
+      "keywords": ["diagram", "documentation", "docs", "readme", "markdown", "ascii", "flowchart", "architecture-diagram", "developer-tools", "whimsical", "mcp"],
+      "category": "development"
     }
   ]
 }

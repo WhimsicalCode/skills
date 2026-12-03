@@ -1,0 +1,23 @@
+flowchart LR
+  src[/"A function, a file,<br>pasted code"/]:::source
+  agent["Your agent<br>reads it"]:::actor
+  flow["<function>.json<br>its steps and links,<br>with their lines"]:::data
+  script["codeflow.py<br>check, build"]:::step
+  chart["<function>.chart.json"]:::data
+  board(["New Whimsical board,<br>drawn by Whimsical"]):::result
+  src --> agent
+  agent --> flow
+  flow --> script
+  script --> chart
+  chart --> board
+
+%% markdown-diagram colours
+  classDef source fill:#d4e7f7,stroke:#2987d7
+  classDef actor fill:#2987d7,stroke:#2987d7,color:#fff
+  classDef step fill:#730fc3,stroke:#730fc3,color:#fff
+  classDef data fill:#e3cff3,stroke:#730fc3
+  classDef result fill:#730fc3,stroke:#730fc3,color:#fff
+%% end of markdown-diagram colours
+
+%% Whimsical board: https://whimsical.com/ShZgircfMMddCeVtxg7zvE
+%% Whimsical folder: EGejVjSw96RgGurAQmVbuL

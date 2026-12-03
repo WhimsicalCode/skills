@@ -11,13 +11,10 @@ before changing a skill and [CONTRIBUTING.md](CONTRIBUTING.md) before adding one
   `uv run --group dev ruff check .`, then `uv run --group dev pytest tests/repo` and
   `uv run --group dev pytest tests/<name>` for each skill you touched.
 - Bump the skill's version in `marketplace.json` when you change it.
-- Don't draw flowcharts or other diagrams in ASCII in the docs. Make them with the Whimsical
-  MCP (a flowchart on a new board, via `add_board_content`), export the snapshot with
-  `fetch` and `image: true`, save the PNG in `docs/how-it-works/` (or next to the guide), and
-  link it with alt text that says what the diagram shows. Use only blue and dark purple, as
-  the covers do: blue for sources and the agent's steps, dark purple for files, scripts and
-  the result. Flowcharts only take `purple`, so recolour those shapes to `dark-purple` with
-  `edit_board` before exporting. See any guide's `## How it works` for the style.
+- Don't draw flowcharts or other diagrams in ASCII in the docs. Draw them with Whimsical,
+  following [skills/markdown-diagram/SKILL.md](skills/markdown-diagram/SKILL.md): each is a PNG with
+  its Mermaid, a `.mmd` file, next to it (a guide's "How it works" goes in
+  `docs/how-it-works/`), in its blue and dark purple.
 - A new skill needs a cover for whimsical.com/skills: follow
   [docs/covers/README.md](docs/covers/README.md), then render and look at it.
 - A release isn't done when the tag is pushed. whimsical.com/skills only shows a release
