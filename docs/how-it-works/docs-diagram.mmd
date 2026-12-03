@@ -1,0 +1,20 @@
+flowchart LR
+  doc[/"A doc, or the ASCII<br>diagram in it"/]:::source
+  agent["Your agent writes<br>the Mermaid"]:::actor
+  build["docsdiagram.py<br>build"]:::step
+  board["A new<br>Whimsical board"]:::actor
+  save["docsdiagram.py<br>save, replace"]:::step
+  done(["The doc, with<br>the image"]):::result
+  doc --> agent --> build --> board
+  board -->|PNG| save
+  save --> done
+
+%% docs-diagram colours
+  classDef source fill:#d4e7f7,stroke:#2987d7
+  classDef actor fill:#2987d7,stroke:#2987d7,color:#fff
+  classDef step fill:#730fc3,stroke:#730fc3,color:#fff
+  classDef result fill:#730fc3,stroke:#730fc3,color:#fff
+%% end of docs-diagram colours
+
+%% Whimsical board: https://whimsical.com/RL3spmuDigMzscrDaFMAtD
+%% Whimsical folder: EGejVjSw96RgGurAQmVbuL

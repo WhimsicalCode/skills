@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""Put Whimsical diagrams in Markdown docs as images, in place of ASCII art.
+"""Put Whimsical diagrams in Markdown docs as images, drawn from Mermaid kept next to them.
 
     python3 docsdiagram.py find [<path> ...] [--json]
-    python3 docsdiagram.py build <name>.diagram.json [--out <chart.json>]
-    python3 docsdiagram.py save <image> --spec <name>.diagram.json [--board-id ID --board-url URL
-                                [--folder-id ID]] [--doc DOC]
-    python3 docsdiagram.py replace <doc.md> --block ID --spec <name>.diagram.json --alt TEXT [--link URL]
+    python3 docsdiagram.py build <name>.mmd
+    python3 docsdiagram.py save <image> --diagram <name>.mmd [--board-url URL [--folder-id ID]] [--doc DOC]
+    python3 docsdiagram.py replace <doc.md> --block ID --diagram <name>.mmd --alt TEXT [--link URL]
     python3 docsdiagram.py check [<path> ...]
 
-A diagram is two files side by side, both meant to be committed: `<name>.diagram.json`, the spec
-the agent writes (references/spec-format.md), and `<name>.png`, the image the docs link to.
+A diagram is two files side by side, both meant to be committed: `<name>.mmd`, its Mermaid, the
+source anyone can read, review and change; and `<name>.png`, the image Whimsical drew from it,
+which the docs link to.
 
 `find` lists the code blocks in Markdown files that look like diagrams: ASCII art, Mermaid, and
-file trees (listed so they can be left alone), with an id for each. `build` checks a spec and
-prints the `data` of the Whimsical add_board_content call. `save` checks an image, a PNG or a
-`.b64` file holding one, lays any transparency on white so it reads on a dark page too, and puts
-it next to the spec; a `.b64` file next to the spec is deleted
-once saved, as it's only a copy of the snapshot. `replace` swaps one code block, by its id, for
-the image. `check` checks every spec and its image, and that the docs link to them.
+file trees (listed so they can be left alone), with an id for each, and the diagrams made before.
+`build` checks a .mmd file, adds the colours for the kinds of box it uses (references/mermaid.md),
+and prints the Mermaid to send to Whimsical. `save` checks an image, a PNG or a `.b64` file
+holding one, lays any transparency on white so it reads on a dark page too, puts it next to the
+.mmd, and notes the board in it; a `.b64` file next to the .mmd is deleted once saved, as it's
+only a copy of the snapshot. `replace` swaps one code block, by its id, for the image. `check`
+checks every diagram, its image, and that the docs link to them.
 
 The script never calls Whimsical or the network, and writes only the files named above.
 """
@@ -34,32 +35,27 @@ import sys
 import zlib
 from pathlib import Path
 
-SPEC_SUFFIX = ".diagram.json"
-TYPES = ("flowchart", "sequence", "mindmap")
-DIRECTIONS = ("left-right", "top-down")
-# The colours a flowchart takes when it's created. Others, like dark-purple, are set afterwards.
-FLOWCHART_COLORS = {"blue", "green", "orange", "purple", "red", "silver", "yellow"}
-OTHER_COLORS = {"dark-purple": "purple", "dark-green": "green", "whimsy-blue": "blue"}
-DEFAULT_COLORS = {"primary": "dark-purple", "secondary": "blue"}
+SUFFIX = ".mmd"
+# The Mermaid diagrams a Whimsical flowchart's data.mermaid draws, by their first word.
+DIAGRAM_TYPES = {"flowchart", "graph", "swimlane-beta", "stateDiagram", "stateDiagram-v2", "erDiagram",
+                 "classDiagram", "requirementDiagram", "C4Context", "C4Container", "C4Component", "C4Dynamic",
+                 "C4Deployment", "usecase-beta", "eventmodeling", "timeline", "block-beta", "architecture-beta",
+                 "kanban", "mindmap"}
+STYLED = {"flowchart", "graph", "swimlane-beta", "stateDiagram", "stateDiagram-v2", "block-beta"}
+# The kinds of box, as Mermaid classes, in Whimsical's blue and dark purple. Whimsical snaps each
+# colour to its own palette, so these come out as its blue and dark purple exactly.
 KINDS = {
-    #             shape            colour       deco
-    "source":   ("parallelogram", "secondary", "outline"),   # what comes in
-    "actor":    ("rect",          "secondary", "fill"),      # a person, an agent, an outside service
-    "step":     ("rect",          "primary",   "fill"),      # what the project itself does
-    "data":     ("rect",          "primary",   "outline"),   # a file, a message, a record
-    "store":    ("cylinder",      "primary",   "outline"),   # a database, a bucket, a queue
-    "decision": ("diamond",       "primary",   "outline"),   # a question, its answers on the arrows
-    "result":   ("pill",          "primary",   "fill"),      # where it ends, what comes out
+    "source":   "fill:#d4e7f7,stroke:#2987d7",                 # what comes in, [/"..."/]
+    "actor":    "fill:#2987d7,stroke:#2987d7,color:#fff",      # a person, an agent, another service
+    "step":     "fill:#730fc3,stroke:#730fc3,color:#fff",      # what the project does
+    "data":     "fill:#e3cff3,stroke:#730fc3",                 # a file, a message, a record
+    "store":    "fill:#e3cff3,stroke:#730fc3",                 # a database, a bucket, a queue, [("...")]
+    "decision": "fill:#e3cff3,stroke:#730fc3",                 # a question, {"..."}
+    "result":   "fill:#730fc3,stroke:#730fc3,color:#fff",      # where it ends, (["..."])
 }
-SPEC_FIELDS = {"title", "type", "direction", "colors", "nodes", "edges", "diagram", "markdown", "board"}
-NODE_FIELDS = {"id", "kind", "label"}
-EDGE_FIELDS = {"from", "to", "label", "optional"}
-BOARD_FIELDS = {"id", "url", "folder_id"}
-ID = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*\Z")
-NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-MAX_NODES, WARN_NODES = 30, 15
-MAX_LABEL, MAX_LABEL_LINES = 80, 3
-LONGEST_LEFT_RIGHT = 6        # more nodes than this in a row and the chart runs top down
+COLOURS_START, COLOURS_END = "%% docs-diagram colours", "%% end of docs-diagram colours"
+BOARD_LINE, FOLDER_LINE = "%% Whimsical board: ", "%% Whimsical folder: "
+WARN_NODES, MAX_NODES = 15, 40
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
@@ -73,6 +69,9 @@ ASCII_ARROW = re.compile(r"(?:-{1,}>|<-{1,}|={1,}>|<={1,}|\+-{2,}|-{2,}\+|\.{2,}
 VERTICAL = re.compile(r"^\s*[|vV^]\s*$")
 TREE = re.compile(r"^[\s│|]*(?:├|└|\|--|`--|\+--)")
 IMAGE_LINK = re.compile(r"!\[([^\]]*)\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+NODE = re.compile(r"(?:^|[\s;&>-])([A-Za-z_][\w-]*)\s*(?:\[\[|\[\(|\[/|\[\\|\(\[|\(\(|\[|\(|\{\{|\{|>)")
+CLASS_USE = re.compile(r":::([A-Za-z_][\w-]*)|^\s*class\s+[\w,\s-]+?\s+([A-Za-z_][\w-]*)\s*;?\s*$", re.M)
+CLASS_DEF = re.compile(r"^\s*classDef\s+([\w,-]+)", re.M)
 
 
 def fail(message):
@@ -130,33 +129,28 @@ def classify(block):
     return "ascii" if drawn >= 2 else None
 
 
-def markdown_files(paths):
+def walk(paths, keep):
     out = []
     for path in paths:
         path = Path(path)
         if path.is_file():
-            if path.suffix.lower() in MARKDOWN:
+            if keep(path):
                 out.append(path)
             continue
         if not path.is_dir():
             fail(f"{path}: no such file or folder")
         for root, dirs, files in os.walk(path):
             dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
-            out += [Path(root) / f for f in sorted(files) if Path(f).suffix.lower() in MARKDOWN]
+            out += [Path(root) / f for f in sorted(files) if keep(Path(f))]
     return out
 
 
-def spec_files(paths):
-    out = []
-    for path in paths:
-        path = Path(path)
-        if path.is_file() and path.name.endswith(SPEC_SUFFIX):
-            out.append(path)
-        elif path.is_dir():
-            for root, dirs, files in os.walk(path):
-                dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith("."))
-                out += [Path(root) / f for f in sorted(files) if f.endswith(SPEC_SUFFIX)]
-    return out
+def markdown_files(paths):
+    return walk(paths, lambda p: p.suffix.lower() in MARKDOWN)
+
+
+def diagram_files(paths):
+    return walk(paths, lambda p: p.suffix == SUFFIX)
 
 
 def find(paths):
@@ -170,9 +164,6 @@ def find(paths):
     return found
 
 
-# ---------------------------------------------------------------- the spec
-
-
 def read_text(path):
     try:
         return Path(path).read_text(encoding="utf-8")
@@ -182,215 +173,120 @@ def read_text(path):
         fail(f"{path}: not UTF-8 text")
 
 
-def load_spec(path):
-    path = Path(path)
-    if not path.name.endswith(SPEC_SUFFIX):
-        fail(f"{path}: a spec's name ends in {SPEC_SUFFIX}, like how-orders-flow{SPEC_SUFFIX}")
-    try:
-        spec = json.loads(read_text(path))
-    except json.JSONDecodeError as e:
-        fail(f"{path}: not valid JSON ({e})")
-    if not isinstance(spec, dict):
-        fail(f"{path}: the spec is a JSON object")
-    return spec
+# ---------------------------------------------------------------- the Mermaid
 
 
-def image_of(spec_path):
-    spec_path = Path(spec_path)
-    return spec_path.with_name(spec_path.name[: -len(SPEC_SUFFIX)] + ".png")
+def check_diagram_path(path):
+    if Path(path).suffix != SUFFIX:
+        fail(f"{path}: a diagram's Mermaid goes in a {SUFFIX} file, like how-an-order-is-placed{SUFFIX}")
 
 
-def unknown(fields, allowed, where, problems):
-    extra = sorted(set(fields) - allowed)
-    if extra:
-        problems.append(f"{where}: unknown field{'s' if len(extra) > 1 else ''} {', '.join(extra)}; "
-                        f"allowed: {', '.join(sorted(allowed))}")
+def image_of(path):
+    return Path(path).with_suffix(".png")
 
 
-def check_label(label, where, problems):
-    if not isinstance(label, str) or not label.strip():
-        problems.append(f"{where}: needs a label")
-        return
-    if len(label) > MAX_LABEL:
-        problems.append(f"{where}: label is {len(label)} characters; keep it under {MAX_LABEL}")
-    if label.count("\n") >= MAX_LABEL_LINES:
-        problems.append(f"{where}: label has more than {MAX_LABEL_LINES} lines")
-    if "\u2014" in label:
-        problems.append(f"{where}: no em-dashes in labels; use a comma or a colon")
+def diagram_type(text):
+    """The diagram's first word, after any frontmatter, directives and comments."""
+    lines = text.split("\n")
+    i = 0
+    if lines and lines[0].strip() == "---":
+        i = next((j + 1 for j in range(1, len(lines)) if lines[j].strip() == "---"), len(lines))
+    for line in lines[i:]:
+        line = line.strip()
+        if line and not line.startswith("%%"):
+            return line.split()[0]
+    return None
 
 
-def colors_of(spec, problems):
-    colors = dict(DEFAULT_COLORS)
-    given = spec.get("colors", {})
-    if not isinstance(given, dict):
-        problems.append("colors: an object with primary and secondary")
-        return colors
-    unknown(given, set(DEFAULT_COLORS), "colors", problems)
-    allowed = FLOWCHART_COLORS | set(OTHER_COLORS)
-    for key, value in given.items():
-        if key in DEFAULT_COLORS:
-            if value not in allowed:
-                problems.append(f"colors.{key}: {value!r} isn't one of {', '.join(sorted(allowed))}")
-            else:
-                colors[key] = value
-    return colors
+def board_of(text):
+    board = {}
+    for line in text.split("\n"):
+        if line.startswith(BOARD_LINE):
+            board["url"] = line[len(BOARD_LINE):].strip()
+        elif line.startswith(FOLDER_LINE):
+            board["folder_id"] = line[len(FOLDER_LINE):].strip()
+    return board
 
 
-def check_spec(spec, name="spec"):
-    """(problems, warnings, facts). facts has the nodes, edges, colours and the direction."""
+def without_managed_lines(text):
+    """The Mermaid without the colours block and the board lines this script writes."""
+    out, inside = [], False
+    for line in text.split("\n"):
+        if line.strip() == COLOURS_START:
+            inside = True
+        elif line.strip() == COLOURS_END:
+            inside = False
+        elif not inside and not line.startswith((BOARD_LINE, FOLDER_LINE)):
+            out.append(line)
+    while out and not out[-1].strip():
+        out.pop()
+    return "\n".join(out)
+
+
+def check_mermaid(text):
+    """(problems, warnings, facts) for a diagram's Mermaid. facts: its type, nodes and classes."""
     problems, warnings = [], []
-    unknown(spec, SPEC_FIELDS, name, problems)
-    title = spec.get("title")
-    if not isinstance(title, str) or not title.strip():
-        problems.append(f"{name}: needs a title, the board's title, like \"Acme API: how an order is placed\"")
-    kind = spec.get("type", "flowchart")
-    if kind not in TYPES:
-        problems.append(f"type: {kind!r} isn't one of {', '.join(TYPES)}")
-        return problems, warnings, {}
-    board = spec.get("board")
-    if board is not None:
-        if not isinstance(board, dict):
-            problems.append("board: an object with id, url and folder_id, which save writes")
-        else:
-            unknown(board, BOARD_FIELDS, "board", problems)
-    facts = {"type": kind, "colors": colors_of(spec, problems)}
-    if kind == "sequence":
-        if not isinstance(spec.get("diagram"), str) or "->" not in spec.get("diagram", ""):
-            problems.append("diagram: a sequence diagram's text, one message a line, like \"Shop -> API: Place order\"")
-        for field in ("nodes", "edges", "markdown", "direction"):
-            if field in spec:
-                problems.append(f"{field}: not used by a sequence diagram")
-        return problems, warnings, facts
-    if kind == "mindmap":
-        markdown = spec.get("markdown")
-        if not isinstance(markdown, str) or not markdown.lstrip().startswith("#"):
-            problems.append("markdown: a mind map's outline, starting with a '# ' heading for its centre")
-        for field in ("nodes", "edges", "diagram", "direction"):
-            if field in spec:
-                problems.append(f"{field}: not used by a mind map")
-        return problems, warnings, facts
-
-    for field in ("diagram", "markdown"):
-        if field in spec:
-            problems.append(f"{field}: not used by a flowchart; it has nodes and edges")
-    nodes, edges = spec.get("nodes"), spec.get("edges", [])
-    if not isinstance(nodes, list) or not nodes:
-        problems.append("nodes: a flowchart needs a list of nodes")
-        return problems, warnings, facts
-    if not isinstance(edges, list):
-        problems.append("edges: a list")
-        edges = []
-    if len(nodes) > MAX_NODES:
-        problems.append(f"nodes: {len(nodes)} is too many for a doc; split it into diagrams of {WARN_NODES} or fewer")
-    elif len(nodes) > WARN_NODES:
-        warnings.append(f"{len(nodes)} nodes: in a doc, {WARN_NODES} or fewer read best. Can you split it, "
-                        "or fold steps together?")
-    ids = {}
-    for i, node in enumerate(nodes):
-        where = f"nodes[{i}]"
-        if not isinstance(node, dict):
-            problems.append(f"{where}: an object with id, kind and label")
-            continue
-        unknown(node, NODE_FIELDS, where, problems)
-        nid = node.get("id")
-        if not isinstance(nid, str) or not ID.match(nid):
-            problems.append(f"{where}: id {nid!r} must be letters, digits, _ or -, starting with a letter")
-            continue
-        if nid in ids:
-            problems.append(f"{where}: id {nid!r} is used twice")
-        ids[nid] = node
-        if node.get("kind") not in KINDS:
-            problems.append(f"{where} ({nid}): kind {node.get('kind')!r} isn't one of {', '.join(KINDS)}")
-        check_label(node.get("label"), f"{where} ({nid})", problems)
-    out, into, seen = {n: [] for n in ids}, {n: [] for n in ids}, set()
-    for i, edge in enumerate(edges):
-        where = f"edges[{i}]"
-        if not isinstance(edge, dict):
-            problems.append(f"{where}: an object with from and to")
-            continue
-        unknown(edge, EDGE_FIELDS, where, problems)
-        a, b = edge.get("from"), edge.get("to")
-        for end, value in (("from", a), ("to", b)):
-            if value not in ids:
-                problems.append(f"{where}: {end} {value!r} is no node's id")
-        if a not in ids or b not in ids:
-            continue
-        if a == b:
-            problems.append(f"{where}: goes from {a} to itself")
-        if (a, b) in seen:
-            problems.append(f"{where}: {a} to {b} twice; one edge, with both labels in it")
-        seen.add((a, b))
-        if "label" in edge:
-            check_label(edge["label"], where, problems)
-        if "optional" in edge and not isinstance(edge["optional"], bool):
-            problems.append(f"{where}: optional is true or false")
-        out[a].append(edge)
-        into[b].append(edge)
-    for nid, node in ids.items():
-        if node.get("kind") == "decision":
-            if len(out[nid]) < 2:
-                problems.append(f"{nid}: a decision has two or more edges out, one per answer")
-            elif any(not e.get("label") for e in out[nid]):
-                problems.append(f"{nid}: label each edge out of a decision with its answer, like Yes and No")
-        if len(ids) > 1 and not out[nid] and not into[nid]:
-            problems.append(f"{nid}: nothing links to or from it; link it, or leave it out")
-    if problems:
-        return problems, warnings, facts
-    longest = longest_path(ids, out)
-    direction = spec.get("direction")
-    if direction is None:
-        direction = "top-down" if longest > LONGEST_LEFT_RIGHT else "left-right"
-    elif direction not in DIRECTIONS:
-        problems.append(f"direction: {direction!r} isn't one of {', '.join(DIRECTIONS)}")
-    elif direction == "left-right" and longest > LONGEST_LEFT_RIGHT + 2:
-        warnings.append(f"{longest} nodes in a row, left to right: the image will be wide, and its text small "
-                        "in a doc. Leave direction out, or set it to top-down.")
-    facts.update(nodes=nodes, edges=edges, direction=direction, longest=longest)
+    kind = diagram_type(text)
+    if kind is None:
+        return ["the file is empty; write the diagram's Mermaid in it"], [], {}
+    if kind not in DIAGRAM_TYPES:
+        problems.append(f"{kind!r} isn't a Mermaid diagram Whimsical draws; use one of "
+                        f"flowchart, stateDiagram-v2, classDiagram, erDiagram, timeline, mindmap or another "
+                        f"the Whimsical MCP lists")
+    if "\u2014" in text:
+        problems.append("no em-dashes in the diagram; use a comma or a colon")
+    body = without_managed_lines(text)
+    facts = {"type": kind, "nodes": 0, "kinds": []}
+    if kind in ("flowchart", "graph", "swimlane-beta"):
+        code = "\n".join(re.sub(r'"[^"]*"|\|[^|]*\|', '""', line) for line in body.split("\n")
+                         if not line.strip().startswith(("%%", "classDef", "class ", "style ", "linkStyle", "click")))
+        nodes = {m for m in NODE.findall(code) if m not in {"subgraph", "end", "direction"}}
+        facts["nodes"] = len(nodes)
+        if len(nodes) > MAX_NODES:
+            problems.append(f"{len(nodes)} nodes is too many for a doc; split it into diagrams of "
+                            f"{WARN_NODES} or fewer")
+        elif len(nodes) > WARN_NODES:
+            warnings.append(f"{len(nodes)} nodes: in a doc, {WARN_NODES} or fewer read best. Can you split it, "
+                            "or fold steps together?")
+    used = {a or b for a, b in CLASS_USE.findall(body)}
+    defined = {name for names in CLASS_DEF.findall(body) for name in names.split(",")}
+    facts["kinds"] = sorted(used & set(KINDS) - defined)
+    for name in sorted(used - defined - set(KINDS)):
+        problems.append(f"class {name!r} is used but not defined; use one of {', '.join(KINDS)}, "
+                        "or define it with classDef")
+    if facts["kinds"] and kind not in STYLED:
+        problems.append(f"a {kind} doesn't take classes; leave them out")
     return problems, warnings, facts
 
 
-def longest_path(ids, out):
-    """The most nodes in a row, ignoring edges that go back round a loop."""
-    best, state = {}, {}
-
-    def visit(nid):
-        if state.get(nid) == "done":
-            return best[nid]
-        state[nid] = "open"
-        length = 1
-        for edge in out[nid]:
-            if state.get(edge["to"]) != "open":          # an edge back to an open node closes a loop
-                length = max(length, 1 + visit(edge["to"]))
-        state[nid], best[nid] = "done", length
-        return length
-
-    sys.setrecursionlimit(max(1000, 4 * len(ids) + 100))
-    return max(visit(n) for n in ids)
+def with_colours(text, kinds):
+    """The Mermaid with the colours block for these kinds of box, in place of any old one."""
+    body, board = without_managed_lines(text), board_of(text)
+    lines = [body]
+    if kinds:
+        lines += ["", COLOURS_START] + [f"  classDef {k} {KINDS[k]}" for k in KINDS if k in kinds] + [COLOURS_END]
+    if board:
+        lines.append("")
+        if board.get("url"):
+            lines.append(BOARD_LINE + board["url"])
+        if board.get("folder_id"):
+            lines.append(FOLDER_LINE + board["folder_id"])
+    return "\n".join(lines) + "\n"
 
 
-def build_chart(spec, facts):
-    """(content type, the data for add_board_content, the labels to recolour afterwards)."""
-    if facts["type"] == "sequence":
-        return "sequence_diagram", {"diagram": spec["diagram"]}, []
-    if facts["type"] == "mindmap":
-        return "mindmap", {"markdown": spec["markdown"]}, []
-    colors, recolor, nodes = facts["colors"], [], []
-    for node in facts["nodes"]:
-        shape, role, deco = KINDS[node["kind"]]
-        color = colors[role]
-        if color in OTHER_COLORS:
-            recolor.append({"label": node["label"], "color": color})
-            color = OTHER_COLORS[color]
-        nodes.append({"id": node["id"], "label": node["label"], "shape": shape, "color": color, "deco": deco})
-    edges = []
-    for edge in facts["edges"]:
-        out = {"from": edge["from"], "to": edge["to"]}
-        if edge.get("label"):
-            out["label"] = edge["label"]
-        if edge.get("optional"):
-            out["style"] = "dotted-arrow"
-        edges.append(out)
-    return "flowchart", {"direction": facts["direction"], "nodes": nodes, "edges": edges}, recolor
+def with_board(text, url=None, folder_id=None):
+    board = board_of(text)
+    if url:
+        board["url"] = url
+    if folder_id:
+        board["folder_id"] = folder_id
+    body = text.rstrip("\n").split("\n")
+    body = [line for line in body if not line.startswith((BOARD_LINE, FOLDER_LINE))]
+    while body and not body[-1].strip():
+        body.pop()
+    tail = [BOARD_LINE + board["url"]] if board.get("url") else []
+    tail += [FOLDER_LINE + board["folder_id"]] if board.get("folder_id") else []
+    return "\n".join(body + [""] + tail) + "\n"
 
 
 # ---------------------------------------------------------------- images
@@ -503,10 +399,6 @@ def relative_link(target, doc):
     return Path(os.path.relpath(Path(target).resolve(), Path(doc).resolve().parent)).as_posix()
 
 
-def write_spec(path, spec):
-    Path(path).write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
-
 def check_alt(alt):
     if not alt or not alt.strip():
         fail("--alt: say what the diagram shows, for readers who can't see it")
@@ -521,9 +413,9 @@ def check_alt(alt):
 
 def cmd_find(args):
     found = find(args.paths)
-    specs = spec_files(args.paths)
+    diagrams = diagram_files(args.paths)
     if args.json:
-        print(json.dumps({"blocks": found, "diagrams": [str(s) for s in specs]}, indent=2, ensure_ascii=False))
+        print(json.dumps({"blocks": found, "diagrams": [str(d) for d in diagrams]}, indent=2, ensure_ascii=False))
         return 0
     if not found:
         print("No diagram-like code blocks found.")
@@ -532,70 +424,57 @@ def cmd_find(args):
         print(f"{item['doc']}:{item['start']}-{item['end']}  {labels[item['kind']]}  --block {item['id']}")
         for line in item["preview"]:
             print(f"    {line[:100]}")
-    if specs:
-        print(f"\nDiagrams this skill made before ({len(specs)}):")
-        for spec_path in specs:
-            spec = load_spec(spec_path)
-            board = spec.get("board") or {}
-            print(f"  {spec_path}  {spec.get('title', '')}  {board.get('url', 'no board yet')}")
-        folders = {(load_spec(s).get("board") or {}).get("folder_id") for s in specs} - {None}
+    if diagrams:
+        print(f"\nDiagrams made before ({len(diagrams)}):")
+        folders = set()
+        for path in diagrams:
+            board = board_of(read_text(path))
+            folders |= {board["folder_id"]} if board.get("folder_id") else set()
+            print(f"  {path}  {board.get('url', 'no board yet')}")
         if folders:
             print(f"Their Whimsical folder: {', '.join(sorted(folders))}")
     return 0
 
 
-def checked_spec(path):
-    spec = load_spec(path)
-    problems, warnings, facts = check_spec(spec, Path(path).name)
+def checked(path):
+    check_diagram_path(path)
+    text = read_text(path)
+    problems, warnings, facts = check_mermaid(text)
     if problems:
         print(f"{path}: {plural(len(problems), 'problem')}, fix them and try again:", file=sys.stderr)
         for problem in problems:
             print(f"  - {problem}", file=sys.stderr)
         sys.exit(1)
-    return spec, warnings, facts
-
-
-def compact(data):
-    """JSON with one node or edge a line: short to read, and to pass on."""
-    def dump(value):
-        return json.dumps(value, ensure_ascii=False)
-    parts = []
-    for key, value in data.items():
-        if isinstance(value, list):
-            items = ",\n    ".join(dump(item) for item in value)
-            parts.append(f'  {dump(key)}: [\n    {items}\n  ]')
-        else:
-            parts.append(f"  {dump(key)}: {dump(value)}")
-    return "{\n" + ",\n".join(parts) + "\n}"
+    return text, warnings, facts
 
 
 def cmd_build(args):
-    spec, warnings, facts = checked_spec(args.spec)
-    content_type, data, recolor = build_chart(spec, facts)
-    text = compact(data)
-    print(f"Board title: {spec['title']}")
-    if facts["type"] == "flowchart":
-        print(f"{plural(len(data['nodes']), 'node')}, {plural(len(data['edges']), 'edge')}, "
-              f"{facts['direction']} ({facts['longest']} in the longest row)")
+    text, warnings, facts = checked(args.diagram)
+    if facts["type"] in STYLED:
+        new = with_colours(text, set(facts["kinds"]))
+        if new != text:
+            Path(args.diagram).write_text(new, encoding="utf-8")
+            print(f"Added the colours for {', '.join(facts['kinds']) or 'its boxes'} to {args.diagram}.")
+            text = new
+    if facts["nodes"]:
+        print(f"{plural(facts['nodes'], 'node')}.")
     for warning in warnings:
         print(f"Warning: {warning}")
-    if recolor:
-        print("Then recolour these shapes with edit_board, as a flowchart can't take these colours when created. "
-              "Their text, as fetch shows it:")
-        for item in recolor:
-            print(f"  {item['color']}: {' '.join(item['label'].split())}")
-    if args.out:
-        Path(args.out).write_text(text + "\n", encoding="utf-8")
-        print(f"Wrote {args.out}: send it as the data of add_board_content, type \"{content_type}\".")
-    else:
-        print(f"Send this as the data of add_board_content, type \"{content_type}\", as it is:")
-        print(text)
+    print("Send this as data.mermaid of add_board_content, type \"flowchart\", as it is:")
+    print(without_board_lines(text))
     return 0
 
 
+def without_board_lines(text):
+    lines = [line for line in text.rstrip("\n").split("\n") if not line.startswith((BOARD_LINE, FOLDER_LINE))]
+    while lines and not lines[-1].strip():
+        lines.pop()
+    return "\n".join(lines)
+
+
 def cmd_save(args):
-    spec, _, _ = checked_spec(args.spec)
-    target = image_of(args.spec)
+    text, _, _ = checked(args.diagram)
+    target = image_of(args.diagram)
     data = read_image(args.image)
     width, height = png_size(data, args.image)
     try:
@@ -604,26 +483,16 @@ def cmd_save(args):
         fail(f"{args.image}: the PNG is damaged. Export the board again.")
     if flat:
         data = flat
-    if target.exists() and not spec.get("board"):
-        fail(f"{target} exists and isn't one of this skill's images (its spec has no board yet). "
-             "Give the diagram another name, and rename its spec to match.")
-    if bool(args.board_id) != bool(args.board_url) and not spec.get("board"):
-        fail("--board-id and --board-url go together, from the create_resource reply")
-    if args.board_id:
-        if not re.fullmatch(r"[A-Za-z0-9_-]{6,64}", args.board_id):
-            fail(f"--board-id {args.board_id!r} doesn't look like a Whimsical id; use the one create_resource gave")
-        board = dict(spec.get("board") or {})
-        board["id"] = args.board_id
-        if args.board_url:
-            if not args.board_url.startswith("https://whimsical.com/"):
-                fail("--board-url is the board's link, starting https://whimsical.com/")
-            board["url"] = args.board_url
-        if args.folder_id:
-            board["folder_id"] = args.folder_id
-        spec["board"] = board
-        write_spec(args.spec, spec)
-    elif not spec.get("board"):
-        fail("pass --board-id and --board-url the first time, so the diagram can be updated later")
+    board = board_of(text)
+    if target.exists() and not board:
+        fail(f"{target} exists and isn't one of this skill's images (its {SUFFIX} names no board yet). "
+             f"Give the diagram another name, and rename its {SUFFIX} to match.")
+    if args.board_url:
+        if not re.fullmatch(r"https://whimsical\.com/\S+", args.board_url):
+            fail("--board-url is the board's link, starting https://whimsical.com/, as create_resource gave it")
+        Path(args.diagram).write_text(with_board(text, args.board_url, args.folder_id), encoding="utf-8")
+    elif not board.get("url"):
+        fail("pass --board-url the first time, so the diagram can be found and changed later")
     target.write_bytes(data)
     print(f"Saved {target} ({width}x{height}{', on white' if flat else ''}).")
     source = Path(args.image).expanduser()
@@ -639,7 +508,8 @@ def cmd_save(args):
 
 def cmd_replace(args):
     check_alt(args.alt)
-    target = image_of(args.spec)
+    check_diagram_path(args.diagram)
+    target = image_of(args.diagram)
     if not target.is_file():
         fail(f"{target} isn't there yet: save the image first")
     text = read_text(args.doc)
@@ -663,42 +533,41 @@ def cmd_replace(args):
 
 def cmd_check(args):
     problems, warnings = [], []
-    specs = spec_files(args.paths)
+    diagrams = diagram_files(args.paths)
     docs = markdown_files(args.paths)
     links = {}                                   # image path -> [(doc, alt)]
     for doc in docs:
         for alt, href in IMAGE_LINK.findall(read_text(doc)):
-            if "://" in href:
-                continue
-            links.setdefault((doc.parent / href).resolve(), []).append((doc, alt))
-    for spec_path in specs:
-        spec = load_spec(spec_path)
-        found, warned, _ = check_spec(spec, spec_path.name)
-        problems += [f"{spec_path}: {p}" for p in found]
-        warnings += [f"{spec_path}: {w}" for w in warned]
-        image = image_of(spec_path)
+            if "://" not in href:
+                links.setdefault((doc.parent / href).resolve(), []).append((doc, alt))
+    for path in diagrams:
+        text = read_text(path)
+        found, warned, _ = check_mermaid(text)
+        problems += [f"{path}: {p}" for p in found]
+        warnings += [f"{path}: {w}" for w in warned]
+        image = image_of(path)
         if not image.is_file():
-            problems.append(f"{spec_path}: no {image.name} next to it; export the board and save it")
+            problems.append(f"{path}: no {image.name} next to it; draw it, export the board and save it")
         else:
             data = image.read_bytes()
             if not data.startswith(PNG_SIGNATURE) or data[12:16] != b"IHDR":
                 problems.append(f"{image}: not a PNG")
-        if not (spec.get("board") or {}).get("id"):
-            problems.append(f"{spec_path}: no board recorded; save the image with --board-id and --board-url")
+        if not board_of(text).get("url"):
+            problems.append(f"{path}: no board noted in it; save the image with --board-url")
         uses = links.get(image.resolve(), [])
         if not uses:
             warnings.append(f"{image}: no doc links to it")
         for doc, alt in uses:
             if not alt.strip():
                 problems.append(f"{doc}: the link to {image.name} has no alt text; say what the diagram shows")
-    for (path, uses) in links.items():
-        if path.suffix == ".png" and path.with_name(path.stem + SPEC_SUFFIX).is_file() and not path.is_file():
+    for path, uses in links.items():
+        if path.suffix == ".png" and path.with_suffix(SUFFIX).is_file() and not path.is_file():
             for doc, _ in uses:
                 problems.append(f"{doc}: links to {path.name}, which isn't there")
-    left = [b for b in find(args.paths) if b["kind"] == "ascii"]
-    for item in left:
-        warnings.append(f"{item['doc']}:{item['start']}: an ASCII diagram is still there (--block {item['id']})")
-    print(f"{plural(len(specs), 'diagram')} in {plural(len(docs), 'doc')}.")
+    for item in find(args.paths):
+        if item["kind"] == "ascii":
+            warnings.append(f"{item['doc']}:{item['start']}: an ASCII diagram is still there (--block {item['id']})")
+    print(f"{plural(len(diagrams), 'diagram')} in {plural(len(docs), 'doc')}.")
     for warning in warnings:
         print(f"Warning: {warning}")
     if problems:
@@ -717,14 +586,12 @@ def main(argv=None):
     p.add_argument("paths", nargs="*", default=["."])
     p.add_argument("--json", action="store_true")
     p.set_defaults(func=cmd_find)
-    p = sub.add_parser("build", help="check a spec and write the data to send to Whimsical")
-    p.add_argument("spec")
-    p.add_argument("--out")
+    p = sub.add_parser("build", help="check a diagram's Mermaid, add its colours, and print what to send")
+    p.add_argument("diagram")
     p.set_defaults(func=cmd_build)
-    p = sub.add_parser("save", help="check an exported image and put it next to its spec")
+    p = sub.add_parser("save", help="check an exported image and put it next to its Mermaid")
     p.add_argument("image", help="a PNG, or a text file holding a PNG's base64")
-    p.add_argument("--spec", required=True)
-    p.add_argument("--board-id")
+    p.add_argument("--diagram", required=True)
     p.add_argument("--board-url")
     p.add_argument("--folder-id")
     p.add_argument("--doc", help="the doc that will show it, to print the link to put there")
@@ -732,7 +599,7 @@ def main(argv=None):
     p = sub.add_parser("replace", help="swap one code block in a doc for the image")
     p.add_argument("doc")
     p.add_argument("--block", required=True, help="the block's id, as find lists it")
-    p.add_argument("--spec", required=True)
+    p.add_argument("--diagram", required=True)
     p.add_argument("--alt", required=True, help="what the diagram shows, in a sentence or two")
     p.add_argument("--link", help="the board's link, only if the doc's readers can open it")
     p.set_defaults(func=cmd_replace)

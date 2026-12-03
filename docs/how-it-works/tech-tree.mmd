@@ -1,0 +1,23 @@
+flowchart LR
+  src[/"Any list of tasks:<br>a board, a file,<br>Linear, ..."/]:::source
+  agent["Your agent<br>reads the tasks"]:::actor
+  tree["tree.json<br>tasks, groups,<br>dependencies"]:::data
+  layout["techtree.py layout"]:::step
+  plan["plan.json"]:::data
+  board(["New Whimsical board,<br>drawn as planned"]):::result
+  src --> agent
+  agent --> tree
+  tree --> layout
+  layout --> plan
+  plan --> board
+
+%% docs-diagram colours
+  classDef source fill:#d4e7f7,stroke:#2987d7
+  classDef actor fill:#2987d7,stroke:#2987d7,color:#fff
+  classDef step fill:#730fc3,stroke:#730fc3,color:#fff
+  classDef data fill:#e3cff3,stroke:#730fc3
+  classDef result fill:#730fc3,stroke:#730fc3,color:#fff
+%% end of docs-diagram colours
+
+%% Whimsical board: https://whimsical.com/Tkcxir6asqnPzfDMvnWQxB
+%% Whimsical folder: EGejVjSw96RgGurAQmVbuL

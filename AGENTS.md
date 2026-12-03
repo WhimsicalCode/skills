@@ -13,8 +13,8 @@ before changing a skill and [CONTRIBUTING.md](CONTRIBUTING.md) before adding one
 - Bump the skill's version in `marketplace.json` when you change it.
 - Don't draw flowcharts or other diagrams in ASCII in the docs. Draw them with Whimsical,
   following [skills/docs-diagram/SKILL.md](skills/docs-diagram/SKILL.md): each is a PNG with
-  a `.diagram.json` spec next to it (a guide's "How it works" goes in `docs/how-it-works/`),
-  in its blue and dark purple.
+  its Mermaid, a `.mmd` file, next to it (a guide's "How it works" goes in
+  `docs/how-it-works/`), in its blue and dark purple.
 - A new skill needs a cover for whimsical.com/skills: follow
   [docs/covers/README.md](docs/covers/README.md), then render and look at it.
 - A release isn't done when the tag is pushed. whimsical.com/skills only shows a release

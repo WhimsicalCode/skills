@@ -2,10 +2,10 @@
 
 # Docs Diagram
 
-Put real diagrams in your Markdown docs. Your agent draws them in
-[Whimsical](https://whimsical.com), exports each one as an image and puts it in the doc, next to
-a small spec it can be updated from. It replaces the ASCII diagrams already there, and draws new
-ones for the docs it writes with you.
+Put clear diagrams in your Markdown docs, drawn by [Whimsical](https://whimsical.com) from
+Mermaid. Your agent writes each diagram in Mermaid, has Whimsical draw it, and puts the image in
+the doc with the Mermaid next to it, so the diagram stays plain text you can review and change.
+It replaces the ASCII diagrams already there, and draws new ones for the docs it writes with you.
 
 ```text
 Replace the ASCII diagrams in our docs with Whimsical diagrams
@@ -13,8 +13,8 @@ Replace the ASCII diagrams in our docs with Whimsical diagrams
 
 ![Before and after: an ASCII diagram of a fictional shop's order flow, made of dashes, pipes and plus signs, and the same flow as a Whimsical flowchart, from the customer placing an order through the Orders API, a stock check, the orders database and the fulfilment worker, to the carrier and the emails](docs-diagram.png)
 
-The diagrams render anywhere Markdown does, GitHub included, and anyone on your team can open
-the board behind each one and change it.
+The images render anywhere Markdown does, GitHub included. To change a diagram, change its
+Mermaid and ask your agent to draw it again, or open its board in Whimsical and edit it by hand.
 
 ## What it reads from
 
@@ -29,14 +29,16 @@ For each diagram:
 
 - **An image in your repository**, `<name>.png`, next to the doc or in the folder your docs
   already keep images in, linked from the doc with alt text that says what it shows.
-- **Its spec**, `<name>.diagram.json`: the boxes, arrows and words of the diagram. Ask your agent
-  to change a diagram, and it changes the spec and draws it again, the same way.
+- **Its Mermaid**, `<name>.mmd`, next to the image: the diagram's source, in standard Mermaid,
+  that you review in a diff like any other text. Ask your agent to change a diagram, and it
+  changes the Mermaid and draws it again, the same way.
 - **A board in Whimsical**, in a folder for your repository's diagrams, to open and change by
   hand.
 
-The diagrams are flowcharts, in two colours: blue for what comes from outside, dark purple for
-what your project does and makes. Messages back and forth become a sequence diagram, and a
-hierarchy a mind map. File trees, tables and sample output stay as text.
+Most are flowcharts, in two colours: blue for what comes from outside, dark purple for what
+your project does and makes. A state machine, data and its relations or a hierarchy get the
+Mermaid diagram made for them. File trees, tables, sample output and your Mermaid blocks stay as
+they are, unless you ask.
 
 ## Requirements
 
@@ -117,7 +119,7 @@ Update the diagram in docs/deploys.md: we added a staging step
 
 Your agent lists the diagrams it found and says which it will replace and which it will leave,
 like file trees. It doesn't commit or push: you review the changes and commit them, the images
-and their specs with the docs. It will probably ask permission for each tool the first time;
+and their Mermaid with the docs. It will probably ask permission for each tool the first time;
 allowing the Whimsical tools and `python3` for the session keeps it moving.
 
 ### Saving the images
@@ -147,28 +149,30 @@ It replaces the diagram, as in the picture above, and leaves the file tree as it
 
 ## How it works
 
-![How it works: a doc, or the ASCII diagram in it, goes to your agent, which writes name.diagram.json; docsdiagram.py build turns it into what a new Whimsical board draws; the board's PNG goes through docsdiagram.py save and replace, and the doc ends up with the image and its spec](how-it-works/docs-diagram.png)
+![How it works: a doc, or the ASCII diagram in it, goes to your agent, which writes the Mermaid; docsdiagram.py build checks it and adds its colours, and a new Whimsical board draws it; the board's PNG goes through docsdiagram.py save and replace, and the doc ends up with the image](how-it-works/docs-diagram.png)
 
 1. `docsdiagram.py find` lists the code blocks in your docs that look like diagrams: ASCII art,
    Mermaid and file trees, each with an id.
-2. The agent writes each diagram's spec: its boxes, each of a kind (an input, a step, a store, a
-   decision, a result), and its arrows.
-   [`spec-format.md`](../skills/docs-diagram/references/spec-format.md) describes it.
-3. `docsdiagram.py build` checks the spec and turns it into a Whimsical flowchart: a shape and
-   colour for each kind, left to right, or top down when a row would be too long to read at a
-   doc's width.
-4. The agent draws it on a new board, checks a snapshot, and saves the image with
-   `docsdiagram.py save`, which checks it's a PNG and records the board in the spec.
+2. The agent writes each diagram in Mermaid, `<name>.mmd`: its boxes, each of a kind (an input,
+   a step, a store, a decision, a result) with its shape, and its arrows.
+   [`mermaid.md`](../skills/docs-diagram/references/mermaid.md) describes it.
+3. `docsdiagram.py build` checks the Mermaid and adds the colours for its kinds of box, as
+   Mermaid `classDef` lines, so the diagram looks the same everywhere.
+4. The agent has Whimsical draw the Mermaid on a new board, checks a snapshot, and saves the
+   image with `docsdiagram.py save`, which checks it's a PNG, puts its background on white so it
+   reads in dark mode too, and notes the board in the `.mmd` file.
 5. `docsdiagram.py replace` swaps exactly the ASCII block for the image, and nothing else in the
-   doc. `docsdiagram.py check` then checks every image, its spec and the links to it.
+   doc. `docsdiagram.py check` then checks every diagram, its image and the links to it.
 
 The script uses only Python's standard library and never calls Whimsical or any other tool.
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it on the example above and
-for this guide's "How it works" diagram, in an agent that saves the images itself. Not yet in
-Claude Code, Codex, Cursor or other agents, or on other repositories. If something breaks, please
+This is a new project, written mostly by coding agents. We've tried it in Claude Code on the
+example above, which took under a minute, and on writing a README for a small fictional project,
+with a diagram drawn from its code, in about three minutes. Claude Code saves the image itself.
+Not yet in Codex, Cursor or other agents, which may ask you to export the image, or on other
+repositories. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 ## Privacy

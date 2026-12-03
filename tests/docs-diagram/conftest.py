@@ -1,4 +1,3 @@
-import json
 import struct
 import subprocess
 import sys
@@ -10,7 +9,7 @@ SCRIPTS = ROOT / "skills" / "docs-diagram" / "scripts"
 SCRIPT = SCRIPTS / "docsdiagram.py"
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 EXAMPLE = ROOT / "docs" / "examples" / "docs-diagram" / "architecture.md"
-SPEC_FORMAT = ROOT / "skills" / "docs-diagram" / "references" / "spec-format.md"
+MERMAID_GUIDE = ROOT / "skills" / "docs-diagram" / "references" / "mermaid.md"
 sys.path.insert(0, str(SCRIPTS))
 
 
@@ -28,30 +27,20 @@ def png(width=400, height=120):
             + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
 
 
-def tiny_spec(**changes):
-    """A small flowchart that checks clean."""
-    spec = {
-        "title": "Acme: how a job runs",
-        "nodes": [
-            {"id": "job", "kind": "source", "label": "A job"},
-            {"id": "worker", "kind": "step", "label": "Worker"},
-            {"id": "ok", "kind": "decision", "label": "Did it work?"},
-            {"id": "done", "kind": "result", "label": "Done"},
-            {"id": "retry", "kind": "result", "label": "Retried later"},
-        ],
-        "edges": [
-            {"from": "job", "to": "worker"},
-            {"from": "worker", "to": "ok"},
-            {"from": "ok", "to": "done", "label": "Yes"},
-            {"from": "ok", "to": "retry", "label": "No"},
-        ],
-    }
-    spec.update(changes)
-    return spec
+TINY = """flowchart LR
+  job[/"A job"/]:::source
+  worker["Worker"]:::step
+  ok{"Did it work?"}:::decision
+  done(["Done"]):::result
+  retry(["Retried later"]):::result
+  job --> worker --> ok
+  ok -->|Yes| done
+  ok -->|No| retry
+"""
 
 
-def write_spec(folder, name="how-a-job-runs", **changes):
+def write_diagram(folder, name="how-a-job-runs", text=TINY):
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{name}.diagram.json"
-    path.write_text(json.dumps(tiny_spec(**changes)))
+    path = folder / f"{name}.mmd"
+    path.write_text(text)
     return path

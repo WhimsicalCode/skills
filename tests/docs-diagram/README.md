@@ -7,13 +7,13 @@ For people changing the skill. What it does, and how to install and use it, is i
 skills/docs-diagram/
   SKILL.md                  the workflow the agent follows
   references/
-    spec-format.md          <name>.diagram.json, the spec the agent writes for each diagram
+    mermaid.md              <name>.mmd, the Mermaid the agent writes for each diagram, and its kinds of box
   scripts/
     docsdiagram.py          find, build, save, replace, check
 docs/examples/docs-diagram/
   architecture.md           the demo: a fictional shop's order flow in ASCII, and a file tree
 docs/how-it-works/
-  *.diagram.json            the guides' own "How it works" diagrams, made the same way
+  *.mmd, *.png              the guides' own "How it works" diagrams, made the same way
 tests/docs-diagram/         tests for the script, offline
   fixtures/docs.md          every kind of code block find has to tell apart
 ```

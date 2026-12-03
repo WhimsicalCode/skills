@@ -151,7 +151,7 @@
     {
       "name": "docs-diagram",
       "version": "0.1.0",
-      "description": "Put real diagrams in your Markdown docs: your agent draws them in Whimsical and commits each as an image next to the doc, in place of ASCII art, with a spec to update it from.",
+      "description": "Put clear diagrams in your Markdown docs, in place of ASCII art: your agent writes each in Mermaid, Whimsical draws it, and the image goes next to the doc with its Mermaid.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/docs-diagram"],
