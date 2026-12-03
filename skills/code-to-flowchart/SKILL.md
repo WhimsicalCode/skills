@@ -74,7 +74,7 @@ Write `flowcharts/<name>/<function>.json` (`place_order.json`) with your file-wr
   replies"), not a branch: offer to chart the handler on its own.
 - **Name the start** after the function and its main arguments: `place_order(cart, customer)`.
 - **Order the links**: a decision's main branch first, the one taken when everything goes well.
-  The chart runs that path straight down.
+  The chart runs that path straight through.
 
 Aim for 10 to 40 steps. For a longer function, chart it whole if it fits under 80, folding small
 steps together; otherwise chart the outer flow, with the big parts as `call` steps, and offer to
@@ -104,8 +104,11 @@ python3 <this skill's folder>/scripts/codeflow.py build flowcharts/<name>/<funct
 ```
 
 It writes `flowcharts/<name>/<function>.chart.json`, and prints the board's title and the text
-to put above the chart. Add `--lines` when the user wants line numbers on the steps, as for a
-code review.
+to put above the chart. Two options, from what the user asks:
+
+- `--direction top-down` when they want it vertical ("top to bottom", "vertical", "portrait").
+  The chart runs left to right unless they ask, and the same way for every chart in a run.
+- `--lines` when they want line numbers on the steps, as for a code review.
 
 The Whimsical MCP tools here are `create_resource` (creates a board), `add_board_content` (adds a
 flowchart that lays itself out), `edit_board` (adds single items) and `fetch` (reads a board, as
@@ -127,9 +130,10 @@ text or as an image).
 
 **Called functions.** When the user asks for them, or for "the whole flow", chart each `call`
 worth it the same way, in `flowcharts/<name>/<called function>.json`, and give the `call` step
-`"flow": "<called function>.json"`. Draw each on the same board, right of the last: `placement`
-set to `{"relative_to": <the last chart's bounds>, "direction": "right", "align": "start", "gap":
-200}`, with its text above it as in step 3.
+`"flow": "<called function>.json"`. Draw each on the same board, after the last chart: below it
+when the charts run left to right, right of it when they run top down. Use `placement` set to
+`{"relative_to": <the last chart's bounds>, "direction": "below" or "right", "align": "start",
+"gap": 240}`, leaving room for its text, then add its text above it as in step 3.
 
 ## From Mermaid
 

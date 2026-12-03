@@ -2,13 +2,14 @@
 """Turn your reading of a function into a flowchart for a Whimsical board.
 
     python3 codeflow.py check <flow.json>
-    python3 codeflow.py build <flow.json> [--out <chart.json>] [--lines]
+    python3 codeflow.py build <flow.json> [--out <chart.json>] [--lines] [--direction left-right|top-down]
 
 flow.json is the contract (references/flow-format.md): the function's steps, the links between
 them, and the lines of code each one stands for. `check` checks it, and reads the source to find
 branches no step covers. `build` writes the flowchart Whimsical draws: the `data` of an
 add_board_content call, with each kind of step its own shape and colour, the main path first so
-it runs straight down the left, loops' way back dotted and the ways to an error in red. It also
+it runs straight through, loops' way back dotted and the ways to an error in red. It runs left to
+right unless asked to run top down. It also
 prints the text to put above the chart: where the code came from, and a key to the colours.
 
 The script never calls Whimsical or reads anything but flow.json and the source file it names.
@@ -44,13 +45,13 @@ KEY = [                                          # the key above the chart, for 
 TERMINAL = {"end", "error"}
 SINGLE_EXIT = {"start", "step", "call", "io"}
 
-TOP_FIELDS = {"title", "source", "direction", "steps", "links", "groups", "skipped"}
+TOP_FIELDS = {"title", "source", "steps", "links", "groups", "skipped"}
 SOURCE_FIELDS = {"file", "symbol", "lines", "language", "commit", "url"}
 STEP_FIELDS = {"id", "kind", "label", "lines", "failure", "flow"}
 LINK_FIELDS = {"from", "to", "label", "lines"}
 GROUP_FIELDS = {"id", "label", "steps"}
 SKIP_FIELDS = {"lines", "why"}
-DIRECTIONS = ("top-down", "left-right")
+DIRECTIONS = ("left-right", "top-down")      # the first is the default
 
 MAX_LABEL, MAX_LABEL_LINES, MAX_DECISION = 80, 3, 40
 MAX_STEPS, WARN_STEPS = 80, 40
@@ -121,8 +122,6 @@ def check_flow(flow, folder=None):
         source = {}
     unknown(source, SOURCE_FIELDS, "source", problems)
     source_span = span(source.get("lines"), "source", problems)
-    if flow.get("direction", "top-down") not in DIRECTIONS:
-        problems.append(f"`direction` is {' or '.join(DIRECTIONS)}")
     if not isinstance(flow.get("title", ""), str):
         problems.append("`title` is text, usually the function's name")
 
@@ -446,7 +445,7 @@ def line_ref(lines):
     return f"L{a}" if a == b else f"L{a}-{b}"
 
 
-def build_chart(flow, facts, with_lines=False):
+def build_chart(flow, facts, with_lines=False, direction=DIRECTIONS[0]):
     """The `data` of an add_board_content flowchart call, and the text to put above it."""
     steps, links = facts["steps"], facts["links"]
     main = facts["main"]
@@ -478,7 +477,7 @@ def build_chart(flow, facts, with_lines=False):
             edge["color"] = "red"
         edges.append(edge)
 
-    data = {"direction": flow.get("direction", "top-down"), "nodes": nodes, "edges": edges}
+    data = {"direction": direction, "nodes": nodes, "edges": edges}
     if facts["groups"]:
         data["groups"] = [{"id": g["id"], "label": g["label"], "nodes": g["steps"], "color": "silver",
                            "style": "outline"} for g in facts["groups"]]
@@ -518,11 +517,11 @@ def cmd_check(args):
 
 def cmd_build(args):
     flow, warnings, facts = checked(args.flow)
-    data, text = build_chart(flow, facts, args.lines)
+    data, text = build_chart(flow, facts, args.lines, args.direction)
     out = Path(args.out) if args.out else Path(args.flow).with_suffix(".chart.json")
     out.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Wrote {out}: {plural(len(data['nodes']), 'node')}, {plural(len(data['edges']), 'edge')}"
-          + (f", {plural(len(data['groups']), 'group')}" if "groups" in data else ""))
+          + (f", {plural(len(data['groups']), 'group')}" if "groups" in data else "") + f", {args.direction}")
     print(f"Board title: {(flow.get('title') or facts['source'].get('symbol') or 'Code')} flowchart")
     print("Text above the chart:\n" + "\n".join("  " + line for line in text.split("\n")))
     for w in warnings:
@@ -539,6 +538,8 @@ def main(argv=None):
     p.add_argument("flow")
     p.add_argument("--out", help="where to write it (default: next to flow.json, as <name>.chart.json)")
     p.add_argument("--lines", action="store_true", help="add each step's line numbers to its label")
+    p.add_argument("--direction", choices=DIRECTIONS, default=DIRECTIONS[0],
+                   help="which way the chart runs (default left-right)")
     p.set_defaults(func=cmd_build)
     args = parser.parse_args(argv)
     args.func(args)

@@ -10,7 +10,6 @@ each with what to do.
   "title": "place_order",
   "source": {"file": "src/checkout.py", "symbol": "place_order", "lines": [62, 113],
              "language": "python", "commit": "4f2a9c1"},
-  "direction": "top-down",
   "steps": [
     {"id": "start", "kind": "start", "label": "place_order(cart, customer)", "lines": [62, 63]},
     {"id": "empty", "kind": "decision", "label": "Cart empty?", "lines": 64},
@@ -48,7 +47,6 @@ each with what to do.
   - `lines`: the first and last line of the code you charted, `[first, last]`.
   - `language`, `commit` (the short hash from `git rev-parse --short HEAD`, if it's a git
     repository) and `url` (a link to the code, if the user gave one).
-- **direction**: `top-down` (the default) or `left-right`.
 - **steps**: everything that happens, each once:
   - `id`: a short name, letters, digits and `_` (`check_stock`). Links use it.
   - `kind`: one of the kinds below.

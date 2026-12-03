@@ -2,7 +2,6 @@
   "title": "place_order",
   "source": {"file": "docs/examples/code-to-flowchart/checkout.py", "symbol": "place_order()",
              "lines": [62, 113], "language": "python"},
-  "direction": "top-down",
   "steps": [
     {"id": "start", "kind": "start", "label": "place_order(cart, customer)", "lines": [62, 63]},
     {"id": "empty", "kind": "decision", "label": "Cart empty?", "lines": 64},

@@ -11,11 +11,12 @@ so anyone can follow what the code does.
 Make a flowchart of place_order in src/checkout.py
 ```
 
-![The checkout of a fictional shop as a flowchart: from the pink start, yellow decisions check the cart and the customer, a grey box holds the loop over the cart's items with its dotted orange arrow back, the order is priced and the payment method chosen, a second box holds up to 3 payment attempts, and the main path runs down to the green return, with red arrows off to the side for each refusal and error](code-to-flowchart.png)
+![The checkout of a fictional shop as a flowchart, left to right: from the pink start, yellow decisions check the cart and the customer, a grey box holds the loop over the cart's items with its dotted orange arrow back, the order is priced and the payment method chosen, a second box holds up to 3 payment attempts, and the main path runs on to the green return, with red arrows off it for each refusal and error](code-to-flowchart.png)
 
 Your agent reads the function, writes down its flow step by step with the lines each step stands
 for, checks that it covered every branch of the code, and draws it on a new board: the path the
-code takes when all goes well runs straight down, and the ways out of it branch off to the side.
+code takes when all goes well runs straight from left to right, and the ways out of it branch off
+it.
 
 ## What it reads from
 
@@ -30,7 +31,8 @@ code takes when all goes well runs straight down, and the ways out of it branch 
 
 A new board called `<function> flowchart` with:
 
-- **The flowchart**, top down, with a shape and colour for each kind of step:
+- **The flowchart**, left to right, or top down if you ask for it, with a shape and colour for
+  each kind of step:
 
   | Step | Drawn as |
   | --- | --- |
@@ -47,7 +49,7 @@ A new board called `<function> flowchart` with:
 - **A note above it**: the function, its file and lines, the commit, and a key to the colours.
 - **Line numbers** on each step, if you ask for them.
 
-Ask for the functions it calls too, and each gets its own flowchart to the right.
+Ask for the functions it calls too, and each gets its own flowchart under the first.
 
 ## Requirements
 
@@ -121,6 +123,7 @@ Start your agent in your repository, then ask in plain language:
 Make a flowchart of place_order in src/checkout.py
 Flowchart the checkout flow, with the functions it calls
 Draw how handleWebhook works, with line numbers, for a code review
+Flowchart retry_job top to bottom
 Turn this into a flowchart: <pasted code>
 Put this Mermaid diagram in Whimsical: <pasted Mermaid>
 ```
@@ -169,7 +172,8 @@ Make a flowchart of place_order in docs/examples/code-to-flowchart/checkout.py, 
    start a branch (an `if`, a `case`, a `return`, an `except`) that no step covers, so a branch
    can't go missing without the agent saying why.
 3. `codeflow.py build` writes the flowchart: a shape and colour for each kind of step, the main
-   path first so it runs straight down, loops' way back dotted, and the ways to an error in red.
+   path first so it runs straight through, loops' way back dotted, and the ways to an error in
+   red. It runs left to right, or top down when you ask.
 4. The agent creates the board, adds the flowchart, which Whimsical lays out, adds the note
    above it, and checks a snapshot.
 

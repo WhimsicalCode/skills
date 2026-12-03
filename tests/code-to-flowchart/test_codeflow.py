@@ -60,7 +60,7 @@ def test_a_tiny_flow_is_fine():
 @pytest.mark.parametrize("change, expected", [
     ({"steps": []}, "`steps` is a list"),
     ({"extra": 1}, "unknown field 'extra'"),
-    ({"direction": "sideways"}, "`direction`"),
+    ({"direction": "left-right"}, "unknown field 'direction'"),
 ])
 def test_the_top_level_is_checked(change, expected):
     assert any(expected in p for p in problems_of(tiny_flow(**change)))
@@ -290,7 +290,7 @@ def build(flow, **kw):
 
 def test_the_demo_builds_what_whimsical_takes():
     data, _ = build(demo_flow())
-    assert data["direction"] == "top-down"
+    assert data["direction"] == "left-right"
     assert len(data["nodes"]) == 34 and len(data["edges"]) == 38
     shapes = {"rect", "diamond", "ellipse", "pill", "hexagon", "cylinder", "parallelogram"}
     colors = {"blue", "red", "green", "orange", "purple", "yellow", "silver", "none"}
@@ -399,3 +399,12 @@ def test_script_runs_on_python_3_9():
     # Users run it with whatever python3 they have; macOS ships 3.9. Check the syntax against it.
     from conftest import SCRIPT
     ast.parse(SCRIPT.read_text(), feature_version=(3, 9))
+
+
+def test_top_down_on_request(tmp_path):
+    data, _ = build(demo_flow(), direction="top-down")
+    assert data["direction"] == "top-down"
+    out = run_script("build", FIXTURES / "price_order.json", "--direction", "top-down",
+                     "--out", tmp_path / "chart.json").stdout
+    assert json.loads((tmp_path / "chart.json").read_text())["direction"] == "top-down" and "top-down" in out
+    assert run_script("build", FIXTURES / "price_order.json", "--direction", "sideways", check=False).returncode == 2
