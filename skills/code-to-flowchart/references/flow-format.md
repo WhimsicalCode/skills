@@ -76,7 +76,7 @@ each with what to do.
 
 | Kind | For | Drawn as |
 | --- | --- | --- |
-| `start` | where the function starts: its name and main arguments | purple pill |
+| `start` | where the function starts: its name and main arguments | pink pill |
 | `step` | something it does: work out, set, build, wait | plain box |
 | `decision` | a choice: `if`, `switch`, `match`, a ternary, a guard | yellow diamond |
 | `loop` | the head of a loop: `for`, `while`, a retry | orange hexagon |

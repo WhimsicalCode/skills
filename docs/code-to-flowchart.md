@@ -32,7 +32,7 @@ A new board called `<function> flowchart` with:
 
   | Step | Drawn as |
   | --- | --- |
-  | Where the function starts | purple pill |
+  | Where the function starts | pink pill |
   | A decision: `if`, `switch`, `match`, a guard | yellow diamond, its answers on the arrows |
   | A loop | orange hexagon, with a dotted arrow back to it |
   | A call to another function of your code | dashed blue box |
@@ -175,8 +175,9 @@ The script uses only Python's standard library and never calls Whimsical or any 
 
 ## Status
 
-This is a new project, written mostly by coding agents. Its script is tested on the example
-above; it hasn't had a run in an agent yet. If something breaks, please
+This is a new project, written mostly by coding agents. We've tried it on the example above in
+Claude Code: it charted both functions with every branch, in under two minutes. Not yet in Codex
+or other agents, or on real code in other languages. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 ## Privacy

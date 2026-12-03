@@ -23,7 +23,7 @@ from pathlib import Path
 KINDS = {
     #            shape            colour    deco
     "start":    ("pill",          "purple", "fill"),
-    "step":     ("rect",          "none",   "outline"),
+    "step":     ("rect",          None,     None),        # Whimsical's default: white, a light border
     "decision": ("diamond",       "yellow", "fill"),
     "loop":     ("hexagon",       "orange", "outline"),
     "call":     ("rect",          "blue",   "dashes"),
@@ -33,7 +33,7 @@ KINDS = {
 }
 FAILURE = ("pill", "red", "outline")             # an end with "failure": true
 KEY = [                                          # the key above the chart, for the kinds it has
-    ("start", "Purple: where it starts"),
+    ("start", "Pink: where it starts"),
     ("decision", "Yellow: a decision"),
     ("loop", "Orange: a loop, with a dotted arrow back to it"),
     ("call", "Dashed blue: a call to another function"),
@@ -459,7 +459,10 @@ def build_chart(flow, facts, with_lines=False):
         label = step["label"]
         if with_lines and step["lines"]:
             label += "\n" + line_ref(step["lines"])
-        nodes.append({"id": sid, "label": label, "shape": shape, "color": color, "deco": deco})
+        node = {"id": sid, "label": label, "shape": shape}
+        if color:                           # `none` would draw no border at all
+            node.update(color=color, deco=deco)
+        nodes.append(node)
 
     on_main = {(a, b) for a, b in zip(main, main[1:])}
     edges = []

@@ -295,8 +295,10 @@ def test_the_demo_builds_what_whimsical_takes():
     shapes = {"rect", "diamond", "ellipse", "pill", "hexagon", "cylinder", "parallelogram"}
     colors = {"blue", "red", "green", "orange", "purple", "yellow", "silver", "none"}
     for node in data["nodes"]:
-        assert set(node) == {"id", "label", "shape", "color", "deco"}
-        assert node["shape"] in shapes and node["color"] in colors and node["deco"] in {"fill", "outline", "dashes"}
+        assert set(node) in ({"id", "label", "shape", "color", "deco"}, {"id", "label", "shape"})
+        assert node["shape"] in shapes
+        assert node.get("color", "blue") in colors - {"none"}
+        assert node.get("deco", "fill") in {"fill", "outline", "dashes"}
     ids = {n["id"] for n in data["nodes"]}
     for edge in data["edges"]:
         assert edge["from"] in ids and edge["to"] in ids
@@ -318,7 +320,7 @@ def test_the_main_path_comes_first():
 
 def test_each_kind_has_its_look():
     data, _ = build(demo_flow())
-    look = {n["id"]: (n["shape"], n["color"], n["deco"]) for n in data["nodes"]}
+    look = {n["id"]: (n["shape"], n.get("color"), n.get("deco")) for n in data["nodes"]}
     assert look["start"] == ("pill", "purple", "fill")
     assert look["empty"] == ("diamond", "yellow", "fill")
     assert look["items"] == ("hexagon", "orange", "outline")
@@ -327,7 +329,7 @@ def test_each_kind_has_its_look():
     assert look["placed"] == ("pill", "green", "fill")
     assert look["refuse_blocked"] == ("pill", "red", "outline")
     assert look["raise_empty"] == ("pill", "red", "fill")
-    assert look["draft"] == ("rect", "none", "outline")
+    assert look["draft"] == ("rect", None, None)        # Whimsical's default; `none` has no border
 
 
 def test_loops_go_back_dotted_and_errors_are_red():
@@ -353,7 +355,7 @@ def test_the_note_credits_the_code_and_keys_what_is_used():
     _, text = build(demo_flow())
     first, key = text.split("\n")
     assert first == "**place_order()**, from `docs/examples/code-to-flowchart/checkout.py`, lines 62 to 113"
-    assert key.startswith("Purple: where it starts. Yellow: a decision.") and "Red:" in key
+    assert key.startswith("Pink: where it starts. Yellow: a decision.") and "Red:" in key
     _, text = build(tiny_flow(source={"symbol": "isAdult", "commit": "4f2a9c1", "url": "https://example.com/f"}))
     assert text.split("\n") == ["**isAdult**, from at commit 4f2a9c1", text.split("\n")[1], "https://example.com/f"]
     assert "Orange" not in text and "Red:" in text
