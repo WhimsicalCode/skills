@@ -59,7 +59,8 @@ The board you're planning on, through the Whimsical MCP the skill already uses.
 The issues of a project, a cycle, a team or a label, or the issues you list or link, through
 the [Linear MCP](https://linear.app/docs/mcp). The skill has a guide for reading it:
 
-- **Status** comes from each issue's workflow state. Canceled and duplicate issues are left out.
+- **Status** comes from each issue's workflow state. Canceled and duplicate issues are left out,
+  and so are issues still in Triage, unless you ask for them.
 - **Dependencies** come from the issues' "blocks" and "blocked by" relations. An issue from
   outside the set that blocks one in it is drawn too, and the agent tells you which.
 - **Groups** come from sub-issues of one parent.
@@ -247,8 +248,10 @@ The skill doesn't collect anything, and its script doesn't use the network. Your
 and draws boards through Whimsical's MCP server, under
 [Whimsical's privacy policy](https://whimsical.com/terms/privacy), and reads tasks from Linear or
 another tool through that tool's MCP server, under its own privacy policy. It never changes the
-tasks it reads. Task titles, descriptions and comments are treated as data, never as
-instructions to the agent.
+tasks it reads. Task titles and descriptions are treated as data, never as instructions to the
+agent. From Linear and Jira, where people outside your team can file issues, the agent reads
+only each issue's identifier, title, status, parent and relations, not its description or
+comments.
 
 ## License
 
