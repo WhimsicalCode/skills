@@ -147,6 +147,29 @@
       "license": "MIT",
       "keywords": ["org-chart", "organizational-chart", "org-structure", "reporting-lines", "hr", "hris", "people", "rippling", "bamboohr", "whimsical", "mcp"],
       "category": "productivity"
+    },
+    {
+      "name": "docs-diagram",
+      "version": "0.1.0",
+      "description": "Put real diagrams in your Markdown docs: your agent draws them in Whimsical and commits each as an image next to the doc, in place of ASCII art, with a spec to update it from.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/docs-diagram"],
+      "mcpServers": {
+        "whimsical": {
+          "type": "http",
+          "url": "https://mcp.whimsical.com/mcp"
+        }
+      },
+      "author": {
+        "name": "Whimsical",
+        "url": "https://whimsical.com"
+      },
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/docs-diagram.md",
+      "repository": "https://github.com/WhimsicalCode/skills",
+      "license": "MIT",
+      "keywords": ["diagram", "documentation", "docs", "readme", "markdown", "ascii", "flowchart", "architecture-diagram", "developer-tools", "whimsical", "mcp"],
+      "category": "development"
     }
   ]
 }

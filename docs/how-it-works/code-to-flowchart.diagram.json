@@ -1,0 +1,63 @@
+{
+  "title": "Code to Flowchart skill: how it works",
+  "direction": "left-right",
+  "nodes": [
+    {
+      "id": "src",
+      "kind": "source",
+      "label": "A function, a file,\npasted code"
+    },
+    {
+      "id": "agent",
+      "kind": "actor",
+      "label": "Your agent\nreads it"
+    },
+    {
+      "id": "flow",
+      "kind": "data",
+      "label": "<function>.json\nits steps and links,\nwith their lines"
+    },
+    {
+      "id": "script",
+      "kind": "step",
+      "label": "codeflow.py\ncheck, build"
+    },
+    {
+      "id": "chart",
+      "kind": "data",
+      "label": "<function>.chart.json"
+    },
+    {
+      "id": "board",
+      "kind": "result",
+      "label": "New Whimsical board,\ndrawn by Whimsical"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src",
+      "to": "agent"
+    },
+    {
+      "from": "agent",
+      "to": "flow"
+    },
+    {
+      "from": "flow",
+      "to": "script"
+    },
+    {
+      "from": "script",
+      "to": "chart"
+    },
+    {
+      "from": "chart",
+      "to": "board"
+    }
+  ],
+  "board": {
+    "id": "ShZgircfMMddCeVtxg7zvE",
+    "url": "https://whimsical.com/ShZgircfMMddCeVtxg7zvE",
+    "folder_id": "EGejVjSw96RgGurAQmVbuL"
+  }
+}

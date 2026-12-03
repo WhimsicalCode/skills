@@ -1,0 +1,63 @@
+{
+  "title": "Tech Tree skill: how it works",
+  "direction": "left-right",
+  "nodes": [
+    {
+      "id": "src",
+      "kind": "source",
+      "label": "Any list of tasks:\na board, a file,\nLinear, ..."
+    },
+    {
+      "id": "agent",
+      "kind": "actor",
+      "label": "Your agent\nreads the tasks"
+    },
+    {
+      "id": "tree",
+      "kind": "data",
+      "label": "tree.json\ntasks, groups,\ndependencies"
+    },
+    {
+      "id": "layout",
+      "kind": "step",
+      "label": "techtree.py layout"
+    },
+    {
+      "id": "plan",
+      "kind": "data",
+      "label": "plan.json"
+    },
+    {
+      "id": "board",
+      "kind": "result",
+      "label": "New Whimsical board,\ndrawn as planned"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src",
+      "to": "agent"
+    },
+    {
+      "from": "agent",
+      "to": "tree"
+    },
+    {
+      "from": "tree",
+      "to": "layout"
+    },
+    {
+      "from": "layout",
+      "to": "plan"
+    },
+    {
+      "from": "plan",
+      "to": "board"
+    }
+  ],
+  "board": {
+    "id": "Tkcxir6asqnPzfDMvnWQxB",
+    "url": "https://whimsical.com/Tkcxir6asqnPzfDMvnWQxB",
+    "folder_id": "EGejVjSw96RgGurAQmVbuL"
+  }
+}

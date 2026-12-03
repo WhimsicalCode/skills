@@ -1,0 +1,72 @@
+{
+  "title": "Website Sitemap skill: how it works",
+  "direction": "left-right",
+  "nodes": [
+    {
+      "id": "src",
+      "kind": "source",
+      "label": "robots.txt,\nsitemap.xml"
+    },
+    {
+      "id": "fetch",
+      "kind": "step",
+      "label": "sitemap.py fetch"
+    },
+    {
+      "id": "pages",
+      "kind": "data",
+      "label": "pages.txt"
+    },
+    {
+      "id": "labels",
+      "kind": "data",
+      "label": "labels.json"
+    },
+    {
+      "id": "draw",
+      "kind": "step",
+      "label": "sitemap.py draw"
+    },
+    {
+      "id": "text",
+      "kind": "data",
+      "label": "mindmap.md or\nflowchart.mmd"
+    },
+    {
+      "id": "board",
+      "kind": "result",
+      "label": "Whimsical board"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src",
+      "to": "fetch"
+    },
+    {
+      "from": "fetch",
+      "to": "pages"
+    },
+    {
+      "from": "pages",
+      "to": "draw"
+    },
+    {
+      "from": "draw",
+      "to": "text"
+    },
+    {
+      "from": "text",
+      "to": "board"
+    },
+    {
+      "from": "labels",
+      "to": "draw"
+    }
+  ],
+  "board": {
+    "id": "YN2U276gA6TW8z3uGKdZjr",
+    "url": "https://whimsical.com/YN2U276gA6TW8z3uGKdZjr",
+    "folder_id": "EGejVjSw96RgGurAQmVbuL"
+  }
+}

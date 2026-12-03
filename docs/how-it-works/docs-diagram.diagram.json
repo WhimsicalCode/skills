@@ -1,0 +1,64 @@
+{
+  "title": "Docs Diagram skill: how it works",
+  "direction": "left-right",
+  "nodes": [
+    {
+      "id": "doc",
+      "kind": "source",
+      "label": "A doc, or the ASCII\ndiagram in it"
+    },
+    {
+      "id": "agent",
+      "kind": "actor",
+      "label": "Your agent writes\nname.diagram.json"
+    },
+    {
+      "id": "build",
+      "kind": "step",
+      "label": "docsdiagram.py\nbuild"
+    },
+    {
+      "id": "board",
+      "kind": "actor",
+      "label": "A new\nWhimsical board"
+    },
+    {
+      "id": "save",
+      "kind": "step",
+      "label": "docsdiagram.py\nsave, replace"
+    },
+    {
+      "id": "done",
+      "kind": "result",
+      "label": "The doc, with the\nimage and its spec"
+    }
+  ],
+  "edges": [
+    {
+      "from": "doc",
+      "to": "agent"
+    },
+    {
+      "from": "agent",
+      "to": "build"
+    },
+    {
+      "from": "build",
+      "to": "board"
+    },
+    {
+      "from": "board",
+      "to": "save",
+      "label": "PNG"
+    },
+    {
+      "from": "save",
+      "to": "done"
+    }
+  ],
+  "board": {
+    "id": "PMSkPg6GvkrmbkducfBCZk",
+    "url": "https://whimsical.com/PMSkPg6GvkrmbkducfBCZk",
+    "folder_id": "EGejVjSw96RgGurAQmVbuL"
+  }
+}
