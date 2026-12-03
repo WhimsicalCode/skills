@@ -176,17 +176,7 @@ updates `people.json` and draws the chart on a new board.
 
 ## How it works
 
-```text
- an HR export, a sheet,                               people.json
- an HR tool, a list    ─►  your agent reads them  ─►  (everyone, their manager,
-                                                       title, department, photo)
-                                                              │
-                                                              ▼
-                                               orgchart.py check, layout  ─►  plan.json
-                                                                                  │
-                                                                                  ▼
-                                                      new Whimsical board, drawn as planned
-```
+![How it works: an HR export, a sheet, an HR tool or a list goes to your agent, which writes people.json with managers, titles, departments and photos; orgchart.py check and layout turn it into plan.json, and the agent draws it on a new Whimsical board as planned](how-it-works/org-chart.png)
 
 1. The agent reads the people into `people.json`. From a spreadsheet export, it picks the
    columns and `orgchart.py import` copies every row, matching managers by email, id or name

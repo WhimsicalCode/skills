@@ -74,7 +74,8 @@ guide has these sections, in this order *(tested)*, so a reader who knows one kn
    entry, with their URLs *(tested)*, then says what's optional. Then the three tabs, with the
    same steps as every other guide but the skill's name and servers *(tested)*.
 6. `## Use it`: example prompts, then what the agent asks and where its files go.
-7. `## How it works`.
+7. `## How it works`: a flowchart image made with the Whimsical MCP, saved in
+   `docs/how-it-works/<name>.png`, then the steps. No ASCII diagrams.
 8. `## Status`: how new the skill is, and where it's been tried.
 9. `## Privacy`.
 10. `## License`.

@@ -151,11 +151,7 @@ Whimsical tools and `python3` for the session keeps it moving.
 
 ## How it works
 
-```text
- email / CRM / pasted thread  ─►  events.json  ─►  build_board.py  ─►  Whimsical board
- usage numbers (optional)     ─┘       │
-                                       └──────────►  renewal summary
-```
+![How it works: email, CRM or a pasted thread, and optionally usage numbers, become events.json; build_board.py turns it into the Whimsical board, and the renewal summary is written from the same file](how-it-works/renewal-timeline.png)
 
 1. The agent finds the customer's renewal threads and reads the full messages, not
    previews, since previews cut numbers off.
