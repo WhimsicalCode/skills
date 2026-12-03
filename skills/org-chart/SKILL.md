@@ -19,8 +19,8 @@ export with the columns you pick, checking `people.json`, and placing every card
 never calls Whimsical or any other tool; you send its calls as they are. Run every command from
 the folder you were started in; the working files go in `org-charts/<name>/` there, where
 `<name>` is a short name for the company or team (`acme`). Run each command on its own, as
-written here, with the skill's folder spelled out: no shell variables, loops or pipes, which
-the user would be asked to approve.
+written here, with the skill's folder spelled out: no shell variables, loops or pipes, so the
+user can see exactly what each one does.
 
 ## Step 1: Find the people
 
