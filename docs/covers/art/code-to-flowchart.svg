@@ -1,0 +1,88 @@
+<svg viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Input: a function in a code editor. Keywords that branch (if, for, return) in periwinkle,
+       the rest of each line grey, indented as code is. -->
+  <rect x="56" y="120" width="236" height="290" rx="14" fill="#f6f4f8" stroke="#e1dce5" stroke-width="2"/>
+  <path d="M56 150H292" stroke="#e1dce5" stroke-width="2"/>
+  <g fill="#d6d0db">
+    <circle cx="76" cy="135" r="4.5"/>
+    <circle cx="91" cy="135" r="4.5"/>
+    <circle cx="106" cy="135" r="4.5"/>
+  </g>
+  <g fill="#e1dce5">
+    <rect x="70" y="168" width="10" height="8" rx="4"/>
+    <rect x="70" y="190" width="10" height="8" rx="4"/>
+    <rect x="70" y="212" width="10" height="8" rx="4"/>
+    <rect x="70" y="234" width="10" height="8" rx="4"/>
+    <rect x="70" y="256" width="10" height="8" rx="4"/>
+    <rect x="70" y="278" width="10" height="8" rx="4"/>
+    <rect x="70" y="300" width="10" height="8" rx="4"/>
+    <rect x="70" y="322" width="10" height="8" rx="4"/>
+    <rect x="70" y="344" width="10" height="8" rx="4"/>
+    <rect x="70" y="366" width="10" height="8" rx="4"/>
+  </g>
+  <g fill="#958bff">
+    <rect x="94" y="168" width="22" height="8" rx="4"/>
+    <rect x="112" y="190" width="14" height="8" rx="4"/>
+    <rect x="130" y="212" width="40" height="8" rx="4"/>
+    <rect x="112" y="256" width="22" height="8" rx="4"/>
+    <rect x="130" y="278" width="14" height="8" rx="4"/>
+    <rect x="148" y="300" width="50" height="8" rx="4"/>
+    <rect x="112" y="366" width="40" height="8" rx="4"/>
+  </g>
+  <g fill="#d6d0db">
+    <rect x="122" y="168" width="84" height="8" rx="4"/>
+    <rect x="132" y="190" width="62" height="8" rx="4"/>
+    <rect x="176" y="212" width="46" height="8" rx="4"/>
+    <rect x="112" y="234" width="96" height="8" rx="4"/>
+    <rect x="140" y="256" width="70" height="8" rx="4"/>
+    <rect x="150" y="278" width="52" height="8" rx="4"/>
+    <rect x="130" y="322" width="84" height="8" rx="4"/>
+    <rect x="112" y="344" width="74" height="8" rx="4"/>
+    <rect x="158" y="366" width="58" height="8" rx="4"/>
+  </g>
+
+  <!-- The arrow, as on the site's other cards. -->
+  <path d="M322 260H392" stroke="#b8b0bc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M392 254L401 260L392 266Z" fill="#b8b0bc"/>
+
+  <!-- Output: the flowchart. The start on top, a decision, the main path straight down with a
+       dashed arrow back round a loop, and the other answer branching off to the right. -->
+  <g stroke="#cf8bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M548 148V164"/>
+    <path d="M548 239V258"/>
+    <path d="M548 292V310"/>
+    <path d="M548 344V362"/>
+    <path d="M590 205H640V250"/>
+    <path d="M640 284V318"/>
+  </g>
+  <path d="M506 327H476V275H500" stroke="#cf8bff" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#cf8bff">
+    <path d="M543 164L548 171L553 164Z"/>
+    <path d="M543 258L548 265L553 258Z"/>
+    <path d="M543 310L548 317L553 310Z"/>
+    <path d="M543 362L548 369L553 362Z"/>
+    <path d="M635 250L640 257L645 250Z"/>
+    <path d="M635 318L640 325L645 318Z"/>
+    <path d="M500 270L507 275L500 280Z"/>
+  </g>
+  <path d="M548 171L590 205L548 239L506 205Z" fill="#efd9ff" stroke="#cf8bff" stroke-width="2" stroke-linejoin="round"/>
+  <g fill="#efd9ff" stroke="#cf8bff" stroke-width="2">
+    <rect x="507" y="265" width="82" height="27" rx="8"/>
+    <rect x="507" y="317" width="82" height="27" rx="8"/>
+    <rect x="602" y="257" width="76" height="27" rx="8"/>
+  </g>
+  <g fill="#dfb2ff" stroke="#cf8bff" stroke-width="2">
+    <rect x="510" y="369" width="76" height="28" rx="14"/>
+    <rect x="606" y="325" width="68" height="28" rx="14"/>
+  </g>
+  <g fill="#cf8bff">
+    <rect x="534" y="201" width="28" height="8" rx="4"/>
+    <rect x="523" y="274" width="50" height="8" rx="4"/>
+    <rect x="523" y="326" width="42" height="8" rx="4"/>
+    <rect x="616" y="266" width="46" height="8" rx="4"/>
+    <rect x="528" y="379" width="40" height="8" rx="4"/>
+    <rect x="620" y="335" width="40" height="8" rx="4"/>
+  </g>
+  <rect x="506" y="118" width="84" height="30" rx="15" fill="#9e39e5" stroke="#731bb2" stroke-width="2"/>
+  <rect x="524" y="129" width="48" height="8" rx="4" fill="#fbfafc"/>
+</svg>
