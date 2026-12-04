@@ -452,8 +452,8 @@ def section(root: Node, path: str) -> Node:
     for part in [p for p in path.strip("/").split("/") if p]:
         node = node.children.get(part.lower())
         if node is None:
-            sections = ", ".join(n.path for n in display_order(root)[:20] if n.children)
-            raise SitemapError(f"no section {path} in the sitemap. Sections at the top: {sections}.")
+            sections = ", ".join(shown(n.path) for n in display_order(root)[:20] if n.children)
+            raise SitemapError(f"no section {shown(path)} in the sitemap. Sections at the top: {sections}.")
     if node is not root:
         node.segment, node.parent = node.path, None
     return node
@@ -698,6 +698,13 @@ def clean(text: str) -> str:
     return text or "Page"
 
 
+def shown(text: str, limit: int = MAX_LABEL) -> str:
+    """A path or message as the script prints it for the agent: one line, at most `limit` characters.
+    Whoever publishes a page chooses its URL, so a URL can't add lines to the output or run on."""
+    text = re.sub(r"\s+", " ", "".join(c if c.isprintable() else " " for c in text)).strip()
+    return text if len(text) <= limit else text[:limit - 3] + "..."
+
+
 def label_from(segment: str, words_fixed: dict[str, str] | None = None) -> str:
     if shape(segment) == "DOMAIN":
         return clean(segment.lower())                     # a site's name, as written: acme-labs.com
@@ -895,7 +902,7 @@ def summary(meta: dict, urls: list[str], language: str | None = None, wanted: st
     depth = max((len(n.path.strip("/").split("/")) for n in root.walk() if n.parent), default=0)
     out.append(f"Unfolded, the tree has {root.size:,} nodes and {depth} levels.")
     for error in meta.get("errors", [])[:10]:
-        out.append(f"warning: {error}")
+        out.append(f"warning: {shown(error, 200)}")
     if len(meta.get("errors", [])) > 10:
         out.append(f"warning: and {len(meta['errors']) - 10} more problems, listed in sitemaps.json")
     return out
@@ -1005,7 +1012,7 @@ def cmd_draw(args) -> None:
         hidden = sum(p for _, p in folds)
         print(f"{pages:,} pages, {pages - hidden:,} of them drawn, in {root.size:,} nodes (limit {args.limit:,}).")
         if folds:
-            big = ", ".join(f"{path} ({count:,})" for path, count in sorted(folds, key=lambda f: -f[1])[:6])
+            big = ", ".join(f"{shown(path)} ({count:,})" for path, count in sorted(folds, key=lambda f: -f[1])[:6])
             print(f"Counted, not drawn: {hidden:,} pages in {len(folds)} 'other pages' node"
                   f"{'s' if len(folds) != 1 else ''}, the biggest under {big}{', ...' if len(folds) > 6 else ''}.")
         print("Priority: the sitemap ranks its pages, so the drawing follows its ranking first." if by_priority
@@ -1014,11 +1021,11 @@ def cmd_draw(args) -> None:
     (folder / "note.json").write_text(json.dumps(info))
     unknown = sorted({k for k in labels if k.startswith("/")} - {n.path.lower() for n in root.walk()} - {"/"})
     print("Top level, as labelled (fix them in labels.json, by path or by word):")
-    print(f"  {root.path} -> {label(root, labels, root_label)}")
+    print(f"  {shown(root.path)} -> {label(root, labels, root_label)}")
     for kid in ordered(root, labels, root_label):
         if not is_fold(kid):
             count = kid.pages()
-            print(f"  {kid.path} -> {label(kid, labels, root_label)} ({count:,} page{'s' if count != 1 else ''}"
+            print(f"  {shown(kid.path)} -> {label(kid, labels, root_label)} ({count:,} page{'s' if count != 1 else ''}"
                   f"{', a collection' if kid.virtual else ''})")
     if groups:
         print(f"Collections, pages made from one pattern, grouped in {len(groups)} node"
@@ -1028,13 +1035,13 @@ def cmd_draw(args) -> None:
                 continue
             examples = sorted(group.info["all"], key=lambda m: m.order)[:5]
             words = {k: v for k, v in labels.items() if not k.startswith("/")}
-            print(f"  {group.path} -> {label(group, labels, root_label)} "
+            print(f"  {shown(group.path)} -> {label(group, labels, root_label)} "
                   f"({group.pages():,} pages, shape {group.info['shape']}; e.g. "
                   + ", ".join(label_from(m.segment, words) for m in examples) + ")")
         if len(groups) > 15:
             print(f"  and {len(groups) - 15} more")
     for path in unknown:
-        print(f"warning: labels.json names {path}, which isn't in the drawing")
+        print(f"warning: labels.json names {shown(path)}, which isn't in the drawing")
 
 
 def cmd_note(args) -> None:
@@ -1077,7 +1084,7 @@ def main(argv=None) -> None:
     try:
         args.run(args)
     except SitemapError as error:
-        print(f"sitemap: {error}", file=sys.stderr)
+        print(f"sitemap: {shown(str(error), 1000)}", file=sys.stderr)
         sys.exit(NOT_FOUND if isinstance(error, NoSitemap) else 1)
 
 

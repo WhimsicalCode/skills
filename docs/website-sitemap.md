@@ -195,8 +195,10 @@ something breaks, please [open an issue](https://github.com/WhimsicalCode/skills
 
 The skill doesn't collect anything. Its script only reads the site you name, its subdomains
 and the sitemap files on them, and identifies itself as `WhimsicalSitemapSkill`. It doesn't
-open the pages themselves. Your agent talks to Whimsical through its MCP server, under
-[Whimsical's privacy policy](https://whimsical.com/terms/privacy).
+open the pages themselves. Your agent never reads the list of pages either: it sees only what the
+script prints, the top sections and a few examples, each cut to one line of 60 characters, so a
+page's address can't carry a message to it. Your agent talks to Whimsical through its MCP
+server, under [Whimsical's privacy policy](https://whimsical.com/terms/privacy).
 
 ## License
 
