@@ -1,0 +1,40 @@
+{
+  "title": "Refund a customer",
+  "source": {"kind": "doc", "file": "docs/examples/sequence-diagram/refunds.md", "entry": "Refunds at Acme Outfitters"},
+  "participants": [
+    {"id": "customer", "label": "Customer", "type": "actor"},
+    {"id": "support", "label": "Support", "group": "Acme Outfitters"},
+    {"id": "billing", "label": "Billing", "group": "Acme Outfitters"},
+    {"id": "globex", "label": "Globex Pay"}
+  ],
+  "steps": [
+    {"from": "customer", "to": "support", "label": "Asks for a refund, with the order number",
+     "ref": {"section": "Asking for a refund"}},
+    {"from": "support", "to": "billing", "label": "Looks the order up", "reply": "When and how it was paid",
+     "ref": {"section": "Asking for a refund"}},
+    {"alt": [
+      {"when": "Paid less than 30 days ago", "steps": [
+        {"from": "support", "to": "billing", "label": "Asks for a refund", "ref": {"section": "Within 30 days"},
+         "calls": [
+           {"from": "billing", "to": "globex", "label": "Sends the refund", "ref": {"section": "Within 30 days"}}
+         ]},
+        {"from": "globex", "to": "customer", "label": "Money back on the card in 5 to 10 working days",
+         "ref": {"section": "Within 30 days"}},
+        {"from": "support", "to": "customer", "label": "Email: the refund is on its way",
+         "ref": {"section": "Within 30 days"}}
+      ]},
+      {"when": "After 30 days", "steps": [
+        {"from": "support", "to": "customer", "label": "Offers store credit", "ref": {"section": "After 30 days"}},
+        {"opt": "The customer accepts", "steps": [
+          {"from": "support", "to": "billing", "label": "Asks for the credit", "ref": {"section": "After 30 days"},
+           "calls": [
+             {"from": "billing", "to": "billing", "label": "Adds it to their account",
+              "ref": {"section": "After 30 days"}}
+           ]},
+          {"from": "support", "to": "customer", "label": "Email: the credit is on your account",
+           "ref": {"section": "After 30 days"}}
+        ]}
+      ]}
+    ]}
+  ]
+}

@@ -1,0 +1,94 @@
+<svg viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Input: code in an editor with three files open, the flow running through them. The calls
+       that leave the code (to a database, another service) in periwinkle, the rest grey. -->
+  <rect x="56" y="120" width="236" height="290" rx="14" fill="#f6f4f8" stroke="#e1dce5" stroke-width="2"/>
+  <path d="M56 152H292" stroke="#e1dce5" stroke-width="2"/>
+  <path d="M70 152V136a6 6 0 0 1 6 -6H128a6 6 0 0 1 6 6V152" fill="#fbfafc" stroke="#e1dce5" stroke-width="2"/>
+  <g fill="#d6d0db">
+    <rect x="84" y="137" width="36" height="8" rx="4"/>
+    <rect x="150" y="137" width="40" height="8" rx="4"/>
+    <rect x="206" y="137" width="34" height="8" rx="4"/>
+  </g>
+  <g fill="#e1dce5">
+    <rect x="70" y="170" width="10" height="8" rx="4"/>
+    <rect x="70" y="192" width="10" height="8" rx="4"/>
+    <rect x="70" y="214" width="10" height="8" rx="4"/>
+    <rect x="70" y="236" width="10" height="8" rx="4"/>
+    <rect x="70" y="258" width="10" height="8" rx="4"/>
+    <rect x="70" y="280" width="10" height="8" rx="4"/>
+    <rect x="70" y="302" width="10" height="8" rx="4"/>
+    <rect x="70" y="324" width="10" height="8" rx="4"/>
+    <rect x="70" y="346" width="10" height="8" rx="4"/>
+    <rect x="70" y="368" width="10" height="8" rx="4"/>
+  </g>
+  <g fill="#d6d0db">
+    <rect x="94" y="170" width="110" height="8" rx="4"/>
+    <rect x="112" y="192" width="40" height="8" rx="4"/>
+    <rect x="112" y="236" width="22" height="8" rx="4"/>
+    <rect x="130" y="258" width="70" height="8" rx="4"/>
+    <rect x="112" y="280" width="18" height="8" rx="4"/>
+    <rect x="112" y="324" width="40" height="8" rx="4"/>
+    <rect x="112" y="346" width="30" height="8" rx="4"/>
+    <rect x="94" y="368" width="20" height="8" rx="4"/>
+  </g>
+  <g fill="#958bff">
+    <rect x="158" y="192" width="78" height="8" rx="4"/>
+    <rect x="112" y="214" width="96" height="8" rx="4"/>
+    <rect x="130" y="302" width="104" height="8" rx="4"/>
+    <rect x="148" y="346" width="66" height="8" rx="4"/>
+  </g>
+
+  <!-- The arrow, as on the site's other cards. -->
+  <path d="M322 260H392" stroke="#b8b0bc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M392 254L401 260L392 266Z" fill="#b8b0bc"/>
+
+  <!-- Output: the sequence diagram. Three participants on top, their lifelines down, calls
+       solid and replies dashed, a bar while the middle one works, and a frame round a branch. -->
+  <g stroke="#e1dce5" stroke-width="2">
+    <path d="M470 150V410"/>
+    <path d="M560 150V410"/>
+    <path d="M650 150V410"/>
+  </g>
+  <rect x="446" y="270" width="226" height="92" rx="6" stroke="#d6d0db" stroke-width="2"/>
+  <path d="M446 316H672" stroke="#d6d0db" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="446" y="270" width="40" height="18" rx="5" fill="#f0eef2" stroke="#d6d0db" stroke-width="2"/>
+  <rect x="455" y="275" width="22" height="8" rx="4" fill="#d6d0db"/>
+  <rect x="556" y="186" width="8" height="200" rx="3" fill="#efd9ff" stroke="#cf8bff" stroke-width="2"/>
+  <rect x="646" y="222" width="8" height="30" rx="3" fill="#efd9ff" stroke="#cf8bff" stroke-width="2"/>
+  <g stroke="#cf8bff" stroke-width="2" stroke-linecap="round">
+    <path d="M472 186H548"/>
+    <path d="M566 222H638"/>
+    <path d="M566 300H638"/>
+  </g>
+  <g stroke="#cf8bff" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 4">
+    <path d="M644 252H572"/>
+    <path d="M554 344H478"/>
+    <path d="M554 386H478"/>
+  </g>
+  <g fill="#cf8bff">
+    <path d="M548 181L555 186L548 191Z"/>
+    <path d="M638 217L645 222L638 227Z"/>
+    <path d="M638 295L645 300L638 305Z"/>
+    <path d="M572 247L565 252L572 257Z"/>
+    <path d="M478 339L471 344L478 349Z"/>
+    <path d="M478 381L471 386L478 391Z"/>
+  </g>
+  <g fill="#cf8bff">
+    <rect x="490" y="170" width="40" height="8" rx="4"/>
+    <rect x="584" y="206" width="36" height="8" rx="4"/>
+    <rect x="590" y="236" width="26" height="8" rx="4"/>
+    <rect x="582" y="284" width="40" height="8" rx="4"/>
+    <rect x="496" y="328" width="34" height="8" rx="4"/>
+    <rect x="494" y="370" width="40" height="8" rx="4"/>
+  </g>
+  <rect x="436" y="118" width="68" height="32" rx="8" fill="#9e39e5" stroke="#731bb2" stroke-width="2"/>
+  <rect x="452" y="130" width="36" height="8" rx="4" fill="#fbfafc"/>
+  <g fill="#efd9ff" stroke="#cf8bff" stroke-width="2">
+    <rect x="526" y="118" width="68" height="32" rx="8"/>
+    <rect x="616" y="118" width="68" height="32" rx="8"/>
+  </g>
+  <g fill="#cf8bff">
+    <rect x="542" y="130" width="36" height="8" rx="4"/>
+    <rect x="634" y="130" width="32" height="8" rx="4"/>
+  </g>
+</svg>
