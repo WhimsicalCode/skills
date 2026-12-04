@@ -170,6 +170,29 @@
       "license": "MIT",
       "keywords": ["diagram", "documentation", "docs", "readme", "markdown", "ascii", "flowchart", "architecture-diagram", "developer-tools", "whimsical", "mcp"],
       "category": "development"
+    },
+    {
+      "name": "sequence-diagram",
+      "version": "0.1.0",
+      "description": "Draw how a request, an API call or a process flows, as an editable sequence diagram in Whimsical: who talks to whom and in what order, with replies, branches, loops and parallel steps. From your code, a test, a doc or a conversation.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/sequence-diagram"],
+      "mcpServers": {
+        "whimsical": {
+          "type": "http",
+          "url": "https://mcp.whimsical.com/mcp"
+        }
+      },
+      "author": {
+        "name": "Whimsical",
+        "url": "https://whimsical.com"
+      },
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/sequence-diagram.md",
+      "repository": "https://github.com/WhimsicalCode/skills",
+      "license": "MIT",
+      "keywords": ["sequence-diagram", "uml", "uml-sequence-diagram", "api-flow", "request-flow", "auth-flow", "system-design", "code-visualization", "documentation", "developer-tools", "mermaid", "whimsical", "mcp"],
+      "category": "development"
     }
   ]
 }

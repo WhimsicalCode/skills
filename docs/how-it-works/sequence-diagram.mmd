@@ -1,0 +1,24 @@
+flowchart LR
+  src[/"Code, a test, a doc<br>or a conversation"/]:::source
+  agent["Your agent<br>reads the flow"]:::actor
+  seq["sequence.json<br>who takes part,<br>what they say, in order"]:::data
+  script["seqdiagram.py<br>check, build"]:::step
+  diagram["The diagram,<br>in Whimsical's syntax"]:::data
+  board(["New Whimsical board,<br>drawn by Whimsical"]):::result
+  src --> agent
+  agent --> seq
+  seq --> script
+  script --> diagram
+  diagram --> board
+  script -. "a problem or a secret:<br>fix it and check again" .-> agent
+
+%% markdown-diagram colours
+  classDef source fill:#d4e7f7,stroke:#2987d7
+  classDef actor fill:#2987d7,stroke:#2987d7,color:#fff
+  classDef step fill:#730fc3,stroke:#730fc3,color:#fff
+  classDef data fill:#e3cff3,stroke:#730fc3
+  classDef result fill:#730fc3,stroke:#730fc3,color:#fff
+%% end of markdown-diagram colours
+
+%% Whimsical board: https://whimsical.com/Gc2osWSzgsmrYAe4aVGdvJ
+%% Whimsical folder: EGejVjSw96RgGurAQmVbuL
