@@ -235,7 +235,7 @@ def test_a_ref_to_a_file_it_cant_find_is_a_warning():
 def test_secrets_are_refused(label, expected):
     found = [p for p in problems_of(tiny(steps=[message(label=label)])) if expected in p]
     assert found
-    assert label[-8:] not in found[0]                  # never repeated whole
+    assert label[-6:] not in found[0]                  # never repeated, even in part
 
 
 def test_secrets_are_refused_anywhere_in_the_file():
@@ -259,12 +259,13 @@ def test_ordinary_labels_pass(label):
 
 
 @pytest.mark.parametrize("label, expected", [
-    ("Email ada@acme.example", "is an email address"),
+    ("Email ada@acme.example", "holds an email address"),
     ("Look up 9b2cF4kQ7xLm2PzR8vWn3TyH", "looks like a key"),
     ("Commit 3f9a1c2e4b5d6f708192a3b4c5d6e7f8", "looks like a key"),
 ])
 def test_what_might_be_personal_or_a_key_is_a_warning(label, expected):
-    assert any(expected in w for w in warnings_of(tiny(steps=[message(label=label)])))
+    [warning] = warnings_of(tiny(steps=[message(label=label)]))
+    assert expected in warning and label.split()[-1][:4] not in warning
 
 
 # ---------------------------------------------------------------- warnings

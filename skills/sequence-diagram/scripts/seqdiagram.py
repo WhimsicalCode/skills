@@ -105,7 +105,7 @@ def text(value, where, what, limit, problems, lines=1):
     return value
 
 
-# --- secrets ----------------------------------------------------------------------------------------
+# --- what mustn't reach the board -----------------------------------------------------------------
 
 def luhn(digits):
     total, double = 0, False
@@ -114,10 +114,6 @@ def luhn(digits):
         total += n - 9 if n > 9 else n
         double = not double
     return total % 10 == 0
-
-
-def masked(found):
-    return found[:6] + "..." if len(found) > 6 else found
 
 
 def strings(value, path="sequence.json"):
@@ -133,34 +129,30 @@ def strings(value, path="sequence.json"):
             yield from strings(item, f"{path}.{key}")
 
 
-def secrets(seq):
-    """Problems for what looks like a secret, warnings for what might be personal or a key."""
+def exposures(seq):
+    """Problems for what looks like a secret, warnings for what might be personal or a key.
+
+    Each says where it is and what kind of thing it looks like, never the value: the point is
+    to keep it from being repeated.
+    """
     problems, warnings = [], []
     for where, value in strings(seq):
-        for what, pattern in SECRETS:
-            found = pattern.search(value)
-            if found:
-                problems.append(f"{where}: looks like {what} ({masked(found[0])!r}); a board is shared, so "
-                                "write a placeholder like <token> instead")
-                break
-        else:
-            card = next((m[0] for m in CARD.finditer(value)
-                         if luhn(re.sub(r"\D", "", m[0])) and len(re.sub(r"\D", "", m[0])) >= 13), None)
-            if card:
-                problems.append(f"{where}: looks like a card number ({masked(card)!r}); write a placeholder "
-                                "like <card number> instead")
-                continue
-            email = EMAIL.search(value)
-            if email:
-                warnings.append(f"{where}: {email[0]!r} is an email address; keep it only if it belongs on a "
-                                "shared board, or write the role instead (Support, the customer)")
-            for run in RANDOM.findall(value):
-                if (re.search(r"\d", run) and re.search(r"[a-z]", run) and re.search(r"[A-Z]", run)
-                        and not re.fullmatch(r"[A-Za-z]+(?:[_-][A-Za-z0-9]+)+", run)) \
-                        or re.fullmatch(r"[0-9a-f]{32,}", run):
-                    warnings.append(f"{where}: {masked(run)!r} looks like a key, a token or an id; "
-                                    "write a placeholder unless the diagram needs it")
-                    break
+        kind = next((what for what, pattern in SECRETS if pattern.search(value)), None)
+        if kind is None and any(len(re.sub(r"\D", "", m[0])) >= 13 and luhn(re.sub(r"\D", "", m[0]))
+                                for m in CARD.finditer(value)):
+            kind = "a card number"
+        if kind:
+            problems.append(f"{where}: looks like {kind}; a board is shared, so write a placeholder like "
+                            "<token> or <card number> instead")
+            continue
+        if EMAIL.search(value):
+            warnings.append(f"{where}: holds an email address; keep it only if it belongs on a shared board, "
+                            "or write the role instead (Support, the customer)")
+        if any((re.search(r"\d", run) and re.search(r"[a-z]", run) and re.search(r"[A-Z]", run)
+                and not re.fullmatch(r"[A-Za-z]+(?:[_-][A-Za-z0-9]+)+", run))
+               or re.fullmatch(r"[0-9a-f]{32,}", run) for run in RANDOM.findall(value)):
+            warnings.append(f"{where}: holds what looks like a key, a token or an id; write a placeholder "
+                            "unless the diagram needs it")
     return problems, warnings
 
 
@@ -233,9 +225,9 @@ class Checker:
         if self.depth > WARN_DEPTH:
             self.warnings.append(f"blocks go {self.depth} deep, which is hard to follow; "
                                  "flatten some, or chart the inner part on its own")
-        found, maybe = secrets(seq)
-        problems.extend(found)
-        self.warnings.extend(maybe)
+        refused, flagged = exposures(seq)
+        problems.extend(refused)
+        self.warnings.extend(flagged)
         return problems, self.warnings
 
     # -- the parts
