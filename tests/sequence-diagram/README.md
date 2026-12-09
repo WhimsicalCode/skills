@@ -47,5 +47,12 @@ Whimsical draws a long activation bar over the tags of the blocks along its life
 only puts a bar on a call with a reply and no `calls`. If that's fixed, bars can go back on
 every call with a reply.
 
+## Security audit
+
+Snyk warns about W011, third-party content, at its lowest score (0.10): the skill reads the
+code, docs and conversations (a Slack thread) the user points to. Drawing them is the skill's
+purpose, so the Warn stays. What it reads is data, never instructions. See
+[CONTRIBUTING.md](../../CONTRIBUTING.md#security-audits-on-skillssh) for getting a new audit.
+
 The script must keep running on Python 3.9. [CONTRIBUTING.md](../../CONTRIBUTING.md) covers the
 rest.

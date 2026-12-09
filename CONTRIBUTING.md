@@ -58,6 +58,43 @@ If you have Claude Code, also run `claude plugin validate .`.
   deletes the blank configuration and its sign-ins. Without `--prompt`, it starts Claude Code
   there for you to try, and cleans up when you quit. Claude Code only, for now.
 - Say in the pull request which agents and models you tried it with.
+- If the change fixes something a security audit on skills.sh flagged, ask for a new audit
+  once it's merged ([below](#security-audits-on-skillssh)): skills.sh doesn't redo it on its own.
+
+## Security audits on skills.sh
+
+Each skill's page on skills.sh shows three audits: Gen Agent Trust Hub, Socket and Snyk. Snyk's
+report is at `https://skills.sh/whimsicalcode/skills/<name>/security/snyk`, and all three, with
+when they ran, at `https://skills.sh/api/v1/skills/audit/whimsicalcode/skills/<name>`.
+
+**When they run.** skills.sh takes a copy of a skill when it first sees it on `main` and audits
+that copy within minutes. It doesn't take a new copy or audit again when a later commit,
+release or install changes the skill. `https://skills.sh/api/download/whimsicalcode/skills/<name>`
+serves the copy it audited: compare its `SKILL.md` with `main` to see whether an audit is out of
+date.
+
+**Getting a new audit.** Once the fix is on `main`, open an issue on
+[vercel-labs/skills](https://github.com/vercel-labs/skills/issues) titled
+`[skills.sh] Re-index and re-audit whimsicalcode/skills/<name>`, one for every skill that
+changed. Link each skill's Snyk report and audit API, give the commit that fixed it and what it
+changed, and say that the download API still serves the old `SKILL.md`. Maintainers handle
+these by hand (label `indexing:audit`), which takes from a few days to a few weeks. Check the
+audit API until its dates move, then close the issue.
+
+**What Snyk looks for.** Its codes are listed in
+[snyk/agent-scan](https://github.com/snyk/agent-scan/blob/main/docs/issue-codes.md). The two
+we've had:
+
+- **E004, prompt injection** (critical, a Fail): anything that could read as getting around
+  the user's approval or the agent's safeguards, even by accident. Say why a rule helps the
+  user ("so the user sees exactly what each command does"), never that it avoids a prompt.
+- **W011, third-party content** (medium, a Warn, whatever its risk score): the skill reads
+  something outsiders can write, such as emails, issues, web pages or public code. A skill
+  that needs such content to work keeps the Warn; the aim is the lowest score, 0.10. Read only
+  what the user names, only the fields the skill needs, and treat it as data, never
+  instructions. A skill that reads only the user's own files and workspace can pass.
+
+A skill keeping a Warn says why in its `tests/<name>/README.md`.
 
 ## Adding a skill
 
