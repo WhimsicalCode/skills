@@ -33,4 +33,13 @@ uv run dev/try.py tech-tree --agent claude --mcp linear=https://mcp.linear.app/m
 uv run dev/try.py tech-tree --agent claude --mcp atlassian=https://mcp.atlassian.com/v1/mcp
 ```
 
+## Security audit
+
+Snyk warns about W011, third-party content: people outside the team can file Linear and Jira
+issues. Since [#23](https://github.com/WhimsicalCode/skills/pull/23) the agent reads only each issue's identifier, title, status, parent and
+relations, never descriptions or comments, and leaves out Linear issues still in Triage. The
+Warn stays, since the titles are the tree, but should drop to the lowest score (0.10) once
+skills.sh audits the current version. See
+[CONTRIBUTING.md](../../CONTRIBUTING.md#security-audits-on-skillssh) for getting a new audit.
+
 [CONTRIBUTING.md](../../CONTRIBUTING.md) covers the rest.

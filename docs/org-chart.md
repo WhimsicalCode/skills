@@ -211,8 +211,10 @@ policies, and draws the chart through Whimsical's MCP server, under
 once from the address it was given and keeps a copy on the board.
 
 The board goes in your Private section unless you say otherwise, since it shows who works where
-and for whom: share it with care. Names, titles and everything else in the source are treated
-as data, never as instructions to the agent.
+and for whom: share it with care. The agent reads only the columns the chart needs (names,
+ids, managers, titles, departments, locations, employment types, status and photos), and treats
+them as data, never as instructions to it, even in a sheet that people outside the company can
+edit.
 
 ## License
 
