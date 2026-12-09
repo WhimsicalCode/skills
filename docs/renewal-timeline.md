@@ -36,8 +36,9 @@ subscriptions that renew on their own.
 ## What it reads from
 
 - **Your email or CRM**: the renewal threads in Gmail, Outlook, Front, HubSpot, Salesforce or
-  any other tool your agent is connected to. The agent reads the full messages, not previews,
-  since previews cut numbers off.
+  any other tool your agent is connected to: only the threads between your company and the
+  customer (and their procurement or signing service), not the rest of your inbox. The agent
+  reads those messages in full, not previews, since previews cut numbers off.
 - **A thread you paste or export**, if your agent has no connector for it.
 - **Usage numbers**, if you have them, from an admin dashboard or a BI tool. The summary uses
   them to compare what's billed with what's used; without them, it never guesses.
@@ -153,8 +154,9 @@ Whimsical tools and `python3` for the session keeps it moving.
 
 ![How it works: email, CRM or a pasted thread, and optionally usage numbers, become events.json; build_board.py turns it into the Whimsical board, and the renewal summary is written from the same file](how-it-works/renewal-timeline.png)
 
-1. The agent finds the customer's renewal threads and reads the full messages, not
-   previews, since previews cut numbers off.
+1. The agent finds the renewal threads between your company and the customer, leaves out
+   anything else a search turns up, and reads those messages in full, not previews, since
+   previews cut numbers off.
 2. It writes one file, `events.json`: each meaningful step in order, with the price of every
    offer. The format is in
    [`references/event-schema.md`](../skills/renewal-timeline/references/event-schema.md); a
