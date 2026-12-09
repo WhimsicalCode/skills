@@ -75,8 +75,8 @@ date.
 
 **Getting a new audit.** Once the fix is on `main`, open an issue on
 [vercel-labs/skills](https://github.com/vercel-labs/skills/issues) titled
-`[skills.sh] Re-index and re-audit whimsicalcode/skills/<name>`, one for every skill that
-changed. Link each skill's Snyk report and audit API, give the commit that fixed it and what it
+`[skills.sh] Re-index and re-audit whimsicalcode/skills: <names>`, one issue for all the skills
+that changed. Link each skill's Snyk report and audit API, give the commit that fixed it and what it
 changed, and say that the download API still serves the old `SKILL.md`. Maintainers handle
 these by hand (label `indexing:audit`), which takes from a few days to a few weeks. Check the
 audit API until its dates move, then close the issue.
