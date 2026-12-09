@@ -30,14 +30,5 @@ connected:
 uv run dev/try.py renewal-timeline --agent claude
 ```
 
-## Security audit
-
-Snyk warns about W011, third-party content (0.30 on the first version): the skill reads emails
-and CRM history, which people outside the company write. The agent now reads only the threads
-between the vendor and the customer, leaves out everything else a search finds, takes from each
-message only what `events.json` holds, and doesn't open links unless asked. The messages' bodies
-are where the offers and numbers are, so the Warn stays; the aim is the lowest score, 0.10. See
-[CONTRIBUTING.md](../../CONTRIBUTING.md#security-audits-on-skillssh) for getting a new audit.
-
 The script must keep running on Python 3.9, which a test checks. [CONTRIBUTING.md](../../CONTRIBUTING.md)
 covers the rest.
