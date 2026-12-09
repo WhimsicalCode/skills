@@ -32,14 +32,4 @@ python3 skills/org-chart/scripts/orgchart.py import tests/org-chart/fixtures/acm
 python3 skills/org-chart/scripts/orgchart.py layout acme.json --out plan.json
 ```
 
-## Security audit
-
-Snyk failed an early version for E004, prompt injection: it said to keep commands simple
-because the user "would be asked to approve" them, which can read as avoiding approval. The
-skill now says commands stay simple so the user sees what each does and can approve or refuse
-it. Snyk also warns about W011, third-party content, at its lowest score (0.10): a sheet can be
-edited by outsiders or fed by a form. Reading the people is the skill's purpose, so that Warn
-stays; the agent reads only the columns the chart needs, as data, never instructions. See
-[CONTRIBUTING.md](../../CONTRIBUTING.md#security-audits-on-skillssh) for getting a new audit.
-
 [CONTRIBUTING.md](../../CONTRIBUTING.md) covers the rest.
