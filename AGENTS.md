@@ -7,6 +7,9 @@ before changing a skill and [CONTRIBUTING.md](CONTRIBUTING.md) before adding one
   Guides for people go in `docs/<name>.md`, tests and notes for contributors in
   `tests/<name>/`, and the Claude Code plugin entry (version, MCP servers) in
   `.claude-plugin/marketplace.json`.
+- The skills in `core-skills.txt` are the Whimsical MCP's own. Never edit them here: they're
+  copied from WhimsicalCode/whimsical's help guides by `uv run dev/sync_core_skills.py <checkout>`,
+  and a change belongs in those guides.
 - Run checks from the repository root:
   `uv run --group dev ruff check .`, then `uv run --group dev pytest tests/repo` and
   `uv run --group dev pytest tests/<name>` for each skill you touched.

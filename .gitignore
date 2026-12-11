@@ -1,5 +1,7 @@
 # Run folders hold screenshots and customer data: keep them out of version control.
 wireframes/
+# ...but not the core skill of that name.
+!/skills/wireframes/
 renewals/
 tech-trees/
 dist/
