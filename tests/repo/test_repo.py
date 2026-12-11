@@ -13,8 +13,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILLS = sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir())
+# The Whimsical MCP server's own skills, copied by dev/sync_core_skills.py. They get the checks on what a skill
+# holds, but no guide, cover, tests or marketplace entry: Claude gets them from the Whimsical connector.
+CORE_NAMES = {line.strip() for line in (ROOT / "core-skills.txt").read_text().splitlines()
+              if line.strip() and not line.startswith("#")}
+OWN_SKILLS = [s for s in SKILLS if s.name not in CORE_NAMES]
+CORE_SKILLS = [s for s in SKILLS if s.name in CORE_NAMES]
 MARKETPLACE = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
-FRONTMATTER_KEYS = {"name", "description", "license", "metadata", "allowed-tools"}
+FRONTMATTER_KEYS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
 COVERS = ROOT / "docs" / "covers"
 COVER_KEYS = {"category", "headline"}
 GUIDE_SECTIONS = ["What it reads from", "What you'll get", "Requirements", "Install", "Use it", "How it works",
@@ -31,6 +37,13 @@ def frontmatter(skill):
     assert match, f"{skill.name}: SKILL.md needs YAML frontmatter"
     # Plain `key: value` lines are all the frontmatter needs; no YAML parser required.
     return dict(line.split(": ", 1) for line in match[1].splitlines() if not line.startswith(" "))
+
+
+def json_string(value):
+    try:
+        return isinstance(json.loads(value), str)
+    except ValueError:
+        return False
 
 
 def entry(skill):
@@ -64,8 +77,11 @@ def test_frontmatter(skill):
 @pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
 def test_frontmatter_is_valid_yaml(skill):
     # Installers read the frontmatter as YAML and skip the skill if it doesn't parse. Unquoted values
-    # break on `: ` or ` #` inside them, a trailing `:`, or a leading YAML symbol.
+    # break on `: ` or ` #` inside them, a trailing `:`, or a leading YAML symbol. A JSON string, as the
+    # core skills write, is a YAML double-quoted string and always parses.
     for key, value in frontmatter(skill).items():
+        if json_string(value):
+            continue
         assert not (": " in value or " #" in value or value.endswith(":")
                     or re.match(r"[-?:,\[\]{}#&*!|>'\"%@`]", value)), f"{key}: reword it so it's plain YAML"
 
@@ -87,7 +103,7 @@ def test_referenced_files_exist(skill):
             assert (skill / ref).exists() or (doc.parent / ref).exists(), f"{doc.relative_to(ROOT)}: missing {ref}"
 
 
-@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+@pytest.mark.parametrize("skill", OWN_SKILLS, ids=lambda p: p.name)
 def test_listed_in_marketplace(skill):
     plugin = entry(skill)
     assert plugin["source"] == "./" and plugin["strict"] is False
@@ -98,10 +114,22 @@ def test_listed_in_marketplace(skill):
 
 def test_marketplace_lists_only_skills_that_exist():
     names = [p["name"] for p in MARKETPLACE["plugins"]]
-    assert sorted(names) == sorted(s.name for s in SKILLS)
+    assert sorted(names) == sorted(s.name for s in OWN_SKILLS)
 
 
-@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+def test_core_skills_list_names_skill_folders():
+    assert CORE_NAMES, "core-skills.txt lists the core skills; run dev/sync_core_skills.py"
+    assert {s.name for s in SKILLS} >= CORE_NAMES, "run dev/sync_core_skills.py"
+
+
+@pytest.mark.parametrize("skill", CORE_SKILLS, ids=lambda p: p.name)
+def test_core_skill_is_text_only(skill):
+    # They come from the server's help guides: SKILL.md and references/, nothing to run.
+    files = {f.relative_to(skill).as_posix() for f in skill.rglob("*") if f.is_file()}
+    assert all(f == "SKILL.md" or re.fullmatch(r"references/[\w-]+\.md", f) for f in files), sorted(files)
+
+
+@pytest.mark.parametrize("skill", OWN_SKILLS, ids=lambda p: p.name)
 def test_has_guide_tests_and_gallery_row(skill):
     assert (ROOT / "docs" / f"{skill.name}.md").is_file(), f"add docs/{skill.name}.md"
     assert any((ROOT / "tests" / skill.name).glob("test_*.py")), f"add tests in tests/{skill.name}/"
@@ -110,7 +138,7 @@ def test_has_guide_tests_and_gallery_row(skill):
     assert f"(docs/{skill.name}.md)" in (ROOT / "README.md").read_text(), "add a row to the README's skill table"
 
 
-@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+@pytest.mark.parametrize("skill", OWN_SKILLS, ids=lambda p: p.name)
 def test_guide_intro_is_what_the_website_shows(skill):
     # whimsical.com/skills reads the title and the intro, up to the first "##". See CONVENTIONS.md.
     guide = (ROOT / "docs" / f"{skill.name}.md").read_text()
@@ -131,7 +159,7 @@ def test_guide_intro_is_what_the_website_shows(skill):
     assert all(len(label) <= 20 for label in labels), f"tab names, before ' (', stay short: {labels}"
 
 
-@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+@pytest.mark.parametrize("skill", OWN_SKILLS, ids=lambda p: p.name)
 def test_guide_has_the_usual_sections_in_order(skill):
     # Every guide reads the same way; other sections can go between these. See CONVENTIONS.md.
     headings = re.findall(r"^## (.+)$", (ROOT / "docs" / f"{skill.name}.md").read_text(), re.M)
@@ -139,7 +167,7 @@ def test_guide_has_the_usual_sections_in_order(skill):
         f"the guide has these '## ' sections, in this order: {GUIDE_SECTIONS}"
 
 
-@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+@pytest.mark.parametrize("skill", OWN_SKILLS, ids=lambda p: p.name)
 def test_guide_install_matches_the_other_guides(skill):
     # The install steps are the same for every skill but its name and MCP servers, so they can't drift.
     name, guide = skill.name, (ROOT / "docs" / f"{skill.name}.md").read_text()
@@ -177,7 +205,7 @@ This copies the skill where your agent looks for skills, using the open
 into that folder yourself.""" in others
 
 
-@pytest.mark.parametrize("skill", SKILLS, ids=lambda p: p.name)
+@pytest.mark.parametrize("skill", OWN_SKILLS, ids=lambda p: p.name)
 def test_has_cover(skill):
     spec_path = COVERS / f"{skill.name}.json"
     assert spec_path.is_file(), f"add docs/covers/{skill.name}.json; see docs/covers/README.md"
@@ -198,7 +226,7 @@ def test_has_cover(skill):
 
 
 def test_covers_only_for_skills_that_exist():
-    names = {s.name for s in SKILLS}
+    names = {s.name for s in OWN_SKILLS}
     for path in [*COVERS.glob("*.json"), *COVERS.glob("*.png"), *(COVERS / "art").glob("*.svg")]:
         assert path.stem in names, f"{path.relative_to(ROOT)} belongs to no skill"
 

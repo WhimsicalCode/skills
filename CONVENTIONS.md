@@ -3,6 +3,10 @@
 The rules every skill in this repository follows, so they feel like one product and work in
 as many agents as possible. `tests/repo/` checks the ones marked *(tested)*.
 
+The core skills (`core-skills.txt`) are the Whimsical MCP's own, copied from the server by
+`dev/sync_core_skills.py`. They follow the rules on the skill folder and its text, but have no
+guide, cover, tests or marketplace entry, since Claude gets them from the Whimsical connector.
+
 ## The skill folder
 
 - A skill is a standard [Agent Skills](https://agentskills.io) folder in `skills/<name>/`:

@@ -24,3 +24,17 @@
 /skills/website-sitemap/     @david-whimsical
 /docs/website-sitemap.md     @david-whimsical
 /tests/website-sitemap/      @david-whimsical
+# The Whimsical MCP's own skills, copied from WhimsicalCode/whimsical by dev/sync_core_skills.py.
+/core-skills.txt             @k7d
+/dev/sync_core_skills.py     @k7d
+/skills/board-editing/       @k7d
+/skills/docs/                @k7d
+/skills/finding-files/       @k7d
+/skills/flowcharts/          @k7d
+/skills/mind-maps/           @k7d
+/skills/plans-and-write-ups/ @k7d
+/skills/sequence-diagrams/   @k7d
+/skills/sticky-notes/        @k7d
+/skills/ui-designs/          @k7d
+/skills/visual-explanations/ @k7d
+/skills/wireframes/          @k7d

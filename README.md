@@ -72,10 +72,48 @@ skill's zip from the [latest release](https://github.com/WhimsicalCode/skills/re
 into that folder yourself. Either way, then add the MCP servers the skill's guide lists,
 following your agent's MCP setup guide.
 
+## The Whimsical MCP's own skills
+
+The skills above each build one kind of board from your data. The core skills teach your agent
+the Whimsical MCP's tools themselves: how to draw a flowchart or mind map, edit a board, write a
+doc, and when a plan or an explanation belongs in Whimsical.
+
+| Skill | What it covers |
+| --- | --- |
+| `plans-and-write-ups` | Plans, specs, design docs and write-ups as Whimsical docs, with their diagrams on boards nested in the doc |
+| `visual-explanations` | Explaining how software, a protocol or a team's process works with a diagram |
+| `flowcharts` | Flowcharts, process diagrams, decision trees and architecture diagrams |
+| `mind-maps` | Mind maps, to brainstorm or break a topic down |
+| `sequence-diagrams` | Messages between people, services or systems over time |
+| `ui-designs` | High-fidelity screens, mockups and clickable prototypes as live HTML |
+| `wireframes` | Low-fidelity wireframes, one frame at a time |
+| `sticky-notes` | Sticky notes for brainstorms, retros and lists of ideas |
+| `docs` | Creating, reading and editing Whimsical docs |
+| `board-editing` | Changing anything on an existing board |
+| `finding-files` | Searching, browsing and reading a workspace |
+
+**Claude already has them.** The Whimsical connector serves these skills to Claude Code and the
+Claude apps, so don't install them there, or each shows up twice. For any other agent, add the
+Whimsical MCP and install the ones you want:
+
+```sh
+npx skills add WhimsicalCode/skills --skill plans-and-write-ups visual-explanations flowcharts docs board-editing --agent cursor -g
+```
+
+Replace `cursor` with `codex`, `github-copilot`, `gemini-cli` or
+[another agent's name](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), and
+`--skill ...` with `--skill '*'` for every skill in this repository. The ChatGPT and Codex
+directory's Whimsical plugin already includes them.
+
+The Whimsical MCP builds these from its own help, so they change with its tools. Don't edit
+them here: `dev/sync_core_skills.py` copies them from the server's source, and
+[`core-skills.txt`](core-skills.txt) lists them.
+
 ## Repository layout
 
 ```text
 skills/<name>/                    each skill: SKILL.md, references/, scripts/
+core-skills.txt                   the Whimsical MCP's own skills in skills/, copied from the server
 docs/<name>.md                    each skill's guide: what it does, install, use, privacy
 docs/covers/                      each skill's cover for whimsical.com, and how to make one
 tests/<name>/                     each skill's tests and notes for contributors, outside its zip
