@@ -79,7 +79,7 @@ edit_board({
 | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
 | Rename nodes in a flowchart              | `find_replace`                                                                               |
 | Remove branches from a mindmap           | `edit_mindmap`'s `delete` (removes the node with its whole subtree)                          |
-| Change colors/positions of known objects | Regular `update` op with object ID: for mindmap nodes, use `edit_mindmap`'s `update` instead |
+| Change colors/positions of known objects | Regular `update` op with object ID; for mindmap nodes, use `edit_mindmap`'s `update` instead |
 | Add new objects to a board               | Regular `add` op                                                                             |
 
 ## Example: Refactor Architecture Diagram

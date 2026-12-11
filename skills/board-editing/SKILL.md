@@ -14,7 +14,6 @@ Read `references/edit.md` first: it is this skill's guide, Editing Boards and Do
 
 Read these when the task needs them:
 
-- `references/edit.md`: Editing Boards and Docs
 - `references/board.md`: Freeform Boards (Sketches, Whiteboards, Hand-Drawn Notes)
 - `references/arrange.md`: Arrange Existing Objects
 - `references/positioning.md`: Positioning Content on Boards

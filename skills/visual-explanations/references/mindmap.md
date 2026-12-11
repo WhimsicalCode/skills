@@ -97,7 +97,7 @@ edit_board({ "board_id": "<board_id>", "operations": [{"op": "find_replace", "fi
 
 **Structural changes and restyling**: Use `edit_mindmap` for everything else: renaming/restyling nodes, adding/removing nodes, reparenting, and switching layout or line style. Edits are applied **in place**: node IDs are preserved, untouched styling is preserved, and comments/connectors attached to a node survive the edit. `edit_mindmap` never deletes and recreates the mindmap.
 
-`edit_mindmap` takes `board_id`, `id` (any node ID in the mindmap: only used to identify which mindmap to edit) plus at least one of `update`, `delete`, `move`, `insert_after`, `append`, `layout`, `lines`:
+`edit_mindmap` takes `board_id`, `id` (any node ID in the mindmap, used only to identify which mindmap to edit) plus at least one of `update`, `delete`, `move`, `insert_after`, `append`, `layout`, `lines`:
 
 ```json
 edit_mindmap({ "board_id": "<board_id>",
