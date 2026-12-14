@@ -1,0 +1,77 @@
+<svg viewBox="0 0 720 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Input: a written procedure, an SOP. A title, then numbered steps: the numbers in
+       periwinkle, the words grey, one step indented under another as a sub-step. -->
+  <rect x="56" y="120" width="236" height="290" rx="14" fill="#f6f4f8" stroke="#e1dce5" stroke-width="2"/>
+  <rect x="76" y="144" width="120" height="12" rx="6" fill="#d6d0db"/>
+  <g fill="#e1dce5">
+    <rect x="76" y="172" width="168" height="8" rx="4"/>
+    <rect x="76" y="188" width="124" height="8" rx="4"/>
+  </g>
+  <g fill="#958bff">
+    <rect x="76" y="218" width="12" height="8" rx="4"/>
+    <rect x="76" y="250" width="12" height="8" rx="4"/>
+    <rect x="94" y="268" width="10" height="8" rx="4"/>
+    <rect x="76" y="300" width="12" height="8" rx="4"/>
+    <rect x="76" y="332" width="12" height="8" rx="4"/>
+    <rect x="76" y="364" width="12" height="8" rx="4"/>
+  </g>
+  <g fill="#d6d0db">
+    <rect x="96" y="218" width="150" height="8" rx="4"/>
+    <rect x="96" y="250" width="120" height="8" rx="4"/>
+    <rect x="112" y="268" width="104" height="8" rx="4"/>
+    <rect x="96" y="300" width="162" height="8" rx="4"/>
+    <rect x="96" y="316" width="90" height="8" rx="4"/>
+    <rect x="96" y="332" width="134" height="8" rx="4"/>
+    <rect x="96" y="364" width="110" height="8" rx="4"/>
+  </g>
+
+  <!-- The arrow, as on the site's other cards. -->
+  <path d="M322 260H392" stroke="#b8b0bc" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M392 254L401 260L392 266Z" fill="#b8b0bc"/>
+
+  <!-- Output: the swimlane process map. Three lanes, each with its title on the left; the
+       process starts in the top lane, hands off down to a decision in the middle one, and
+       ends in the bottom lane, with a dashed box where the source doesn't say. -->
+  <rect x="424" y="140" width="266" height="258" rx="10" fill="#f6f4f8" stroke="#e1dce5" stroke-width="2"/>
+  <g stroke="#e1dce5" stroke-width="2">
+    <path d="M424 226H690"/>
+    <path d="M424 312H690"/>
+    <path d="M452 140V398"/>
+  </g>
+  <g fill="#d6d0db">
+    <rect x="434" y="165" width="8" height="36" rx="4"/>
+    <rect x="434" y="251" width="8" height="36" rx="4"/>
+    <rect x="434" y="337" width="8" height="36" rx="4"/>
+  </g>
+
+  <g stroke="#cf8bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M516 183H526"/>
+    <path d="M560 197V242"/>
+    <path d="M590 269H604"/>
+    <path d="M640 283V334"/>
+    <path d="M560 296V334"/>
+  </g>
+  <g fill="#cf8bff">
+    <path d="M526 178L533 183L526 188Z"/>
+    <path d="M555 242L560 249L565 242Z"/>
+    <path d="M604 264L611 269L604 274Z"/>
+    <path d="M635 334L640 341L645 334Z"/>
+    <path d="M555 334L560 341L565 334Z"/>
+  </g>
+
+  <rect x="464" y="170" width="52" height="26" rx="13" fill="#dfb2ff" stroke="#cf8bff" stroke-width="2"/>
+  <rect x="533" y="170" width="56" height="27" rx="8" fill="#efd9ff" stroke="#cf8bff" stroke-width="2"/>
+  <path d="M560 249L590 269L560 289L530 269Z" fill="#efd9ff" stroke="#cf8bff" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="611" y="256" width="58" height="27" rx="8" fill="#efd9ff" stroke="#cf8bff" stroke-width="2"/>
+  <rect x="532" y="341" width="56" height="27" rx="8" fill="#fbfafc" stroke="#cf8bff" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="608" y="341" width="64" height="28" rx="14" fill="#9e39e5" stroke="#731bb2" stroke-width="2"/>
+
+  <g fill="#cf8bff">
+    <rect x="477" y="179" width="26" height="8" rx="4"/>
+    <rect x="545" y="179" width="32" height="8" rx="4"/>
+    <rect x="550" y="265" width="20" height="8" rx="4"/>
+    <rect x="623" y="265" width="34" height="8" rx="4"/>
+    <rect x="546" y="350" width="28" height="8" rx="4"/>
+  </g>
+  <rect x="624" y="351" width="32" height="8" rx="4" fill="#fbfafc"/>
+</svg>

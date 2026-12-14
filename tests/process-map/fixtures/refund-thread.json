@@ -1,0 +1,61 @@
+{
+  "title": "Refunds",
+  "source": {"kind": "thread", "file": "docs/examples/process-map/refund-thread.txt",
+             "name": "the #support-ops thread", "date": "4 December 2026"},
+  "lanes": [
+    {"id": "customer", "label": "Customer"},
+    {"id": "support", "label": "Support"},
+    {"id": "finance", "label": "Finance"},
+    {"id": "lead", "label": "Finance lead"}
+  ],
+  "steps": [
+    {"id": "start", "kind": "start", "lane": "customer", "label": "Wants a refund", "lines": 4},
+    {"id": "dispute", "kind": "decision", "lane": "support", "label": "Open payment dispute?", "lines": 20},
+    {"id": "to_lead", "kind": "step", "lane": "support", "label": "Send it straight to the Finance lead, file nothing", "lines": 20},
+    {"id": "lead_dispute", "kind": "gap", "lane": "lead", "label": "Not said what the Finance lead does with it"},
+    {"id": "age", "kind": "decision", "lane": "support", "label": "Charge less than 30 days old?", "lines": 8},
+    {"id": "offer_credit", "kind": "step", "lane": "support", "label": "No refund: offer account credit instead", "lines": 8},
+    {"id": "apply_credit", "kind": "step", "lane": "support", "label": "Apply the credit in the admin panel,\nup to one year's price", "lines": [23, 26]},
+    {"id": "credited", "kind": "end", "lane": "customer", "label": "Gets account credit, no refund", "lines": 26, "failure": true},
+    {"id": "file", "kind": "step", "lane": "support", "label": "File a refund request in Billing Desk, with the invoice number", "lines": 9},
+    {"id": "under_1k", "kind": "decision", "lane": "finance", "label": "Under 1,000 EUR?", "lines": 10},
+    {"id": "approve", "kind": "step", "lane": "finance", "label": "Approve it the same day", "lines": 10},
+    {"id": "wait_lead", "kind": "wait", "lane": "lead", "label": "Wait for the Finance lead's sign-off", "lines": 10},
+    {"id": "signed", "kind": "decision", "lane": "lead", "label": "Signed off?", "lines": 10},
+    {"id": "lead_no", "kind": "gap", "lane": "lead", "label": "Not said what happens if the Finance lead says no"},
+    {"id": "paid_by", "kind": "decision", "lane": "finance", "label": "Paid by card or by invoice?", "lines": 17},
+    {"id": "issue", "kind": "step", "lane": "finance", "label": "Issue the refund through the payment provider,\nmark the request done", "lines": 11},
+    {"id": "bank", "kind": "step", "lane": "finance", "label": "Refund it by bank transfer", "lines": 17},
+    {"id": "on_card", "kind": "end", "lane": "customer", "label": "Refund lands on the card in 5 to 10 days", "lines": 17},
+    {"id": "by_transfer", "kind": "end", "lane": "customer", "label": "Refunded by bank transfer", "lines": 17}
+  ],
+  "links": [
+    {"from": "start", "to": "dispute"},
+    {"from": "dispute", "to": "age", "label": "No"},
+    {"from": "dispute", "to": "to_lead", "label": "Yes", "lines": 20},
+    {"from": "to_lead", "to": "lead_dispute"},
+    {"from": "age", "to": "file", "label": "Yes", "lines": 9},
+    {"from": "age", "to": "offer_credit", "label": "No", "lines": 8},
+    {"from": "offer_credit", "to": "apply_credit"},
+    {"from": "apply_credit", "to": "credited"},
+    {"from": "file", "to": "under_1k", "label": "Refund request"},
+    {"from": "under_1k", "to": "approve", "label": "Yes"},
+    {"from": "under_1k", "to": "wait_lead", "label": "No", "lines": 10},
+    {"from": "wait_lead", "to": "signed"},
+    {"from": "signed", "to": "paid_by", "label": "Yes"},
+    {"from": "signed", "to": "lead_no", "label": "No"},
+    {"from": "approve", "to": "paid_by"},
+    {"from": "paid_by", "to": "issue", "label": "Card"},
+    {"from": "paid_by", "to": "bank", "label": "Invoice", "lines": 17},
+    {"from": "issue", "to": "on_card"},
+    {"from": "bank", "to": "by_transfer"}
+  ],
+  "unclear": [
+    {"what": "Who tells the customer, Support or Finance? Asked in the thread, not answered.", "lines": 14},
+    {"about": "bank", "what": "How a refund by bank transfer works: the thread only says to ask Finance.", "lines": 17}
+  ],
+  "skipped": [
+    {"lines": [1, 3], "why": "the channel and who wrote first"},
+    {"lines": [28, 32], "why": "small talk"}
+  ]
+}

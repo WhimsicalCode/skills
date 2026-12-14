@@ -1,0 +1,32 @@
+#support-ops, Thursday 4 December 2026
+
+Mara Lind  09:12
+Quick one: a customer on the Team plan wants a refund for their annual renewal, they forgot to cancel. What's our process now? The old doc says ask Finance, Finance says ask us :sweat_smile:
+
+Theo Brandt  09:20
+Ha, fair. Since the November change it goes like this:
+- Support checks the charge is less than 30 days old. If it's older, no refund, offer account credit instead
+- Otherwise Support files a refund request in Billing Desk, with the invoice number
+- I check it. Under 1,000 EUR I approve it the same day. Over that it waits for Priya's sign-off
+- Once it's approved I issue the refund through the payment provider and mark the request done
+
+Mara Lind  09:24
+Great, thanks. And who tells the customer, us or you?
+
+Theo Brandt  09:31
+The refund lands on their card in 5 to 10 days. Oh, and if they paid by invoice it's a bank transfer, ask me for that one
+
+Priya Shah  09:40
++1 to Theo. One more thing: if the account has an open payment dispute, don't file anything, send it straight to me
+
+Mara Lind  09:41
+:+1: and the credit, who applies it?
+
+Theo Brandt  09:45
+Support does, in the admin panel. Up to one year's price
+
+Jon Weller  10:02
+lunch anyone? :taco:
+
+Mara Lind  10:03
+yes!

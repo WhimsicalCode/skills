@@ -1,0 +1,23 @@
+Onboarding process review, Acme customer team
+Tuesday 9 December 2026. Transcript, recorded with everyone's consent.
+Present: Ines Moreau (Customer Success lead), Raj Patel (Sales), Kofi Mensah (Solutions), Elena Varga (Legal)
+
+[00:00:04] Ines Moreau: Thanks for coming. Goal today is to agree how a new enterprise customer gets onboarded, from the signed contract to the first health check, so we can write it down. Raj, you start?
+[00:00:15] Raj Patel: Sure. When the contract's signed I fill in the handover form in the CRM: the customer's goals, the people involved, anything I promised.
+[00:00:26] Ines Moreau: And that lands with us. A CSM picks it up and books the kickoff call within 3 working days.
+[00:00:34] Kofi Mensah: Can Sales come to the kickoff?
+[00:00:37] Raj Patel: I'd like to, yes. Put me on the invite.
+[00:00:41] Ines Moreau: Fine. At the kickoff the CSM asks whether they want single sign-on.
+[00:00:48] Kofi Mensah: If they do, I send their IT team the setup guide, and then we wait for their metadata. That can take a week, sometimes three.
+[00:01:00] Ines Moreau: And while we wait?
+[00:01:03] Kofi Mensah: Nothing blocks. The CSM runs the admin training anyway. Once the metadata arrives I configure SSO and test it with their IT.
+[00:01:14] Elena Varga: Can I add the security review? Some customers send a security questionnaire after the kickoff. If they do, it comes to Legal, and we answer within 10 working days.
+[00:01:26] Ines Moreau: Does that block the rollout?
+[00:01:29] Elena Varga: Only if they say so. Usually not.
+[00:01:33] Ines Moreau: OK. After the admin training, the CSM rolls out to their teams. Then at 30 days the CSM does the first health check. If usage is under 40 percent of seats, we put together a success plan with them.
+[00:01:50] Raj Patel: And if it's healthy?
+[00:01:52] Ines Moreau: Then onboarding is done and they move to the regular account review.
+[00:01:58] Kofi Mensah: What about importing their old boards? Who owns that?
+[00:02:03] Ines Moreau: Good question. Let's figure that out later.
+[00:02:06] Raj Patel: Sorry, I have to drop at five past.
+[00:02:09] Ines Moreau: No worries, I'll send notes. Thanks all.
