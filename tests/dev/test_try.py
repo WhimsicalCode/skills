@@ -70,3 +70,27 @@ def test_in_terminal_waits_for_a_command_that_exits_after_closing_its_terminal(t
 def test_a_token_is_read_without_the_line_after_it(trial):
     screen = "Your OAuth token (valid for 1 year):\r\nsk-ant-oat01-" + "Ab3_" * 20 + "\r\nStorethistokensecurely."
     assert trial.TOKEN.search(screen.replace("\r", "\n"))[0] == "sk-ant-oat01-" + "Ab3_" * 20
+
+
+def test_folders_are_copied_whole_without_what_installs_make(trial, tmp_path):
+    repo = tmp_path / "acme-shop"
+    (repo / "infra").mkdir(parents=True)
+    (repo / "infra" / "main.tf").write_text('resource "aws_s3_bucket" "invoices" {}\n')
+    (repo / "node_modules" / "left-pad").mkdir(parents=True)
+    (repo / "node_modules" / "left-pad" / "index.js").write_text("")
+    (repo / "infra" / ".terraform").mkdir()
+    loose = tmp_path / "notes.md"
+    loose.write_text("notes")
+    run = tmp_path / "run"
+    run.mkdir()
+    trial.copy_in([repo, loose], run)
+    assert (run / "acme-shop" / "infra" / "main.tf").read_text().startswith("resource")
+    assert (run / "notes.md").read_text() == "notes"
+    assert not (run / "acme-shop" / "node_modules").exists()
+    assert not (run / "acme-shop" / "infra" / ".terraform").exists()
+
+
+def test_runs_started_in_the_same_second_get_their_own_folders(trial, tmp_path, monkeypatch):
+    monkeypatch.setattr(trial, "BENCH", tmp_path / "bench")
+    runs = [trial.new_run_folder("tech-tree") for _ in range(3)]
+    assert len(set(runs)) == 3 and all(run.is_dir() for run in runs)
