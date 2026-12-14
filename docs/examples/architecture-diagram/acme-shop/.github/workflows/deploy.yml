@@ -1,0 +1,11 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: terraform -chdir=infra apply -auto-approve
+      - run: aws s3 sync web/out s3://acme-prod-storefront

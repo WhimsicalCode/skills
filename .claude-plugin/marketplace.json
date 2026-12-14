@@ -216,6 +216,29 @@
       "license": "MIT",
       "keywords": ["process-map", "process-mapping", "swimlane", "swimlane-diagram", "swim-lane", "cross-functional-flowchart", "workflow-diagram", "process-flow", "flowchart", "sop", "sop-to-flowchart", "business-process", "operations", "ai-diagram", "whimsical", "mcp"],
       "category": "productivity"
+    },
+    {
+      "name": "architecture-diagram",
+      "version": "0.1.0",
+      "description": "AI architecture diagram generator for your repo: your agent reads Terraform, docker-compose or Kubernetes and draws your services, databases, queues and data flows on an editable Whimsical board, with AWS, Azure and Google Cloud icons.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/architecture-diagram"],
+      "mcpServers": {
+        "whimsical": {
+          "type": "http",
+          "url": "https://mcp.whimsical.com/mcp"
+        }
+      },
+      "author": {
+        "name": "Whimsical",
+        "url": "https://whimsical.com"
+      },
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/architecture-diagram.md",
+      "repository": "https://github.com/WhimsicalCode/skills",
+      "license": "MIT",
+      "keywords": ["architecture-diagram", "system-architecture", "cloud-architecture", "aws-architecture", "infrastructure-diagram", "network-diagram", "data-flow-diagram", "c4-model", "terraform", "docker-compose", "kubernetes", "infrastructure-as-code", "system-design", "whimsical", "mcp"],
+      "category": "development"
     }
   ]
 }
