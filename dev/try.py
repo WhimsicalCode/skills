@@ -8,7 +8,9 @@ unless --source says otherwise. To try what's published, name it WhimsicalCode/s
 only gets the MCP servers listed in the skill's marketplace.json entry, plus any --mcp NAME=URL (a
 source the skill can read but doesn't need, like Linear for tech-tree), and Claude Code skips your
 user settings, so your own plugins stay out of the way. FILEs are copied into the folder, to give the
-agent something to work on. Runs go in ~/skill-bench, or $SKILL_BENCH.
+agent something to work on; a FILE that's a folder, such as a repository, is copied whole as a folder of
+that name, without what installs or builds make (node_modules, virtual environments, .terraform).
+Runs go in ~/skill-bench, or $SKILL_BENCH.
 
 With --prompt, the agent runs on its own with that request, as a user would type it, and the script
 reports what it answered, how long it took and what it wasn't allowed to do. It may edit files in
@@ -47,7 +49,7 @@ BENCH = Path(os.environ.get("SKILL_BENCH", Path.home() / "skill-bench"))
 AGENTS = {"claude": "claude-code", "codex": "codex"}
 # What a run with --prompt may do without asking, in Claude Code's terms.
 ALLOWED = ["Read", "Write", "Edit", "Skill", "Task", "Agent", "Bash(python3:*)", "Bash(uv run:*)", "Bash(cd:*)",
-           "Bash(ls:*)", "Bash(cat:*)", "Bash(mkdir:*)", "Bash(cp:*)"]
+           "Bash(ls:*)", "Bash(cat:*)", "Bash(mkdir:*)", "Bash(cp:*)", "Bash(git rev-parse:*)"]
 
 
 PUBLISHED = "WhimsicalCode/skills"
@@ -59,6 +61,36 @@ ANSI = re.compile(r"\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-9;?]*[A-Za-z]")
 
 def fail(message):
     sys.exit(f"try: {message}")
+
+
+# What a folder copied in leaves out: what installs and builds make, never what the agent should read.
+NOT_COPIED = ["node_modules", ".venv", "venv", "__pycache__", ".terraform", ".next", "dist", "build", "target",
+              ".pytest_cache", ".mypy_cache", ".ruff_cache", ".DS_Store"]
+
+
+def new_run_folder(skill):
+    """A new folder in the bench for this run, named after the skill and the time; runs started in
+    the same second, side by side, each get their own."""
+    BENCH.mkdir(parents=True, exist_ok=True)
+    stamp = f"{skill}-{datetime.now():%Y%m%d-%H%M%S}"
+    for n in range(1, 100):
+        run = BENCH / (stamp if n == 1 else f"{stamp}-{n}")
+        try:
+            run.mkdir()
+            return run
+        except FileExistsError:
+            continue
+    fail(f"too many runs of {skill} started at once in {BENCH}")
+
+
+def copy_in(paths, run):
+    """Copy files into the run's folder, and folders as folders of the same name."""
+    for path in paths:
+        if path.is_dir():
+            shutil.copytree(path, run / path.resolve().name, symlinks=True,
+                            ignore=shutil.ignore_patterns(*NOT_COPIED))
+        else:
+            shutil.copy2(path, run)
 
 
 def mcp_servers(skill):
@@ -290,7 +322,7 @@ def main():
     parser.add_argument("--mcp", action="append", default=[], metavar="NAME=URL",
                         help="also connect this http MCP server, such as an optional source")
     parser.add_argument("--prompt", help="run the agent on its own with this request, and report how it went")
-    parser.add_argument("files", nargs="*", type=Path, help="files to copy into the folder")
+    parser.add_argument("files", nargs="*", type=Path, help="files or folders to copy into the folder")
     args = parser.parse_args()
     if args.save_token:
         save_token()
@@ -314,14 +346,12 @@ def main():
         if not shutil.which(tool):
             fail(f"{tool} isn't installed")
     for file in args.files:
-        if not file.is_file():
-            fail(f"{file} isn't a file")
+        if not file.exists():
+            fail(f"{file} isn't a file or a folder")
 
-    run = BENCH / f"{args.skill}-{datetime.now():%Y%m%d-%H%M%S}"
-    run.mkdir(parents=True)
+    run = new_run_folder(args.skill)
     if args.fresh:
-        for file in args.files:
-            shutil.copy2(file, run)
+        copy_in(args.files, run)
         run_fresh(args, servers, run)
         return
     install = ["npx", "-y", "skills@latest", "add", args.source, "--skill", args.skill,
@@ -335,8 +365,7 @@ def main():
             fail(f"the installer didn't install {args.skill} for every agent; read its output above")
 
     (run / ".mcp.json").write_text(json.dumps({"mcpServers": servers}, indent=2) + "\n")
-    for file in args.files:
-        shutil.copy2(file, run)
+    copy_in(args.files, run)
 
     if args.prompt:
         run_headless(args.agent, servers, args.prompt, run)

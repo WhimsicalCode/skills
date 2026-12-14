@@ -1,0 +1,26 @@
+flowchart LR
+  src[/"Your repository:<br>infrastructure, configs,<br>manifests, env examples"/]:::source
+  scan["archdiagram.py scan<br>finds what describes<br>the system"]:::step
+  agent["Your agent<br>reads those files"]:::actor
+  arch["architecture.json<br>parts, boundaries, links"]:::data
+  script["archdiagram.py<br>check, build"]:::step
+  chart["The chart,<br>in Whimsical's format"]:::data
+  board(["New Whimsical board,<br>laid out by Whimsical"]):::result
+  src --> scan
+  scan --> agent
+  agent --> arch
+  arch --> script
+  script --> chart
+  chart --> board
+  script -. "a problem, a secret<br>or an icon to look up" .-> agent
+
+%% markdown-diagram colours
+  classDef source fill:#d4e7f7,stroke:#2987d7
+  classDef actor fill:#2987d7,stroke:#2987d7,color:#fff
+  classDef step fill:#730fc3,stroke:#730fc3,color:#fff
+  classDef data fill:#e3cff3,stroke:#730fc3
+  classDef result fill:#730fc3,stroke:#730fc3,color:#fff
+%% end of markdown-diagram colours
+
+%% Whimsical board: https://whimsical.com/whimsical-skills-how-architecture-diagram-works-JuqwUpqH5Whm7krwoLMDjm
+%% Whimsical folder: EGejVjSw96RgGurAQmVbuL

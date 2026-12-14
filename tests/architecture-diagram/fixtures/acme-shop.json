@@ -1,0 +1,66 @@
+{
+  "title": "Acme Shop",
+  "source": {
+    "kind": "repo",
+    "path": "acme-shop",
+    "files": ["infra/main.tf", "infra/edge.tf", "infra/services.tf", "infra/data.tf", "docker-compose.yml",
+              "services/api/src/server.ts", "services/worker/worker.py"]
+  },
+  "boundaries": [
+    {"id": "aws", "label": "AWS, eu-west-1", "kind": "cloud"},
+    {"id": "vpc", "label": "VPC acme-prod", "kind": "network", "in": "aws"},
+    {"id": "private", "label": "Private subnets", "kind": "subnet", "in": "vpc"}
+  ],
+  "parts": [
+    {"id": "customer", "label": "Customer", "kind": "person"},
+    {"id": "storefront", "label": "Storefront", "kind": "client", "tech": "Next.js, in the browser",
+     "ref": {"file": "web/package.json"}},
+    {"id": "cdn", "label": "CloudFront", "kind": "gateway", "icon": "aws-cloudfront", "in": "aws",
+     "ref": {"file": "infra/edge.tf", "lines": [2, 19]}},
+    {"id": "site", "label": "Storefront files", "kind": "storage", "tech": "S3", "icon": "aws-s3", "in": "aws",
+     "ref": {"file": "infra/edge.tf", "lines": [21, 23]}},
+    {"id": "alb", "label": "Load balancer", "kind": "gateway", "icon": "aws-elastic-load-balancing", "in": "vpc",
+     "ref": {"file": "infra/edge.tf", "lines": [25, 29]}},
+    {"id": "api", "label": "Orders API", "kind": "service", "tech": "Node.js on ECS", "icon": "aws-ecs",
+     "in": "private", "count": 3, "ref": {"file": "infra/services.tf", "lines": [6, 21]}},
+    {"id": "worker", "label": "Fulfilment worker", "kind": "service", "tech": "Python on ECS", "icon": "aws-ecs",
+     "in": "private", "count": 2, "ref": {"file": "infra/services.tf", "lines": [23, 32]}},
+    {"id": "db", "label": "Orders database", "kind": "database", "tech": "Postgres on RDS", "icon": "aws-rds",
+     "in": "private", "ref": {"file": "infra/data.tf", "lines": [2, 9]}},
+    {"id": "sessions", "label": "Sessions", "kind": "cache", "tech": "Redis on ElastiCache",
+     "icon": "aws-elasticache", "in": "private", "ref": {"file": "infra/data.tf", "lines": [11, 16]}},
+    {"id": "queue", "label": "Orders queue", "kind": "queue", "tech": "SQS", "icon": "aws-sqs", "in": "aws",
+     "ref": {"file": "infra/data.tf", "lines": [18, 20]}},
+    {"id": "invoices", "label": "Invoices", "kind": "storage", "tech": "S3", "icon": "aws-s3", "in": "aws",
+     "ref": {"file": "infra/data.tf", "lines": [22, 24]}},
+    {"id": "pay", "label": "Globex Pay", "kind": "external", "tech": "payments API"},
+    {"id": "mail", "label": "Initech Mail", "kind": "external", "tech": "email API"}
+  ],
+  "links": [
+    {"from": "customer", "to": "storefront", "label": "shops", "main": true},
+    {"from": "storefront", "to": "cdn", "label": "pages, /api", "protocol": "HTTPS", "main": true},
+    {"from": "cdn", "to": "site", "label": "static files"},
+    {"from": "cdn", "to": "alb", "label": "/api/*", "protocol": "HTTPS", "main": true,
+     "ref": {"file": "infra/edge.tf", "lines": [15, 18]}},
+    {"from": "alb", "to": "api", "protocol": "HTTP", "main": true, "ref": {"file": "infra/edge.tf", "lines": [31, 40]}},
+    {"from": "api", "to": "db", "label": "orders", "protocol": "SQL", "main": true,
+     "ref": {"file": "services/api/src/server.ts", "lines": 16}},
+    {"from": "api", "to": "sessions", "label": "sessions", "ref": {"file": "services/api/src/server.ts", "lines": 15}},
+    {"from": "api", "to": "pay", "label": "charges", "protocol": "HTTPS",
+     "ref": {"file": "services/api/src/server.ts", "lines": [17, 21]}},
+    {"from": "api", "to": "queue", "label": "order placed", "async": true,
+     "ref": {"file": "services/api/src/server.ts", "lines": [22, 25]}},
+    {"from": "queue", "to": "worker", "label": "order placed", "async": true,
+     "ref": {"file": "services/worker/worker.py", "lines": 24}},
+    {"from": "worker", "to": "db", "label": "order details", "protocol": "SQL",
+     "ref": {"file": "services/worker/worker.py", "lines": 16}},
+    {"from": "worker", "to": "invoices", "label": "invoice PDFs", "ref": {"file": "services/worker/worker.py", "lines": 18}},
+    {"from": "worker", "to": "mail", "label": "confirmation emails", "protocol": "HTTPS",
+     "ref": {"file": "services/worker/worker.py", "lines": [19, 20]}}
+  ],
+  "skipped": [
+    {"what": "The CI deploy job", "why": "it builds and ships the system; it isn't part of it",
+     "ref": {"file": ".github/workflows/deploy.yml"}},
+    {"what": "docker-compose.yml's Postgres, Redis and ElasticMQ", "why": "the laptop setup; production uses RDS, ElastiCache and SQS"}
+  ]
+}

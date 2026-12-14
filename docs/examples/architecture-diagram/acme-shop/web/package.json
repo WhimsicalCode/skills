@@ -1,0 +1,9 @@
+{
+  "name": "@acme/storefront",
+  "private": true,
+  "scripts": { "build": "next build && next export" },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0"
+  }
+}
