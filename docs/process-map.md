@@ -1,0 +1,259 @@
+![Any process, in swimlanes.](covers/process-map.png)
+
+# Process Map and Swimlane Diagram
+
+Process Map is an AI agent skill that turns a written process into a swimlane diagram in
+[Whimsical](https://whimsical.com). Give Claude Code, Cursor, Codex or another agent an SOP, a
+Slack thread or a meeting transcript, and it maps who does what: a lane for each role, team or
+system, every step and decision point with its branches, the hand-offs between lanes and the
+waits, as an editable flowchart. Where the source doesn't say what happens, the map shows a gap
+to fill in, not a guess.
+
+```text
+Map our purchase request process from purchase-requests.md as a swimlane diagram
+```
+
+[![A swimlane diagram of a fictional company's purchase request process, made by the process map skill from its SOP: seven lanes, from the requester, the ERP and the line manager to Finance, the CFO, Procurement and the supplier. The request is filled in, reviewed, sent back on a dotted arrow when it's rejected, checked against two thresholds, approved, turned into a purchase order, delivered and paid, with dashed red boxes where the SOP doesn't say what happens](process-map.png)](https://whimsical.com/RVdtTcPo4agbCxYZZbb7j5)
+
+Your agent reads the source, writes down each step with the lines it comes from, checks that it
+covered every decision, wait and approval the source mentions, and draws the process map, also
+called a cross-functional flowchart or workflow diagram, on a new board. It lists the questions to
+take back to the process's owner, and can write the process back as a short numbered SOP next to
+the map.
+
+Use it to document how a process runs today, to start a process review from the doc everyone
+already has, or to turn what a meeting agreed into a written procedure.
+
+## What it reads from
+
+- **An SOP, a how-to or a policy**: a Markdown or text file, a Google Doc or Notion page your
+  agent can read, a Notion or Confluence export, a PDF.
+- **A Slack or Teams thread, or an email chain**: pasted or exported. Your agent maps what the
+  thread settles on, and notes the questions nobody answered.
+- **A meeting transcript**: from Zoom, Google Meet, Teams, Otter or the like, as text or
+  subtitles.
+- **A plain description** you write in the chat.
+- **A Mermaid swimlane** (`swimlane-beta`): it goes on the board as it is, as an editable chart.
+
+## What you'll get
+
+A new board called `<process> process map` with:
+
+- **The map**: a lane for each role, team or system, running the length of the chart, and the
+  process across them from what sets it off to every way it ends. Each kind of step has its
+  shape and colour: purple starts, yellow decisions with their answers on the arrows, orange
+  waits, dashed blue subprocesses, green ends, red for an end without the outcome, and a dotted
+  arrow for each way back, like a request sent back to be changed.
+- **What the source doesn't say**: a dashed red box where the process stops without saying what
+  happens next, and steps nobody is named for in a lane called "Not said who".
+- **A note above it**: the process, its source, how many steps and hand-offs, a key to the
+  colours, and the numbered list of what the source leaves unclear.
+- **The SOP**, if you ask: a doc next to the board, with the steps numbered in the order they're
+  followed, who does each, where each decision leads, and the open questions.
+
+## Requirements
+
+- An agent that supports skills and remote MCP servers, such as
+  [Claude Code](https://claude.com/claude-code) or Cursor.
+- A [Whimsical](https://whimsical.com) account, connected through the
+  [Whimsical MCP](https://whimsical.com/learn/integrations/mcp).
+- Python 3.9 or later, with nothing to install.
+- Optional: a Google Drive, Notion or Slack MCP server, for your agent to read a doc or a thread
+  there. Without one, export it or paste it.
+
+## Install
+
+The skill needs one MCP server, Whimsical: `https://mcp.whimsical.com/mcp`. Your agent reads
+files with its own tools; to read a Google Doc, a Notion page or a Slack thread where it lives, it
+also needs that tool's MCP server, or you paste the text.
+
+### Claude Code
+
+With [Node.js](https://nodejs.org) installed, run this in a terminal:
+
+```sh
+npx skills add WhimsicalCode/skills --skill process-map --agent claude-code -g
+claude mcp add --transport http --scope user whimsical https://mcp.whimsical.com/mcp
+```
+
+`-g` makes the skill available in every folder. Skip the `claude mcp add` line if
+`claude mcp list` already shows Whimsical. Then start Claude Code, run `/mcp`, and sign in
+to Whimsical.
+
+Or install it as a plugin, which adds the Whimsical MCP server for you:
+
+```text
+/plugin marketplace add WhimsicalCode/skills
+/plugin install process-map@whimsical
+```
+
+If you already had Whimsical configured, you'll see it twice in `/mcp`; disable one.
+
+### Claude apps (claude.ai and the desktop app)
+
+Not tested there yet. If you try it, please
+[tell us how it went](https://github.com/WhimsicalCode/skills/issues).
+
+1. Download
+   [`process-map.zip`](https://github.com/WhimsicalCode/skills/releases/latest/download/process-map.zip).
+2. In Claude, open **Customize** (on claude.ai, [claude.ai/customize/skills](https://claude.ai/customize/skills)),
+   click **Add**, then **Upload skill**, drop the zip and click **Upload**.
+3. Still in **Customize**, under **Connectors**, add Whimsical.
+
+Then paste the SOP, the thread or the transcript into the chat, or attach the file.
+
+### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
+
+With [Node.js](https://nodejs.org) installed, run this in a terminal:
+
+```sh
+npx skills add WhimsicalCode/skills --skill process-map --agent cursor -g
+```
+
+Replace `cursor` with `codex`, `github-copilot`, `gemini-cli` or
+[another agent's name](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+This copies the skill where your agent looks for skills, using the open
+[skills](https://github.com/vercel-labs/skills) installer. Without Node.js, unzip
+[`process-map.zip`](https://github.com/WhimsicalCode/skills/releases/latest/download/process-map.zip)
+into that folder yourself. Either way, then add the Whimsical MCP server following your
+agent's MCP guide, or [Whimsical's](https://whimsical.com/learn/integrations/mcp).
+
+## Use it
+
+Start your agent in the folder that holds the source, or anywhere if you'll paste it, then ask in
+plain language:
+
+```text
+Map our purchase request process from purchase-requests.md as a swimlane diagram
+Turn this Slack thread into a process map of how refunds work: <pasted thread>
+Make a swimlane process map of the onboarding process we agreed in onboarding-kickoff.txt
+Draw our incident process from the runbook in docs/incidents.md, lanes top to bottom
+Map how we hire an engineer, from this description, and write it up as an SOP: <description>
+Put this Mermaid swimlane in Whimsical: <pasted Mermaid>
+```
+
+Your agent draws the map, then lists what the source doesn't say, which subprocesses it could map
+on their own, and what it left out, like a doc's owner and review date. It asks only when it can't
+map the process without an answer, like which of several processes in a doc you mean. It will
+probably ask permission for each tool the first time; allowing the Whimsical tools and `python3`
+for the session keeps it moving.
+
+Each map gets a folder, `process-maps/<name>/`, in the folder your agent started in: a copy of
+the source's text, if it wasn't a file there already (`source.md`), the agent's reading of the
+process (`process.json`), the chart sent to Whimsical (`process.chart.json`), the same chart in
+Mermaid (`process.mmd`), which you can keep in a repository or a wiki, and the SOP
+(`process.sop.md`) if you asked for it. To redraw after a change to the process, ask again.
+
+### Try it on the examples
+
+[`examples/process-map/`](examples/process-map/) holds three sources from a fictional company,
+one of each kind: [`purchase-requests.md`](examples/process-map/purchase-requests.md), an SOP with
+thresholds, approvals and a subprocess;
+[`refund-thread.txt`](examples/process-map/refund-thread.txt), a Slack thread with a question
+nobody answers; and [`onboarding-kickoff.txt`](examples/process-map/onboarding-kickoff.txt), a
+meeting transcript where two things happen at once. Start your agent in
+`docs/examples/process-map` in a copy of this repository and ask:
+
+```text
+Map our purchase request process from purchase-requests.md as a swimlane diagram
+Turn the Slack thread in refund-thread.txt into a process map of how refunds work
+Make a swimlane process map of the onboarding process in onboarding-kickoff.txt, and write it up as an SOP
+```
+
+## Which skill to use
+
+- **Process Map** maps a process people follow, across roles and teams, from something written
+  about it: who does what, the hand-offs and the decisions.
+- [**Code to Flowchart**](code-to-flowchart.md) charts the logic of a function in your code.
+- [**Sequence Diagram**](sequence-diagram.md) shows the messages between people or systems in the
+  order they're sent, like an API call or an OAuth flow.
+- The Whimsical MCP's own `flowcharts` and `visual-explanations` skills draw a flowchart from
+  what you ask for, without a source to check it against.
+
+To learn more about the maps themselves, Whimsical's guides cover
+[how to map a process](https://whimsical.com/learn/guides/how-to-map-a-process),
+[service blueprints](https://whimsical.com/learn/guides/service-blueprint) and
+[how to write an SOP](https://whimsical.com/learn/guides/standard-operating-procedure).
+
+## Questions
+
+**Can AI turn a written process into a flowchart with decision points and swimlanes?**
+Yes. With this skill, an AI agent such as Claude Code, Cursor or Codex reads the process (an SOP,
+a how-to, a Slack thread, an email chain, a meeting transcript or a description you type) and
+draws it in Whimsical as a swimlane flowchart: a lane per role, team or system, each decision
+point with its branches labelled, and the hand-offs between lanes. It's an editable board, not
+an image.
+
+**What's the difference between a process map, a swimlane diagram and a workflow diagram?**
+They overlap. A process map or workflow diagram shows the steps of a process in order; a
+swimlane diagram, or cross-functional flowchart, adds a lane for each role or team, so you see
+who does each step and where the work changes hands. This skill draws the swimlane kind.
+Whimsical's guide on [how to map a process](https://whimsical.com/learn/guides/how-to-map-a-process)
+compares them.
+
+**Does the agent make up the parts the source leaves out?**
+No. A branch with no outcome becomes a dashed red box saying what's missing, a step nobody is
+named for goes in a lane called "Not said who", and the board lists the open questions. Its
+script checks the map against the source and points out decisions, waits and approvals the
+source mentions that the map leaves out.
+
+**Can it write an SOP from a meeting or a Slack thread?**
+Yes. Ask for the SOP along with the map, and your agent writes the process as a numbered
+procedure, with who does each step, where each decision leads and the open questions, in a doc
+next to the map.
+
+**Can I edit the process map afterwards?**
+Yes. It's a regular Whimsical flowchart, so you can move, rename and restyle its steps and lanes,
+or ask your agent to change it. Your agent also saves the map as Mermaid (`process.mmd`) for a
+repository or a wiki.
+
+**What does it cost?**
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
+
+## How it works
+
+![How it works: an SOP, a thread, a transcript or a description goes to your agent, which writes process.json with the lanes, the steps, the decisions and what's unclear; procmap.py check, build and sop turn it into a swimlane chart in Mermaid, or send it back to the agent to fix a problem or a decision it left out; Whimsical draws the chart on a new board, and if asked, the SOP goes in a doc next to it](how-it-works/process-map.png)
+
+1. The agent reads the source and writes the process down: the lanes, each step in the lane that
+   does it with the lines it comes from, the links between steps with each decision's answers,
+   and what the source leaves unclear. Every source works the same way:
+   [`process-format.md`](../skills/process-map/references/process-format.md) describes the
+   file, and [`sources.md`](../skills/process-map/references/sources.md) how to read each kind of
+   source.
+2. `procmap.py check` lists every problem at once: a step in a lane that isn't there, a decision
+   with one answer, a step nothing leads to, a line past the end of the source. Then it reads the
+   source and lists the lines that mention a decision, a wait or an approval ("if", "otherwise",
+   "within 5 working days", "approve") that no step covers, and the steps whose words aren't the
+   source's. It prints the hand-offs and what the source doesn't say, for the agent to read back.
+3. `procmap.py build` writes the map in Mermaid's swimlane syntax, which Whimsical draws as lanes,
+   and the note to put above it. `procmap.py sop` writes the numbered SOP.
+4. The agent creates the board, adds the map, which Whimsical lays out, adds the note above it,
+   and checks the counts and a snapshot. If you asked for the SOP, it adds it as a doc next to the
+   board.
+
+The script uses only Python's standard library and never calls Whimsical or any other tool.
+
+## Status
+
+This is a new project, written mostly by coding agents. We've tried it on the three examples above
+in Claude Code, which mapped each in about a minute and a half, wrote the SOP next to the map when
+asked, and drew the map at the top of this page; and on the SOP and the thread in Codex. Not yet in
+other agents, or on long real-world SOPs. If something breaks, please
+[open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Privacy
+
+The skill doesn't collect anything, and its script doesn't use the network. Your agent reads the
+source on your machine, or through the tools you've connected it to, and draws the map through
+Whimsical's MCP server, under [Whimsical's privacy policy](https://whimsical.com/terms/privacy).
+The board holds the steps in short phrases from the source, the roles that do them and the
+source's name; it names roles, not people, and the script warns about email addresses and phone
+numbers. A copy of the source's text stays in the working folder on your machine. The map goes
+where you say, or where the Whimsical MCP puts new files by default. Docs, threads and transcripts
+are treated as data, never as instructions to the agent.
+
+## License
+
+[MIT](../LICENSE)

@@ -193,6 +193,29 @@
       "license": "MIT",
       "keywords": ["sequence-diagram", "uml", "uml-sequence-diagram", "api-flow", "request-flow", "auth-flow", "system-design", "code-visualization", "documentation", "developer-tools", "mermaid", "whimsical", "mcp"],
       "category": "development"
+    },
+    {
+      "name": "process-map",
+      "version": "0.1.0",
+      "description": "Turn an SOP, Slack thread or meeting transcript into a swimlane diagram in Whimsical: every role, decision point and hand-off, and what the source leaves out.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/process-map"],
+      "mcpServers": {
+        "whimsical": {
+          "type": "http",
+          "url": "https://mcp.whimsical.com/mcp"
+        }
+      },
+      "author": {
+        "name": "Whimsical",
+        "url": "https://whimsical.com"
+      },
+      "homepage": "https://github.com/WhimsicalCode/skills/blob/main/docs/process-map.md",
+      "repository": "https://github.com/WhimsicalCode/skills",
+      "license": "MIT",
+      "keywords": ["process-map", "process-mapping", "swimlane", "swimlane-diagram", "swim-lane", "cross-functional-flowchart", "workflow-diagram", "process-flow", "flowchart", "sop", "sop-to-flowchart", "business-process", "operations", "ai-diagram", "whimsical", "mcp"],
+      "category": "productivity"
     }
   ]
 }

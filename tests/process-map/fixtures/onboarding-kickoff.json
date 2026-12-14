@@ -1,0 +1,63 @@
+{
+  "title": "Enterprise onboarding",
+  "source": {"kind": "transcript", "file": "docs/examples/process-map/onboarding-kickoff.txt",
+             "name": "the onboarding process review", "date": "9 December 2026"},
+  "lanes": [
+    {"id": "sales", "label": "Sales"},
+    {"id": "cs", "label": "Customer Success"},
+    {"id": "solutions", "label": "Solutions"},
+    {"id": "customer", "label": "Customer"},
+    {"id": "legal", "label": "Legal"}
+  ],
+  "steps": [
+    {"id": "signed", "kind": "start", "lane": "sales", "label": "Contract signed", "lines": 6},
+    {"id": "handover", "kind": "step", "lane": "sales", "label": "Fill in the handover form in the CRM", "lines": 6},
+    {"id": "book", "kind": "step", "lane": "cs", "label": "Pick it up and book the kickoff call\nwithin 3 working days", "lines": 7},
+    {"id": "kickoff", "kind": "step", "lane": "cs", "label": "Hold the kickoff call, with Sales on the invite", "lines": [8, 10]},
+    {"id": "sso", "kind": "decision", "lane": "cs", "label": "Want single sign-on?", "lines": 10},
+    {"id": "guide", "kind": "step", "lane": "solutions", "label": "Send their IT team the setup guide", "lines": 11},
+    {"id": "wait_metadata", "kind": "wait", "lane": "solutions", "label": "Wait for their metadata:\na week, sometimes three", "lines": 11},
+    {"id": "configure", "kind": "step", "lane": "solutions", "label": "Configure SSO and test it with their IT", "lines": 13},
+    {"id": "sso_done", "kind": "end", "lane": "solutions", "label": "SSO set up", "lines": 13},
+    {"id": "training", "kind": "step", "lane": "cs", "label": "Run the admin training", "lines": [12, 13]},
+    {"id": "rollout", "kind": "step", "lane": "cs", "label": "Roll out to their teams", "lines": 17},
+    {"id": "wait_30", "kind": "wait", "lane": "cs", "label": "Wait until 30 days", "lines": 17},
+    {"id": "health", "kind": "step", "lane": "cs", "label": "Do the first health check", "lines": 17},
+    {"id": "low_usage", "kind": "decision", "lane": "cs", "label": "Usage under 40 percent of seats?", "lines": 17},
+    {"id": "plan", "kind": "step", "lane": "cs", "label": "Put together a success plan with them", "lines": 17},
+    {"id": "after_plan", "kind": "gap", "lane": "cs", "label": "Not said what happens after the success plan"},
+    {"id": "done", "kind": "end", "lane": "cs", "label": "Onboarding done:\nregular account review", "lines": [18, 19]},
+    {"id": "questionnaire", "kind": "start", "lane": "customer", "label": "Sends a security questionnaire after the kickoff", "lines": 14},
+    {"id": "answer", "kind": "step", "lane": "legal", "label": "Answer it within 10 working days", "lines": [14, 16]},
+    {"id": "answered", "kind": "end", "lane": "legal", "label": "Questionnaire answered", "lines": 14}
+  ],
+  "links": [
+    {"from": "signed", "to": "handover"},
+    {"from": "handover", "to": "book", "label": "Handover form"},
+    {"from": "book", "to": "kickoff"},
+    {"from": "kickoff", "to": "sso"},
+    {"from": "sso", "to": "training", "label": "No"},
+    {"from": "sso", "to": "guide", "label": "Yes", "lines": 11},
+    {"from": "guide", "to": "wait_metadata"},
+    {"from": "guide", "to": "training", "label": "Nothing blocks"},
+    {"from": "wait_metadata", "to": "configure"},
+    {"from": "configure", "to": "sso_done"},
+    {"from": "training", "to": "rollout"},
+    {"from": "rollout", "to": "wait_30"},
+    {"from": "wait_30", "to": "health"},
+    {"from": "health", "to": "low_usage"},
+    {"from": "low_usage", "to": "done", "label": "No"},
+    {"from": "low_usage", "to": "plan", "label": "Yes"},
+    {"from": "plan", "to": "after_plan"},
+    {"from": "questionnaire", "to": "answer"},
+    {"from": "answer", "to": "answered"}
+  ],
+  "unclear": [
+    {"what": "Who imports the customer's old boards? Asked, and left for later.", "lines": [20, 21]},
+    {"about": "rollout", "what": "Whether the rollout waits for SSO to be set up.", "lines": 13}
+  ],
+  "skipped": [
+    {"lines": [1, 5], "why": "the meeting's title, who came and its goal"},
+    {"lines": [22, 23], "why": "goodbyes"}
+  ]
+}
