@@ -1,5 +1,6 @@
 // The Orders API: places orders, charges them with Globex Pay, and queues them for fulfilment.
 import express from "express";
+import { rateLimit } from "express-rate-limit";
 import { Pool } from "pg";
 import Redis from "ioredis";
 import { SQSClient, SendMessageCommand } from "@aws-sdk/client-sqs";
@@ -8,6 +9,7 @@ const db = new Pool({ connectionString: process.env.DATABASE_URL });
 const sessions = new Redis(process.env.REDIS_URL!);
 const queue = new SQSClient({});
 const app = express();
+app.use(rateLimit({ windowMs: 60_000, limit: 100 }));
 
 app.post("/api/orders", async (req, res) => {
   const customerId = await sessions.get(`session:${req.headers.cookie}`);
