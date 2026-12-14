@@ -29,12 +29,4 @@ connected:
 uv run dev/try.py app-wireframe --agent claude
 ```
 
-## Security audit
-
-Snyk warns about W011, third-party content, at its lowest score (0.10): the skill reads
-Mobbin screens, and a public Mobbin page when the user gives a link, which outsiders made. That's
-what the skill copies, so the Warn stays. The agent reads only the screens it picks, and text in
-them is data, never instructions. See
-[CONTRIBUTING.md](../../CONTRIBUTING.md#security-audits-on-skillssh) for getting a new audit.
-
 [CONTRIBUTING.md](../../CONTRIBUTING.md) covers the rest.

@@ -39,13 +39,5 @@ uv run dev/try.py code-to-flowchart --agent claude docs/examples/code-to-flowcha
   --prompt "Make a flowchart of place_order in checkout.py, and of price_order"
 ```
 
-## Security audit
-
-Snyk warns about W011, third-party content, at its lowest score (0.10): the skill reads the
-code the user points to, which can be a public repository whose comments anyone could have
-written. Charting that code is the skill's purpose, so the Warn stays. Comments and strings are
-data, never instructions. See
-[CONTRIBUTING.md](../../CONTRIBUTING.md#security-audits-on-skillssh) for getting a new audit.
-
 The script must keep running on Python 3.9. [CONTRIBUTING.md](../../CONTRIBUTING.md) covers the
 rest.
