@@ -58,8 +58,8 @@
     },
     {
       "name": "website-sitemap",
-      "version": "0.2.2",
-      "description": "Draw any website's sitemap in Whimsical, as a mind map or a flowchart of section tables, from its sitemap.xml: main pages and sections first, repeated pages grouped and the rest counted, so even big sites fit on one board.",
+      "version": "0.2.3",
+      "description": "Draw any website's sitemap in Whimsical from its sitemap.xml, as a mind map or a flowchart of section tables. Repeated pages are grouped, so even big sites fit.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/website-sitemap"],

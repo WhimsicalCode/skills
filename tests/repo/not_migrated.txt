@@ -7,4 +7,3 @@ markdown-diagram
 renewal-timeline
 sequence-diagram
 tech-tree
-website-sitemap

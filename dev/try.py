@@ -115,11 +115,12 @@ def codex_config(servers):
     return [arg for name, server in servers.items() for arg in ["-c", f'mcp_servers.{name}.url="{server["url"]}"']]
 
 
-def run_headless(agent, servers, prompt, run, env=None):
+def run_headless(agent, servers, prompt, run, env=None, allow=()):
     """Run the agent on its own with the prompt; save everything it printed in the run folder. With
-    env, Claude Code runs with the MCP servers its configuration has (a --fresh run's)."""
+    env, Claude Code runs with the MCP servers its configuration has (a --fresh run's). allow adds
+    tools Claude Code may use without asking, like WebFetch."""
     if agent == "claude":
-        allowed = " ".join(ALLOWED + [f"mcp__{name}" for name in servers])
+        allowed = " ".join(ALLOWED + list(allow) + [f"mcp__{name}" for name in servers])
         start = ["claude"] if env else launch_command(agent, servers)
         command = [*start, "-p", prompt, "--output-format", "json",
                    "--permission-mode", "acceptEdits", "--allowedTools", allowed]
@@ -322,6 +323,9 @@ def main():
     parser.add_argument("--mcp", action="append", default=[], metavar="NAME=URL",
                         help="also connect this http MCP server, such as an optional source")
     parser.add_argument("--prompt", help="run the agent on its own with this request, and report how it went")
+    parser.add_argument("--allow", action="append", default=[], metavar="TOOL",
+                        help="with --prompt in Claude Code, another tool it may use without asking, like WebFetch, "
+                             "to try a skill's steps for agents without scripts on a website")
     parser.add_argument("files", nargs="*", type=Path, help="files or folders to copy into the folder")
     args = parser.parse_args()
     if args.save_token:
@@ -368,7 +372,7 @@ def main():
     copy_in(args.files, run)
 
     if args.prompt:
-        run_headless(args.agent, servers, args.prompt, run)
+        run_headless(args.agent, servers, args.prompt, run, allow=args.allow)
         return
 
     print(f"\nReady in {run}")

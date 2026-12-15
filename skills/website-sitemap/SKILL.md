@@ -5,6 +5,8 @@ description: Draw a website's sitemap on a Whimsical board, as a mind map or a f
 
 # Website Sitemap
 
+If you can't run Python, follow `references/without-scripts.md` instead.
+
 Turns a website's sitemap.xml into a Whimsical mind map or flowchart of every page, as in the
 post "One site, two sitemaps": the mind map is the quickest overview, the flowchart puts each
 section in a table, for planning a build.
