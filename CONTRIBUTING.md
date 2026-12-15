@@ -17,6 +17,7 @@ uv sync --group dev
 ```sh
 uv run --group dev ruff check .
 for dir in tests/*/; do uv run --group dev pytest "$dir" || break; done
+uv run dev/examples.py check
 ```
 
 Each `tests/` folder runs in its own pytest process, because every skill's tests have
@@ -31,6 +32,9 @@ If you have Claude Code, also run `claude plugin validate .`.
 - Follow [CONVENTIONS.md](CONVENTIONS.md).
 - Bump the skill's version in `.claude-plugin/marketplace.json`.
 - Update its guide in `docs/<name>.md` if what users see or do changes.
+- If the change alters what the skill draws, run its examples again and save the new images
+  (`dev/examples.py`). If it changes `SKILL.md`'s rules and the skill has
+  `references/without-scripts.md`, change that too.
 - Try the change in a real run, not only the tests, in Claude Code and in Codex:
 
   ```sh
@@ -63,6 +67,11 @@ If you have Claude Code, also run `claude plugin validate .`.
 
 ## Adding a skill
 
+Two halves: make the skill work, then show what it makes. `tests/repo/` fails until both are
+done, and lists what's missing.
+
+**Make it work**
+
 1. Create `skills/<name>/SKILL.md`. The folder name is the skill's `name`.
 2. Add its entry to `.claude-plugin/marketplace.json`, with `"source": "./"`,
    `"strict": false`, `"skills": ["./skills/<name>"]`, a `version` and the
@@ -70,13 +79,33 @@ If you have Claude Code, also run `claude plugin validate .`.
 3. Write its guide in `docs/<name>.md`, for people using it, with the sections
    [CONVENTIONS.md](CONVENTIONS.md#the-guide) lists. Copy an existing guide. Its intro,
    before the first `##`, is also its summary on whimsical.com.
-4. Make its cover in `docs/covers/`, following
-   [docs/covers/README.md](docs/covers/README.md).
-5. Add its tests in `tests/<name>/`, with a `README.md` for people working on the skill:
+4. Add its tests in `tests/<name>/`, with a `README.md` for people working on the skill:
    its files, how to run its tests and how to try it. Copy an existing one.
-6. Add a row to the skill table in `README.md`, and its owners to `.github/CODEOWNERS`.
+5. Add a row to the skill table in `README.md`, and its owners to `.github/CODEOWNERS`.
+6. Try it with `dev/try.py` in Claude Code and in Codex, and as a new user with `--fresh`,
+   as [Changing a skill](#changing-a-skill) says. Keep these boards private.
 
-`tests/repo/` fails until steps 1 to 6 are done, and lists what's missing.
+**Show what it makes**
+
+7. Make its cover in `docs/covers/`, following
+   [docs/covers/README.md](docs/covers/README.md).
+8. Pick four or five examples and run each with `dev/try.py --prompt`, as
+   [CONVENTIONS.md](CONVENTIONS.md#examples-and-questions) says. Look at each board: if one is
+   wrong, fix the skill, not the board.
+9. Save their images with `uv run dev/examples.py save`, describe them in
+   `docs/examples/<name>/examples.json`, then run `uv run dev/examples.py write <name>`. Link
+   the intro's image to the best one's board.
+10. Write the guide's `## Questions`.
+11. If people would use it from a chat, write `references/without-scripts.md`, its sample and
+    the guide's ChatGPT tab ([CONVENTIONS.md](CONVENTIONS.md#without-scripts)), and try it in
+    ChatGPT and in Claude with code execution off.
+
+In the pull request, list each example with its board, and the agents and models you tried.
+
+Every skill also gets a page on [whimsical.com/skills](https://whimsical.com/skills), built from
+its guide, cover and examples. So before a new skill is released, we may rework its title,
+intro, questions, examples and images to match the rest of the site, in your pull request or in
+a follow-up one. What the skill does stays yours.
 
 ## Releasing
 

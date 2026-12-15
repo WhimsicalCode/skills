@@ -18,6 +18,9 @@ before changing a skill and [CONTRIBUTING.md](CONTRIBUTING.md) before adding one
   following [skills/markdown-diagram/SKILL.md](skills/markdown-diagram/SKILL.md): each is a PNG with
   its Mermaid, a `.mmd` file, next to it (a guide's "How it works" goes in
   `docs/how-it-works/`), in its blue and dark purple.
+- A skill isn't finished until it shows what it makes: four or five examples from real runs,
+  the guide's questions and, if people would use it from a chat, its version without scripts.
+  See CONVENTIONS.md, "Examples and questions" and "Without scripts", and use `dev/examples.py`.
 - A new skill needs a cover for whimsical.com/skills: follow
   [docs/covers/README.md](docs/covers/README.md), then render and look at it.
 - A release isn't done when the tag is pushed. whimsical.com/skills only shows a release
