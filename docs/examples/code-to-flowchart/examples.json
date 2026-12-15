@@ -71,15 +71,15 @@
       "id": "mermaid-pipeline",
       "title": "A Mermaid flowchart, made editable",
       "caption": "A deploy pipeline written in Mermaid, put on a board as it is: tests, an image scan, staging with smoke tests, a rule against Friday afternoon releases, and rollbacks, now an editable Whimsical flowchart to restyle and change.",
-      "prompt": "Turn the Mermaid flowchart in deploy-pipeline.mmd into a Whimsical flowchart",
+      "prompt": "Turn the Mermaid flowchart in deploy-pipeline.mermaid into a Whimsical flowchart",
       "input": {
-        "name": "deploy-pipeline.mmd, a fictional Mermaid flowchart",
-        "file": "deploy-pipeline.mmd"
+        "name": "deploy-pipeline.mermaid, a fictional Mermaid flowchart",
+        "file": "deploy-pipeline.mermaid"
       },
       "agent": "Claude Code",
       "model": "Opus 5.5",
       "minutes": 0.3,
-      "board": "https://whimsical.com/6wPVjWAqLM4pbEFcgtikwD",
+      "board": "https://whimsical.com/FnvzYXUmGVLjkXMP2m8BkZ",
       "alt": "A top-down flowchart of a deploy pipeline: push to main, tests, image build and scan, staging and smoke tests, a check for Friday afternoon, deploy to production and an error-rate check, with rollbacks and notifications on each failure",
       "date": "2026-12-15"
     }

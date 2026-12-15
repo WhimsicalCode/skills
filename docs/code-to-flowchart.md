@@ -204,15 +204,15 @@ Made from [sindresorhus/p-retry, index.js](https://github.com/sindresorhus/p-ret
 
 ### A Mermaid flowchart, made editable
 
-[![A top-down flowchart of a deploy pipeline: push to main, tests, image build and scan, staging and smoke tests, a check for Friday afternoon, deploy to production and an error-rate check, with rollbacks and notifications on each failure](examples/code-to-flowchart/mermaid-pipeline.png)](https://whimsical.com/6wPVjWAqLM4pbEFcgtikwD)
+[![A top-down flowchart of a deploy pipeline: push to main, tests, image build and scan, staging and smoke tests, a check for Friday afternoon, deploy to production and an error-rate check, with rollbacks and notifications on each failure](examples/code-to-flowchart/mermaid-pipeline.png)](https://whimsical.com/FnvzYXUmGVLjkXMP2m8BkZ)
 
 A deploy pipeline written in Mermaid, put on a board as it is: tests, an image scan, staging with smoke tests, a rule against Friday afternoon releases, and rollbacks, now an editable Whimsical flowchart to restyle and change.
 
 ```text
-Turn the Mermaid flowchart in deploy-pipeline.mmd into a Whimsical flowchart
+Turn the Mermaid flowchart in deploy-pipeline.mermaid into a Whimsical flowchart
 ```
 
-Made from [deploy-pipeline.mmd, a fictional Mermaid flowchart](examples/code-to-flowchart/deploy-pipeline.mmd) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/6wPVjWAqLM4pbEFcgtikwD)
+Made from [deploy-pipeline.mermaid, a fictional Mermaid flowchart](examples/code-to-flowchart/deploy-pipeline.mermaid) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/FnvzYXUmGVLjkXMP2m8BkZ)
 
 <!-- End of the examples written by dev/examples.py. -->
 
