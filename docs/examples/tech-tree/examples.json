@@ -1,0 +1,69 @@
+{
+  "sample": "product-launch.md",
+  "examples": [
+    {
+      "id": "product-launch-checklist",
+      "title": "Dependency diagram of a product launch checklist",
+      "caption": "A 14-item launch checklist with two items ticked becomes a tree: five tasks to start now in green, the app store update and its review on the critical path to launch day, and the blog post, email and support briefing feeding in from the side. The agent listed each dependency it inferred, like the blog post needing the brief.",
+      "prompt": "Turn our launch checklist in product-launch.md into a tech tree. Don't wait for me to confirm the dependencies: draw it, and list the ones you inferred.",
+      "input": {
+        "name": "product-launch.md, a fictional launch checklist",
+        "file": "product-launch.md"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.0,
+      "board": "https://whimsical.com/NqoCYhUpBsCTci7SwruZo6",
+      "alt": "A tech tree of a product launch: done tasks in grey, tasks to start now in green such as finishing the sharing feature and fixing sync bugs, waiting tasks in white, all leading to launch day, with the critical path through the app store update and review in orange",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "linear-billing-project",
+      "title": "Linear project dependency diagram, with blocked-by links",
+      "caption": "A Linear export of ten issues with their blocked-by links: the data model done, the plan migration in progress, metering ready to start, and the critical path from the migration through invoicing and the pricing page to launch. The two usage-visibility issues share a dashed group.",
+      "prompt": "Make a tech tree of our usage-based billing project from the Linear export globex-issues.csv",
+      "input": {
+        "name": "globex-issues.csv, a fictional Linear export",
+        "file": "globex-issues.csv"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.8,
+      "board": "https://whimsical.com/Q3ZqYtBa9EG7vvTu1wzAsh",
+      "alt": "A dependency diagram of ten Linear issues for a billing project: the done data model in grey, the in-progress migration in yellow, metering in green to start now, and waiting issues in white leading to the launch, with the critical path in orange and two usage issues in a dashed group",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "kanban-office-move",
+      "title": "A kanban board turned into a dependency diagram",
+      "caption": "A three-column kanban board for an office move, read from Whimsical: the lease signed and the space measured, the furniture and seating in progress, and the rest sorted into what can start now and what waits. The agent grouped the tasks into the office plan, the move prep and leaving the old address.",
+      "prompt": "Turn this board into a tech tree: https://whimsical.com/Ckq3Hffu6EsWyKxPrgiRr1. Don't wait for me to confirm the dependencies: draw it, and list the ones you inferred.",
+      "input": {
+        "name": "a fictional kanban board in Whimsical",
+        "url": "https://whimsical.com/Ckq3Hffu6EsWyKxPrgiRr1"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.2,
+      "board": "https://whimsical.com/WHQUjgMHBTJrm5YPc62th3",
+      "alt": "A tech tree of an office move from a kanban board: the signed lease and measured space done in grey, furniture and seating in progress in yellow, movers, packing and network setup ready in green, and moving day, unpacking and a welcome party waiting, with dashed groups for the office plan, move prep and leaving the old address",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "carbonara-recipe",
+      "title": "A recipe as a tech tree",
+      "caption": "A carbonara recipe written as steps shows what a tech tree is for: the four purchases and the pot of water can start at once, the egg sauce gets ready alongside, and the critical path runs from buying the guanciale to plating. It counts steps, not minutes, as the agent pointed out.",
+      "prompt": "Make a tech tree of the recipe in carbonara.txt. Don't wait for me to confirm the dependencies: draw it, and list the ones you inferred.",
+      "input": {
+        "name": "carbonara.txt, a recipe",
+        "file": "carbonara.txt"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.0,
+      "board": "https://whimsical.com/45S5exYoTJhQh3Gz5xgvLM",
+      "alt": "A tech tree of a carbonara recipe: buying the ingredients and boiling the water to start now in green, then cutting and frying the guanciale, grating the cheese and whisking the egg sauce, cooking the pasta, tossing and plating, with the critical path in orange",
+      "date": "2026-12-15"
+    }
+  ]
+}

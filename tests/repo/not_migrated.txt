@@ -4,4 +4,3 @@
 app-wireframe
 markdown-diagram
 renewal-timeline
-tech-tree

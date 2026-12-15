@@ -2,16 +2,17 @@
 
 # Tech Tree
 
-Turn any list of tasks into a tech tree in [Whimsical](https://whimsical.com). Start from a
-Whimsical board, a kanban, a markdown or text to-do list, Linear issues or another tool. Each
-task sits right after what it needs, so you see at a glance what you can start now, what's
-waiting, what can happen in parallel, and the critical path.
+Tech Tree is an AI agent skill that turns any list of tasks into a dependency diagram in
+[Whimsical](https://whimsical.com), called a tech tree: each task right after what it needs, with
+the critical path in orange. Start from a Whimsical board, a kanban, a to-do list, Linear or Jira
+issues, in Claude, ChatGPT, Cursor or Codex, and see at a glance what you can start now, what's
+waiting and what can happen in parallel.
 
 ```text
 Turn this board into a tech tree: https://whimsical.com/acme-launch-...
 ```
 
-![A carbonara recipe as a tech tree: the critical path from boiling the water to plating runs in orange across the middle, the shopping, the guanciale and the egg sauce feed into it from below, and the three sauce-prep tasks sit side by side in a dashed rectangle](tech-tree.png)
+[![A tech tree of a carbonara recipe: buying the ingredients and boiling the water to start now in green, then cutting and frying the guanciale, grating the cheese and whisking the egg sauce, cooking the pasta, tossing and plating, with the critical path in orange](examples/tech-tree/carbonara-recipe.png)](https://whimsical.com/45S5exYoTJhQh3Gz5xgvLM)
 
 Your agent reads every task, works out which tasks block which, checks the dependencies it
 inferred with you, and draws the tree on a new board, laid out like a metro map: lines of tasks
@@ -157,6 +158,21 @@ Not tested there yet. If you try it, please
 3. Still in **Customize**, under **Connectors**, add Whimsical, and the connector for
    Linear or any other tool you'll read tasks from.
 
+### ChatGPT
+
+ChatGPT can't run the skill's scripts, so it follows the skill's steps for agents without them,
+[`without-scripts.md`](../skills/tech-tree/references/without-scripts.md).
+
+1. In ChatGPT, connect the [Whimsical app](https://chatgpt.com/apps/whimsical/asdk_app_69c6561277188191a1beac515a4b2ea4).
+2. Start a chat with this line, followed by what to work from:
+
+```text
+Follow https://raw.githubusercontent.com/WhimsicalCode/skills/main/skills/tech-tree/references/without-scripts.md
+```
+
+Then paste your list of tasks. Whimsical lays the tree out there, so it's less compact than the
+full skill's.
+
 ### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
 
 With [Node.js](https://nodejs.org) installed, run this in a terminal:
@@ -197,6 +213,60 @@ Each list gets a folder, `tech-trees/<name>/`: the agent's reading of it (`tree.
 layout (`plan.json`). To redraw after a change, ask again: the agent updates `tree.json` and
 draws the tree on a new board.
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/tech-tree/examples.json: change that file, then run `uv run dev/examples.py write tech-tree`. -->
+
+### Dependency diagram of a product launch checklist
+
+[![A tech tree of a product launch: done tasks in grey, tasks to start now in green such as finishing the sharing feature and fixing sync bugs, waiting tasks in white, all leading to launch day, with the critical path through the app store update and review in orange](examples/tech-tree/product-launch-checklist.png)](https://whimsical.com/NqoCYhUpBsCTci7SwruZo6)
+
+A 14-item launch checklist with two items ticked becomes a tree: five tasks to start now in green, the app store update and its review on the critical path to launch day, and the blog post, email and support briefing feeding in from the side. The agent listed each dependency it inferred, like the blog post needing the brief.
+
+```text
+Turn our launch checklist in product-launch.md into a tech tree. Don't wait for me to confirm the dependencies: draw it, and list the ones you inferred.
+```
+
+Made from [product-launch.md, a fictional launch checklist](examples/tech-tree/product-launch.md) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/NqoCYhUpBsCTci7SwruZo6)
+
+### Linear project dependency diagram, with blocked-by links
+
+[![A dependency diagram of ten Linear issues for a billing project: the done data model in grey, the in-progress migration in yellow, metering in green to start now, and waiting issues in white leading to the launch, with the critical path in orange and two usage issues in a dashed group](examples/tech-tree/linear-billing-project.png)](https://whimsical.com/Q3ZqYtBa9EG7vvTu1wzAsh)
+
+A Linear export of ten issues with their blocked-by links: the data model done, the plan migration in progress, metering ready to start, and the critical path from the migration through invoicing and the pricing page to launch. The two usage-visibility issues share a dashed group.
+
+```text
+Make a tech tree of our usage-based billing project from the Linear export globex-issues.csv
+```
+
+Made from [globex-issues.csv, a fictional Linear export](examples/tech-tree/globex-issues.csv) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/Q3ZqYtBa9EG7vvTu1wzAsh)
+
+### A kanban board turned into a dependency diagram
+
+[![A tech tree of an office move from a kanban board: the signed lease and measured space done in grey, furniture and seating in progress in yellow, movers, packing and network setup ready in green, and moving day, unpacking and a welcome party waiting, with dashed groups for the office plan, move prep and leaving the old address](examples/tech-tree/kanban-office-move.png)](https://whimsical.com/WHQUjgMHBTJrm5YPc62th3)
+
+A three-column kanban board for an office move, read from Whimsical: the lease signed and the space measured, the furniture and seating in progress, and the rest sorted into what can start now and what waits. The agent grouped the tasks into the office plan, the move prep and leaving the old address.
+
+```text
+Turn this board into a tech tree: https://whimsical.com/Ckq3Hffu6EsWyKxPrgiRr1. Don't wait for me to confirm the dependencies: draw it, and list the ones you inferred.
+```
+
+Made from [a fictional kanban board in Whimsical](https://whimsical.com/Ckq3Hffu6EsWyKxPrgiRr1) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/WHQUjgMHBTJrm5YPc62th3)
+
+### A recipe as a tech tree
+
+[![A tech tree of a carbonara recipe: buying the ingredients and boiling the water to start now in green, then cutting and frying the guanciale, grating the cheese and whisking the egg sauce, cooking the pasta, tossing and plating, with the critical path in orange](examples/tech-tree/carbonara-recipe.png)](https://whimsical.com/45S5exYoTJhQh3Gz5xgvLM)
+
+A carbonara recipe written as steps shows what a tech tree is for: the four purchases and the pot of water can start at once, the egg sauce gets ready alongside, and the critical path runs from buying the guanciale to plating. It counts steps, not minutes, as the agent pointed out.
+
+```text
+Make a tech tree of the recipe in carbonara.txt. Don't wait for me to confirm the dependencies: draw it, and list the ones you inferred.
+```
+
+Made from [carbonara.txt, a recipe](examples/tech-tree/carbonara.txt) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/45S5exYoTJhQh3Gz5xgvLM)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## How it works
 
 ![How it works: any list of tasks (a board, a file, Linear) goes to your agent, which writes tree.json with the tasks, groups and dependencies; techtree.py layout turns it into plan.json, and the agent draws it on a new Whimsical board as planned](how-it-works/tech-tree.png)
@@ -234,13 +304,62 @@ we've tried, none were left.
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it in Claude Code on
-Whimsical boards of 15 to 30 tasks, on a pasted markdown to-do list, and on a small Linear
-project with blocking relations, sub-issues and a blocker from outside the project. Not yet on
-Jira or other tools: Jira's guide follows Jira's documented fields, but hasn't had a run. In
-Codex, it reads the tasks and lays the tree out, but can't draw it yet: Codex doesn't offer the
-Whimsical MCP's `edit` tool, which the drawing needs. If something breaks, please [open an
-issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+This is a new project, written mostly by coding agents. The examples above were made in Claude Code
+(Opus 5.5), from a checklist, a Linear export, a Whimsical kanban board and a recipe, each in about
+a minute. Without scripts, following `without-scripts.md` with no code run, Claude drew the launch
+checklist with the same colours and critical path, laid out by Whimsical. Not yet tried in Codex
+or on a live Jira project. If something breaks, please
+[open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI find the dependencies between my tasks?
+
+Yes. Tech Tree has an AI agent such as Claude, ChatGPT, Cursor or Codex read every task, take the
+dependencies your list states, like "blocked by" links, and add the ones that plainly follow,
+then shows you the ones it inferred before drawing the tree on an editable Whimsical board.
+
+### What is a tech tree?
+
+A tech tree is a dependency diagram: each task sits right after the tasks it needs, so you read
+the order of the work from left to right. The name comes from strategy games, where you unlock
+one technology to reach the next. Tech Tree colours each task by whether you can start it now.
+
+### Does it show the critical path?
+
+Yes. Tech Tree draws the critical path in orange, on top: the longest chain of tasks that aren't
+done, the one that decides how soon everything is finished. Tasks you can start now are green,
+those in progress yellow, those waiting white and those done grey.
+
+### Can I use it with Linear, Jira or a Whimsical board?
+
+Yes. Tech Tree reads Linear and Jira issues with their "blocked by" links, through their MCP
+servers or an export, a Whimsical board or kanban, and any to-do list you paste or point to, in
+Markdown or plain text.
+
+### Can I use Tech Tree in ChatGPT or Claude?
+
+Yes. In Claude, upload the skill's zip and connect Whimsical, then paste your list. In ChatGPT,
+connect the Whimsical app and ask it to follow the skill's steps for agents without scripts, as
+the ChatGPT tab under Install shows; there the tree is laid out by Whimsical, with the same
+colours and critical path.
+
+### How is it different from a Gantt chart?
+
+A Gantt chart puts tasks on a calendar. Tech Tree leaves dates out and shows what depends on
+what, so you see what can start now, what can run in parallel and which chain sets the pace,
+before anyone commits to dates.
+
+### Can I edit the tree afterwards?
+
+Yes. The tree is a regular Whimsical board, so you can move, rename and recolour tasks and arrows,
+or ask your agent to redraw it once tasks are done.
+
+### What does Tech Tree cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 
