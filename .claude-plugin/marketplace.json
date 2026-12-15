@@ -151,7 +151,7 @@
     {
       "name": "markdown-diagram",
       "version": "0.1.1",
-      "description": "Put clear diagrams in your Markdown docs, in place of ASCII art: your agent writes each in Mermaid, Whimsical draws it, and the image goes next to the doc with its Mermaid.",
+      "description": "Replace ASCII art in your Markdown docs with clear diagrams: your agent writes the Mermaid, Whimsical draws it, and the image goes next to the doc.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/markdown-diagram"],

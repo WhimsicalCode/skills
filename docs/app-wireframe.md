@@ -283,7 +283,7 @@ bars and list rows grouped so you can move them, next to the screenshot it came 
 ### Can it wireframe an app I don't have screenshots of?
 
 Yes, with a Mobbin plan. Name the app, and App Wireframe searches Mobbin's library of real iOS
-app screens through the Mobbin MCP, picks the ones that show how the app works, from sign-up to
+app screens through the Mobbin MCP, picks the ones that show how the app works, from creating an account to
 settings, and wireframes up to 15 of them in the order you'd move through the app.
 
 ### Do I need a Mobbin account?
