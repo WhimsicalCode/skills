@@ -2,10 +2,11 @@
 
 # Markdown Diagram
 
-Put clear diagrams in your Markdown docs, drawn by [Whimsical](https://whimsical.com) from
-Mermaid. Your agent writes each diagram in Mermaid, has Whimsical draw it, and puts the image in
-the doc with the Mermaid next to it, so the diagram stays plain text you can review and change.
-It replaces the ASCII diagrams already there, and draws new ones for the docs it writes with you.
+Markdown Diagram is an AI agent skill that replaces the ASCII diagrams in your Markdown docs, and
+draws new ones, as clear images made by [Whimsical](https://whimsical.com) from Mermaid. Your
+agent writes each diagram in Mermaid, has Whimsical draw it, and puts the image in the doc with
+the Mermaid next to it, so the diagram stays plain text you can review and change, in Claude
+Code, Cursor, Codex or another agent.
 
 ```text
 Replace the ASCII diagrams in our docs with Whimsical diagrams
@@ -174,6 +175,48 @@ with a diagram drawn from its code, in about three minutes. Claude Code saves th
 Not yet in Codex, Cursor or other agents, which may ask you to export the image, or on other
 repositories. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI replace ASCII diagrams in a README?
+
+Yes. Markdown Diagram has an AI agent such as Claude Code, Cursor or Codex find the ASCII diagrams
+in your Markdown docs, write each one in Mermaid, have Whimsical draw it, and replace the ASCII
+with the image and a link to its Mermaid. File trees, tables and sample output stay as they are.
+
+### Why not keep Mermaid in the Markdown?
+
+You can: Markdown Diagram keeps the Mermaid in a `.mmd` file next to each image, so it stays
+plain text you review in a diff. The image is what readers see, the same everywhere Markdown
+renders, including places that don't draw Mermaid, and laid out by Whimsical.
+
+### Which kinds of diagrams can it draw?
+
+Most are flowcharts. Markdown Diagram draws a state machine as a state diagram, a database as an
+ER diagram, and a hierarchy as a mind map, using the Mermaid diagram made for each.
+
+### Can it draw a diagram from my code?
+
+Yes. When it writes a new diagram for a doc, like the architecture in a README or a CI pipeline
+in a contributing guide, Markdown Diagram reads the code or the config the doc explains, so each
+arrow is one that exists.
+
+### How do I change a diagram later?
+
+Change its Mermaid and ask your agent to draw it again, or open its board in Whimsical and edit
+it by hand. Each diagram has a board, in a folder for your repository's diagrams.
+
+### Can I use it in ChatGPT or Claude?
+
+It's made for agents that work in your repository, such as Claude Code, Cursor and Codex, since
+it edits your docs and saves images next to them. In Claude, upload the skill's zip and connect
+Whimsical to draw a diagram from Mermaid or a description you paste.
+
+### What does Markdown Diagram cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 
