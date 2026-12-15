@@ -267,10 +267,12 @@ The script uses only Python's standard library and never calls Whimsical or any 
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it on the three examples above
-in Claude Code, which mapped each in about a minute and a half, wrote the SOP next to the map when
-asked, and drew the map at the top of this page; and on the SOP and the thread in Codex. Not yet in
-other agents, or on long real-world SOPs. If something breaks, please
+This is a new project, written mostly by coding agents. The examples above were made in Claude Code
+(Opus 5.5), each in one to two minutes. It has also mapped the purchase request SOP in Codex
+(GPT-5.6), and the refund thread as a new user would, from a blank Claude Code set up with the
+install steps above. Without scripts, following `without-scripts.md` with no code run, Claude drew
+the refund thread as the full skill does: the same lanes, steps and open questions. Not yet tried
+on long real-world SOPs. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 ## Questions
