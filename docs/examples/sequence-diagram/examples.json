@@ -1,0 +1,69 @@
+{
+  "examples": [
+    {
+      "id": "orders-route",
+      "title": "API sequence diagram of an order route, from code",
+      "caption": "A shop's POST /orders route followed through three files: the customer and cart lookups, the early refusals, stock reserved item by item in a loop, the card charged with up to three tries, the reservation released if payment fails, and the order confirmed while the cart closes. The agent also flagged that retries send no idempotency key.",
+      "prompt": "Draw a sequence diagram of what happens on POST /orders",
+      "input": {
+        "name": "orders.ts, inventory.ts and payments.ts, a fictional shop's code",
+        "file": "orders.ts"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.9,
+      "board": "https://whimsical.com/71mh2zBrYnkdN8cmKuVNzg",
+      "alt": "A sequence diagram of an order API: the web app calls the Orders API, which reads the customer and cart from the database, stops early with errors when one is missing or stock runs out, reserves stock in a loop, charges the card with a payment provider in a retry loop, releases the stock if payment fails, then creates the order and answers 201 Created",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "oauth-rfc",
+      "title": "OAuth 2.0 authorization code flow, from the RFC",
+      "caption": "Section 4.1 of RFC 6749 drawn as the spec lays it out, steps A to E: the browser sent to the authorization server, the owner granting access, the code coming back, and the client exchanging it for a token. Every error the spec defines is an early exit, and notes carry its advice on state and the code's lifetime.",
+      "prompt": "Draw a sequence diagram of the OAuth 2.0 authorization code flow, from section 4.1 of RFC 6749: https://datatracker.ietf.org/doc/html/rfc6749#section-4.1",
+      "input": {
+        "name": "RFC 6749, section 4.1",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6749#section-4.1"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 2.4,
+      "board": "https://whimsical.com/9q1NENiAyuQ6MNGHaWR1jS",
+      "alt": "A sequence diagram of the OAuth 2.0 authorization code flow between the resource owner, the browser, the client and the authorization server: the redirect to the authorization endpoint, the owner signing in and granting access, the redirect back with a code, the client posting the code to the token endpoint and receiving an access token, with break frames for each error",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "stripe-webhook",
+      "title": "Stripe webhook handler in an open-source Next.js app",
+      "caption": "Vercel's subscription starter, followed from its webhook route: the signature check, then a branch per Stripe event, saving subscriptions and billing details to Supabase, calling the Stripe API back, and retrying a price that arrives before its product, up to three times.",
+      "prompt": "Draw a sequence diagram of what happens when Stripe sends a webhook to the app in nextjs-subscription-payments/",
+      "input": {
+        "name": "vercel/nextjs-subscription-payments",
+        "url": "https://github.com/vercel/nextjs-subscription-payments/tree/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb",
+        "commit": "bdd0813206e47e6b218d42f15a7976c8a0d3c3eb"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.0,
+      "board": "https://whimsical.com/QXjJLm8yUoEbbFwaJviYS8",
+      "alt": "A sequence diagram of a Stripe webhook in a Next.js app: Stripe posts to the webhook route, which verifies the signature and stops on errors, then in alternative frames per event type finds the user in Supabase, retrieves the subscription from the Stripe API, saves it, updates billing details, upserts products and prices with a retry loop, or deletes them, and answers 200",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "refund-doc",
+      "title": "A process between teams, from a written doc",
+      "caption": "A one-page refund policy becomes the messages between the customer, support, the billing team, its tool and the payment provider: a refund within 30 days, store credit after. The agent named what the doc leaves open, like who tells billing to add the credit.",
+      "prompt": "Draw a sequence diagram of the refund process described in refunds.md",
+      "input": {
+        "name": "refunds.md, a fictional process doc",
+        "file": "refunds.md"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.8,
+      "board": "https://whimsical.com/8QboG1HUZPsZx132pRPk8A",
+      "alt": "A sequence diagram of a refund process between the customer, support, a billing tool, the billing team and a payment provider: the customer asks for a refund, support looks up the order, then within 30 days billing sends the refund and support emails the customer, and after 30 days support offers store credit, which billing adds if the customer accepts",
+      "date": "2026-12-15"
+    }
+  ]
+}

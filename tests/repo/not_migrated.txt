@@ -5,5 +5,4 @@ app-wireframe
 code-to-flowchart
 markdown-diagram
 renewal-timeline
-sequence-diagram
 tech-tree

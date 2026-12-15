@@ -173,8 +173,8 @@
     },
     {
       "name": "sequence-diagram",
-      "version": "0.1.0",
-      "description": "Draw how a request, an API call or a process flows, as an editable sequence diagram in Whimsical: who talks to whom and in what order, with replies, branches, loops and parallel steps. From your code, a test, a doc or a conversation.",
+      "version": "0.1.1",
+      "description": "Turn your code, a test, a doc or a conversation into an editable sequence diagram in Whimsical: who talks to whom, in order, with replies, branches and loops.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/sequence-diagram"],
