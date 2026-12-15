@@ -44,6 +44,11 @@ only for a real blocker: a required tool is missing, the app name matches severa
 apps and none exactly, a download fails its checks, or a board write is in an
 uncertain state.
 
+**Wireframe the screens as they are.** The job is each screen's own layout, at low
+fidelity, with placeholder copy and images, credited to the app and linked to its
+screen on Mobbin. Don't design a different app "inspired by" them instead, and
+don't skip the download, the checker or the review.
+
 ## Rules
 
 - Work in `wireframes/<Name>/` under the current directory: an app name

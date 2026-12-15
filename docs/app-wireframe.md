@@ -3,7 +3,8 @@
 # App Wireframe
 
 App Wireframe is an AI agent skill that turns any iPhone app, or your own screenshots, into
-editable lo-fi wireframes in [Whimsical](https://whimsical.com). Name an app and it pulls the
+editable lo-fi wireframes in [Whimsical](https://whimsical.com), each one checked against its
+screen and grouped into parts you can move. Name an app and it pulls the
 app's key screens from [Mobbin](https://mobbin.com), or point it at screenshots, in Claude
 Code, Codex, Cursor or another agent.
 
@@ -11,7 +12,7 @@ Code, Codex, Cursor or another agent.
 Make wireframes of Airbnb
 ```
 
-[![The Airbnb board: 15 wireframes, each next to its screenshot from Mobbin](app-wireframe.png)](https://whimsical.com/templates/vacation-rental-app-wireframe)
+[![Six lo-fi iPhone wireframes of a language app's onboarding: a welcome screen, a list of courses, a level picker, a checklist of reasons to learn, a notification prompt, and a choice between starting at lesson one and a placement check](examples/app-wireframe/duolingo-onboarding.png)](https://whimsical.com/KVuq4oGRN8RYA3zhXiuREL)
 
 That one line gets you a Whimsical board with up to 15 Airbnb screens, in the order
 you'd move through the app, each rebuilt as a lo-fi iPhone wireframe. Cards, tab bars
@@ -214,6 +215,18 @@ Make wireframes of Duolingo's onboarding, 6 screens
 
 Made from [Duolingo's iOS screens on Mobbin](https://mobbin.com) with Claude Code (Opus 5.5), in about 6 minutes. [Open the board](https://whimsical.com/KVuq4oGRN8RYA3zhXiuREL)
 
+### Six screens of a well-known app, from Mobbin
+
+[![Three of six lo-fi iPhone wireframes of a fitness app: a home feed with a run's stats and route map, a maps screen with route filters and a suggested path, and a recording screen with the live map, time, pace and distance above a Pause button](examples/app-wireframe/strava-mobbin.png)](https://whimsical.com/BKDM7KGhBAGCbShBRs6Bqq)
+
+Asked for six Strava screens, the agent picked the feed, maps, recording, an activity, challenges and progress on Mobbin, and rebuilt each as an editable iPhone wireframe with placeholder copy and maps. The skill's reviewer compared every wireframe with its screenshot; all six passed, three after a fix.
+
+```text
+Make wireframes of Strava, 6 screens
+```
+
+Made from [Strava's iOS screens on Mobbin](https://mobbin.com) with Claude Code (Opus 5.5), in about 13 minutes. [Open the board](https://whimsical.com/BKDM7KGhBAGCbShBRs6Bqq)
+
 ### Wireframes from your own screenshots
 
 [![Three lo-fi iPhone wireframes of a banking app: a home screen with the balance, quick actions and today's transactions, a send money form with recipient, IBAN, amount and reference, and a budgets screen with progress bars per category](examples/app-wireframe/globex-bank-screenshots.png)](https://whimsical.com/FCDzvBjCTaXGQLDU2dhofj)
@@ -225,6 +238,18 @@ Make wireframes of our banking app from the screenshots in globex-bank/
 ```
 
 Made from [three screenshots of a fictional banking app](examples/app-wireframe/globex-bank) with Claude Code (Opus 5.5), in about 4 minutes. [Open the board](https://whimsical.com/FCDzvBjCTaXGQLDU2dhofj)
+
+### A mobile website, from your own screenshots
+
+[![Three lo-fi iPhone wireframes of a website's mobile pages: a home page with a large headline, a call to action and a diagram preview, a pricing page with an annual or monthly switch and a free plan card, and a skills page with a headline and the first skill card](examples/app-wireframe/whimsical-mobile-site.png)](https://whimsical.com/Bvc8yToboRNHWha1PyKEMc)
+
+Three iPhone screenshots of whimsical.com, the home, pricing and skills pages, rebuilt as wireframes with the page copy kept and the brand names as placeholders. All three passed the skill's reviewer, the pricing page after a fix to the menu button.
+
+```text
+Make wireframes of our mobile site from the screenshots in whimsical-mobile/: the home, pricing and skills pages, in that order
+```
+
+Made from [three iPhone screenshots of whimsical.com](examples/app-wireframe/whimsical-mobile) with Claude Code (Opus 5.5), in about 5 minutes. [Open the board](https://whimsical.com/Bvc8yToboRNHWha1PyKEMc)
 
 <!-- End of the examples written by dev/examples.py. -->
 
@@ -269,7 +294,7 @@ keep `wireframes/` out of it.
 ## Status
 
 This is a new project, and most of it was written by coding agents. We've used it at
-Whimsical to [wireframe 20 apps](#examples), and the two newer examples above in Claude Code
+Whimsical to [wireframe 20 apps](#examples), and the four newer examples above in Claude Code
 (Opus 5.5), but it hasn't been tested much with other agents or setups. If something breaks, please [open an issue](https://github.com/WhimsicalCode/skills/issues).
 
 ## Questions
