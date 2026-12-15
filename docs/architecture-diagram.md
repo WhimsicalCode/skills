@@ -2,11 +2,11 @@
 
 # Architecture Diagram
 
-An AI architecture diagram generator that starts from your code. Point your agent at a
-repository and it reads the infrastructure and the code's dependencies, then draws the whole system
-on an editable [Whimsical](https://whimsical.com) board: who uses it, the services, databases,
-queues and outside APIs, the data that flows between them, and the cloud account, VPC and cluster
-each part runs in, with AWS, Azure, Google Cloud and Kubernetes icons.
+Architecture Diagram is an AI architecture diagram generator that reads your repository's
+Terraform, CloudFormation, docker-compose or Kubernetes files and draws the whole system on an
+editable [Whimsical](https://whimsical.com) board. It shows who uses the system, the services,
+databases, queues and outside APIs, the data that flows between them, and the cloud account, VPC
+and cluster each part runs in, with AWS, Azure, Google Cloud and Kubernetes icons.
 
 ```text
 Draw the architecture of this repo
@@ -20,11 +20,7 @@ moves between services, and C4 system context and container diagrams. Your agent
 that describe the system, reads them, writes down each part with the file that defines it, checks
 that nothing secret ended up in it, and draws it on a new board. The skill is free and open source.
 
-See what it drew from open-source projects:
-[Docker's voting app](https://whimsical.com/Y6Gchzty6bQnmmzwdnGpFp) (docker-compose and Kubernetes),
-[an Amazon ECS app](https://whimsical.com/TFxjRYU1iEUEVGv5DNQQh8) (Terraform on AWS) and
-[Google's Online Boutique](https://whimsical.com/4xNMWLS35fMQ6NJR1DXu2b) (eleven microservices on
-GKE).
+See [five examples](#examples) below, from Terraform, Kubernetes and a written description.
 
 ## What it reads from
 
@@ -171,6 +167,72 @@ Draw the architecture of docs/examples/architecture-diagram/acme-shop
 Draw the system context of docs/examples/architecture-diagram/acme-shop
 ```
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/architecture-diagram/examples.json: change that file, then run `uv run dev/examples.py write architecture-diagram`. -->
+
+### AWS architecture diagram from a repository's Terraform
+
+[![An AWS architecture diagram of a fictional online shop: a customer reaches CloudFront, which serves static pages from S3 and sends API calls through a load balancer to the Orders API on Fargate in an ECS cluster in the VPC's private subnets, with Postgres on RDS, Redis on ElastiCache, an SQS queue to a fulfilment worker, an S3 invoices bucket, and two outside payment and email APIs](examples/architecture-diagram/acme-shop-aws.png)](https://whimsical.com/Qdz9P9mdKHpSZPRWMksiD3)
+
+A small shop's repository becomes its production setup on AWS: CloudFront in front, the Orders API on Fargate in an ECS cluster inside the VPC's private subnets, Postgres on RDS, Redis on ElastiCache and an SQS queue to the fulfilment worker. The skill drew production from the Terraform and left the laptop docker-compose setup out.
+
+```text
+Draw the architecture of the repo in acme-shop/
+```
+
+Made from [acme-shop, a fictional repository](examples/architecture-diagram/acme-shop) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/Qdz9P9mdKHpSZPRWMksiD3)
+
+### Kubernetes architecture diagram of Docker's voting app
+
+[![A Kubernetes architecture diagram of Docker's example voting app: a voter uses the Python vote app, which pushes votes to a Redis queue; a .NET worker writes them to a Postgres database, and a Node.js result app reads vote counts for a results viewer, all inside one Kubernetes cluster](examples/architecture-diagram/docker-voting-app.png)](https://whimsical.com/Y6Gchzty6bQnmmzwdnGpFp)
+
+Docker's sample voting app, read from its Kubernetes manifests: a Python vote app pushes votes onto a Redis list, a .NET worker moves them into Postgres, and a Node.js results app shows live scores. The repository's hardcoded database password stayed off the board.
+
+```text
+Draw the architecture of the repo in example-voting-app/
+```
+
+Made from [dockersamples/example-voting-app](https://github.com/dockersamples/example-voting-app/tree/63e9150ca17af4ed05880d4245e486481f73fcb4) at commit `63e9150` with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/Y6Gchzty6bQnmmzwdnGpFp)
+
+### AWS ECS architecture diagram from an open-source Terraform project
+
+[![An AWS architecture diagram of an ECS full-stack app: a customer reaches two application load balancers in public subnets, which forward requests to a Vue.js client service and a Node.js server API on ECS Fargate in private subnets of one VPC, and the API scans a DynamoDB products table](examples/architecture-diagram/amazon-ecs-terraform.png)](https://whimsical.com/TFxjRYU1iEUEVGv5DNQQh8)
+
+AWS's ECS full-stack sample, read from its Terraform modules in Codex: two load balancers in the public subnets, a Vue.js client and a Node.js API on ECS Fargate in their own private subnets, and the products table in DynamoDB. The CI pipeline and network plumbing are left out, so the runtime path stays clear.
+
+```text
+Draw the AWS architecture of amazon-ecs-fullstack-app-terraform/
+```
+
+Made from [aws-samples/amazon-ecs-fullstack-app-terraform](https://github.com/aws-samples/amazon-ecs-fullstack-app-terraform/tree/98ee8e693a5ebc4b14f3dfe731bdc786637c1eb4) at commit `98ee8e6` with Codex (GPT-5.6), in about 4 minutes. [Open the board](https://whimsical.com/TFxjRYU1iEUEVGv5DNQQh8)
+
+### Microservices architecture diagram of Google's Online Boutique on GKE
+
+[![A microservices architecture diagram of Google's Online Boutique: a shopper reaches the Go frontend through a load balancer, the frontend calls the currency, shipping, cart, recommendation, ad and product catalog services, checkout calls currency, shipping, cart, email, payment and product catalog, and the cart service keeps carts in Redis, inside a GKE Autopilot cluster in a Google Cloud project](examples/architecture-diagram/online-boutique-gke.png)](https://whimsical.com/4xNMWLS35fMQ6NJR1DXu2b)
+
+Google's Online Boutique demo, eleven gRPC microservices in Go, Python, Node.js, Java and C#, read from its Terraform and Kustomize files. The frontend fans out to every service, checkout calls six of them, and the cart keeps its data in Redis, all in one GKE Autopilot cluster.
+
+```text
+Draw the architecture of microservices-demo/ as it runs on Kubernetes
+```
+
+Made from [GoogleCloudPlatform/microservices-demo](https://github.com/GoogleCloudPlatform/microservices-demo/tree/d2e4dbdd50def1eb3afd8a73e0900628fd95fa53) at commit `d2e4dbd` with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/4xNMWLS35fMQ6NJR1DXu2b)
+
+### Data flow diagram from a written description
+
+[![A data flow diagram of a product analytics pipeline: mobile and web apps send usage events through an API gateway and an Events API to a raw-events Kafka topic on MSK, a Flink cleaning job writes a clean-events topic, a loader feeds Snowflake where dbt builds daily tables for Metabase dashboards, an alerts service pages the on-call engineer through PagerDuty, and raw events are archived to S3 for 30 days](examples/architecture-diagram/globex-data-flow.png)](https://whimsical.com/6cA7RP3ruPjeUusVCrnzWN)
+
+A one-page description of a product analytics pipeline becomes a data flow diagram: events from the apps through an API gateway to Kafka on MSK, a Flink job that removes personal data, Snowflake with dbt and Metabase, and an alert to PagerDuty. Arrows follow the data, and the agent said what the description left open, like how a replay reaches Flink.
+
+```text
+Draw a data flow diagram of the analytics pipeline described in analytics-pipeline.md
+```
+
+Made from [analytics-pipeline.md, a fictional system description](examples/architecture-diagram/analytics-pipeline.md) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/6cA7RP3ruPjeUusVCrnzWN)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## Secrets
 
 Infrastructure files and compose files can hold passwords, keys and connection strings, and a
@@ -214,11 +276,65 @@ on the example above and on public repositories with each kind of setup: Docker'
 (docker-compose and Kubernetes), AWS's ECS full-stack sample (Terraform), and Google's Online
 Boutique (eleven services on Kubernetes, with Helm and Kustomize), as well as on Whimsical's own
 production setup (Terraform across several AWS accounts, and Cloudflare Workers). In Codex
-(GPT-5.6), we've tried it on the example and the ECS sample. Each run took one to four minutes,
+(GPT-5.6), we've tried it on the example and the ECS sample. From a written description, it drew
+the data flow example above in about a minute. Each run took one to four minutes,
 drew production rather than the laptop setup, and kept every secret off the board. A system with
 long chains of services, like Whimsical's own, makes a wide chart that reads best zoomed in. Not
 tried yet in other agents, or on CloudFormation, CDK or Azure. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI generate an architecture diagram from my code?
+
+Yes. Architecture Diagram has an AI agent such as Claude Code, Cursor or Codex read your
+repository's infrastructure (Terraform, CloudFormation, docker-compose, Kubernetes and more) and
+what the code's dependencies talk to, then draw the whole system on an editable Whimsical board,
+with each part named as your team names it.
+
+### Can it draw an AWS architecture diagram from Terraform?
+
+Yes. Architecture Diagram reads your Terraform or OpenTofu, CloudFormation, SAM or CDK and draws
+the AWS account, VPC, subnets and clusters as boundaries, with AWS icons for the services AWS runs
+for you, like load balancers, RDS, SQS and S3. Google Cloud, Azure, Cloudflare and Kubernetes get
+their own icons too.
+
+### Can it draw a Kubernetes architecture diagram?
+
+Yes. Architecture Diagram reads Kubernetes manifests, Helm charts and Kustomize, and draws the
+cluster and its namespaces as boundaries, each service in its place, with how many copies run and
+the requests between them, as in the Online Boutique and voting app examples above.
+
+### Can it make a data flow diagram from a written description?
+
+Yes. Give Architecture Diagram a design doc, a README or a description you type, and it draws the
+same kind of board from it: the parts, what flows between them, and dashed arrows for messages
+nobody waits on. A Mermaid `architecture-beta` or C4 diagram goes on the board as it is, as an
+editable diagram.
+
+### Will my passwords or keys end up on the board?
+
+No. Architecture Diagram never opens env files, Terraform state, keys, credentials or Kubernetes
+Secrets, only the names they set, and its script refuses a diagram that holds anything that looks
+like a private key, a token, an API key or a password before it reaches Whimsical.
+
+### What does it do with a very big system?
+
+Above about 30 parts, Architecture Diagram folds alike parts into one, like twelve Lambda functions
+behind one API, and draws an overview with the busiest boundaries folded into a box each. Then it
+offers to draw each of those in full on the same board.
+
+### Can I edit the diagram afterwards?
+
+Yes. The diagram is a regular Whimsical board, so you can move, rename and restyle its parts and
+boundaries, or ask your agent to change it. Run the skill again after your infrastructure changes
+to draw a new version.
+
+### What does Architecture Diagram cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 

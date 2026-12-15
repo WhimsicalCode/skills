@@ -1,0 +1,87 @@
+{
+  "examples": [
+    {
+      "id": "acme-shop-aws",
+      "title": "AWS architecture diagram from a repository's Terraform",
+      "caption": "A small shop's repository becomes its production setup on AWS: CloudFront in front, the Orders API on Fargate in an ECS cluster inside the VPC's private subnets, Postgres on RDS, Redis on ElastiCache and an SQS queue to the fulfilment worker. The skill drew production from the Terraform and left the laptop docker-compose setup out.",
+      "prompt": "Draw the architecture of the repo in acme-shop/",
+      "input": {
+        "name": "acme-shop, a fictional repository",
+        "file": "acme-shop"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.1,
+      "board": "https://whimsical.com/Qdz9P9mdKHpSZPRWMksiD3",
+      "alt": "An AWS architecture diagram of a fictional online shop: a customer reaches CloudFront, which serves static pages from S3 and sends API calls through a load balancer to the Orders API on Fargate in an ECS cluster in the VPC's private subnets, with Postgres on RDS, Redis on ElastiCache, an SQS queue to a fulfilment worker, an S3 invoices bucket, and two outside payment and email APIs",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "docker-voting-app",
+      "title": "Kubernetes architecture diagram of Docker's voting app",
+      "caption": "Docker's sample voting app, read from its Kubernetes manifests: a Python vote app pushes votes onto a Redis list, a .NET worker moves them into Postgres, and a Node.js results app shows live scores. The repository's hardcoded database password stayed off the board.",
+      "prompt": "Draw the architecture of the repo in example-voting-app/",
+      "input": {
+        "name": "dockersamples/example-voting-app",
+        "url": "https://github.com/dockersamples/example-voting-app/tree/63e9150ca17af4ed05880d4245e486481f73fcb4",
+        "commit": "63e9150ca17af4ed05880d4245e486481f73fcb4"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.8,
+      "board": "https://whimsical.com/Y6Gchzty6bQnmmzwdnGpFp",
+      "alt": "A Kubernetes architecture diagram of Docker's example voting app: a voter uses the Python vote app, which pushes votes to a Redis queue; a .NET worker writes them to a Postgres database, and a Node.js result app reads vote counts for a results viewer, all inside one Kubernetes cluster",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "amazon-ecs-terraform",
+      "title": "AWS ECS architecture diagram from an open-source Terraform project",
+      "caption": "AWS's ECS full-stack sample, read from its Terraform modules in Codex: two load balancers in the public subnets, a Vue.js client and a Node.js API on ECS Fargate in their own private subnets, and the products table in DynamoDB. The CI pipeline and network plumbing are left out, so the runtime path stays clear.",
+      "prompt": "Draw the AWS architecture of amazon-ecs-fullstack-app-terraform/",
+      "input": {
+        "name": "aws-samples/amazon-ecs-fullstack-app-terraform",
+        "url": "https://github.com/aws-samples/amazon-ecs-fullstack-app-terraform/tree/98ee8e693a5ebc4b14f3dfe731bdc786637c1eb4",
+        "commit": "98ee8e693a5ebc4b14f3dfe731bdc786637c1eb4"
+      },
+      "agent": "Codex",
+      "model": "GPT-5.6",
+      "minutes": 4.2,
+      "board": "https://whimsical.com/TFxjRYU1iEUEVGv5DNQQh8",
+      "alt": "An AWS architecture diagram of an ECS full-stack app: a customer reaches two application load balancers in public subnets, which forward requests to a Vue.js client service and a Node.js server API on ECS Fargate in private subnets of one VPC, and the API scans a DynamoDB products table",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "online-boutique-gke",
+      "title": "Microservices architecture diagram of Google's Online Boutique on GKE",
+      "caption": "Google's Online Boutique demo, eleven gRPC microservices in Go, Python, Node.js, Java and C#, read from its Terraform and Kustomize files. The frontend fans out to every service, checkout calls six of them, and the cart keeps its data in Redis, all in one GKE Autopilot cluster.",
+      "prompt": "Draw the architecture of microservices-demo/ as it runs on Kubernetes",
+      "input": {
+        "name": "GoogleCloudPlatform/microservices-demo",
+        "url": "https://github.com/GoogleCloudPlatform/microservices-demo/tree/d2e4dbdd50def1eb3afd8a73e0900628fd95fa53",
+        "commit": "d2e4dbdd50def1eb3afd8a73e0900628fd95fa53"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.6,
+      "board": "https://whimsical.com/4xNMWLS35fMQ6NJR1DXu2b",
+      "alt": "A microservices architecture diagram of Google's Online Boutique: a shopper reaches the Go frontend through a load balancer, the frontend calls the currency, shipping, cart, recommendation, ad and product catalog services, checkout calls currency, shipping, cart, email, payment and product catalog, and the cart service keeps carts in Redis, inside a GKE Autopilot cluster in a Google Cloud project",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "globex-data-flow",
+      "title": "Data flow diagram from a written description",
+      "caption": "A one-page description of a product analytics pipeline becomes a data flow diagram: events from the apps through an API gateway to Kafka on MSK, a Flink job that removes personal data, Snowflake with dbt and Metabase, and an alert to PagerDuty. Arrows follow the data, and the agent said what the description left open, like how a replay reaches Flink.",
+      "prompt": "Draw a data flow diagram of the analytics pipeline described in analytics-pipeline.md",
+      "input": {
+        "name": "analytics-pipeline.md, a fictional system description",
+        "file": "analytics-pipeline.md"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.1,
+      "board": "https://whimsical.com/6cA7RP3ruPjeUusVCrnzWN",
+      "alt": "A data flow diagram of a product analytics pipeline: mobile and web apps send usage events through an API gateway and an Events API to a raw-events Kafka topic on MSK, a Flink cleaning job writes a clean-events topic, a loader feeds Snowflake where dbt builds daily tables for Metabase dashboards, an alerts service pages the on-call engineer through PagerDuty, and raw events are archived to S3 for 30 days",
+      "date": "2026-12-15"
+    }
+  ]
+}
