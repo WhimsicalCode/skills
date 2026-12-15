@@ -265,9 +265,9 @@ you can restyle and change.
 
 ### Does it miss branches?
 
-Code to Flowchart checks it covered every branch of the code before drawing: each step keeps the
-lines it stands for, and its script lists the `if`, `else`, `except` and loop lines no step
-covers, so the agent adds them or says why they're left out.
+Rarely. Before drawing, it checks that every branch is covered: each step keeps the lines it
+stands for, and its script lists the `if`, `else`, `except` and loop lines no step covers, so the
+agent adds them or says why they're left out.
 
 ### What about a function that calls other functions?
 
