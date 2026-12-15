@@ -1,0 +1,79 @@
+Exported email thread: Globex renewal (fictional). Acme Analytics is the vendor; Globex is the customer.
+Current contract: 120 seats at $40 per seat per month, billed annually ($57,600 a year), ends 31 March 2026.
+
+---
+From: Dana Whitfield (Account Executive, Acme Analytics)
+To: Marcus Lee (Head of Operations, Globex)
+Date: 6 January 2026
+Subject: Your renewal on 31 March
+
+Hi Marcus, your contract ends on 31 March. You're using 134 seats today, 14 over the 120 you pay for.
+For the renewal I'd propose 150 seats at our current list price of $45, so $81,000 a year. Can we set up a call?
+
+---
+From: Marcus Lee
+To: Dana Whitfield
+Date: 9 January 2026
+Subject: Re: Your renewal on 31 March
+
+Thanks Dana. A jump from $57,600 to $81,000 won't get through our budget review. We'd look at 140 seats if
+the price stays at $40, and we'd want a two-year term to lock it in.
+
+---
+From: Dana Whitfield
+To: Marcus Lee
+Date: 14 January 2026
+Subject: Re: Your renewal on 31 March
+
+I can do 140 seats at $43 on a two-year term, $72,240 a year, with the price fixed for both years.
+
+---
+From: Marcus Lee
+To: Dana Whitfield, cc Priya Raman (Procurement, Globex)
+Date: 21 January 2026
+Subject: Re: Your renewal on 31 March
+
+Adding Priya from procurement. We'd sign for three years at $41 per seat, 140 seats, if you add SSO at no cost.
+
+---
+From: Priya Raman (Procurement, Globex)
+To: Dana Whitfield
+Date: 28 January 2026
+Subject: Globex security questionnaire
+
+Before we sign anything longer than a year, our security team needs the attached questionnaire and your SOC 2 report.
+
+---
+From: Dana Whitfield
+To: Priya Raman, Marcus Lee
+Date: 4 February 2026
+Subject: Re: Globex security questionnaire
+
+Questionnaire and SOC 2 report attached. On the price: three years at $42 per seat, 140 seats, $70,560 a year,
+SSO included, and 3% a year more in years two and three.
+
+---
+From: Priya Raman
+To: Dana Whitfield
+Date: 11 February 2026
+Subject: Re: Globex security questionnaire
+
+Security review passed. We accept three years at $42, 140 seats, SSO included, if the increase is capped at 3% for
+year two and none in year three. Please send the order form.
+
+---
+From: Dana Whitfield
+To: Priya Raman
+Date: 13 February 2026
+Subject: Order form for signature
+
+Agreed: no increase in year three. Order form sent through our e-signature service: 140 seats, $42 per seat per
+month for year one, $43.26 for years two and three, SSO included, starting 1 April 2026.
+
+---
+From: e-signature service
+To: Dana Whitfield
+Date: 19 February 2026
+Subject: Completed: Globex order form
+
+Priya Raman (Globex) and Dana Whitfield (Acme Analytics) have signed the document.
