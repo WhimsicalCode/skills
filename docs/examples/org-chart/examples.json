@@ -1,0 +1,69 @@
+{
+  "sample": "acme-robotics-team.txt",
+  "examples": [
+    {
+      "id": "acme-hr-export",
+      "title": "Org chart from an HR export, with everyone's photo",
+      "caption": "A fictional company's 74-person HR export becomes one chart: the CEO's six direct reports side by side and everyone else in columns under their manager, coloured by department with a key. The person marked as having left is out, and the eight people without a photo in the export show their initials.",
+      "prompt": "Here's our people export from our HR tool, acme-hr-export.csv: make an org chart of Acme in Whimsical, with everyone's photo",
+      "input": {
+        "name": "acme-hr-export.csv, a fictional HR export",
+        "file": "acme-hr-export.csv"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 4.4,
+      "board": "https://whimsical.com/KAZN5Mu97bt22S4mo9tFLB",
+      "alt": "An org chart of a fictional 74-person company: the CEO over six direct reports, each with their team in columns below, every card with a photo or initials, a name and a title, coloured by department, with a colour key above",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "acme-engineering-org",
+      "title": "One team's org chart from a company export",
+      "caption": "Asked for just the engineering org, the agent drew the VP Engineering's 19 people from the same export: three engineering managers side by side, each with their engineers in a column, and the one contractor's card dashed.",
+      "prompt": "From acme-hr-export.csv, make an org chart of just the engineering org, under the VP Engineering",
+      "input": {
+        "name": "acme-hr-export.csv, a fictional HR export",
+        "file": "acme-hr-export.csv"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.5,
+      "board": "https://whimsical.com/WjbCpvPNhLAuadTDFn54B",
+      "alt": "An engineering org chart: the VP Engineering over three engineering managers for mobile, payments and platform, each with four to six engineers in a column below, every card with a photo or initials, and one contractor's card dashed",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "acme-robotics-pasted-list",
+      "title": "Org chart from a list pasted in a chat",
+      "caption": "Ten lines typed in a chat become a small company's chart: the CEO over the CTO, the Head of Design and the VP Sales. The list named no departments, so the agent inferred them from the titles and said so; the contractor and the open Product Designer role have dashed cards.",
+      "prompt": "Make an org chart of this team in Whimsical: (the ten lines of acme-robotics-team.txt)",
+      "input": {
+        "name": "acme-robotics-team.txt, a fictional team",
+        "file": "acme-robotics-team.txt"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.7,
+      "board": "https://whimsical.com/E8DQ9cHtiaVjxeUT8eJGy7",
+      "alt": "A small org chart: the CEO over the CTO, the Head of Design and the VP Sales; the CTO over an engineering manager with two engineers, the Head of Design over a dashed open role for a Product Designer, and the VP Sales over two account executives, one of them a contractor with a dashed card",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "initech-excel-export",
+      "title": "Org chart from an Excel export",
+      "caption": "A 21-row Excel export from an HR tool, matched by supervisor ID: 20 active people over five levels and four departments plus the CEO. The agent converted the file itself, left out the one inactive person, and read \"Freelance\" as contractor, so two cards are dashed.",
+      "prompt": "Make an org chart of Initech from our Personio export, initech-personio-export.xlsx",
+      "input": {
+        "name": "initech-personio-export.xlsx, a fictional Personio export",
+        "file": "initech-personio-export.xlsx"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.3,
+      "board": "https://whimsical.com/PJ68hDPy4ZMKZ4AMPMR3ng",
+      "alt": "An org chart of a fictional 20-person company: the CEO over the COO, the CTO and the VP Product, with operations, support, engineering and product teams below, coloured by department, and two freelancers' cards dashed",
+      "date": "2026-12-15"
+    }
+  ]
+}
