@@ -2,7 +2,6 @@
 # Each one leaves this list in the pull request that adds them. Don't add a skill to it: a new skill
 # comes with its examples and questions.
 app-wireframe
-architecture-diagram
 code-to-flowchart
 markdown-diagram
 org-chart
