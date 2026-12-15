@@ -213,6 +213,18 @@ Make a swimlane process map of the onboarding process in onboarding-kickoff.txt,
 
 Made from [onboarding-kickoff.txt, a fictional meeting transcript](examples/process-map/onboarding-kickoff.txt) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/QJmiK4ZxF3pGLVmbFpDiWW)
 
+### The Rust RFC process from its public README
+
+[![A wide swimlane diagram of the Rust RFC process in five lanes, RFC author, community and stakeholders, sub-team, implementer and Not said who, from the idea through the pull request, the final comment period and merging, to the feature landing in Rust, with dashed red boxes where the README doesn't say what happens](examples/process-map/rust-rfc-process.png)](https://whimsical.com/U3AbCwVFi3GhqAW8nZAY2K)
+
+The Rust project's README on proposing language changes becomes five lanes and 35 steps, from the idea to the feature shipping, with the final comment period, its ten-day wait and the ways back to revise. Four steps land in "Not said who", and ten questions list what the README leaves open, like who advertises the comment period.
+
+```text
+Map the Rust RFC process described in rust-rfc-process.md as a swimlane diagram
+```
+
+Made from [the rust-lang/rfcs README](https://github.com/rust-lang/rfcs/blob/21abb49e2d1942abb598e0d0182a8683e1098193/README.md) at commit `21abb49` with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/U3AbCwVFi3GhqAW8nZAY2K)
+
 <!-- End of the examples written by dev/examples.py. -->
 
 ## Which skill to use
