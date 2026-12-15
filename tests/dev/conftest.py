@@ -13,3 +13,12 @@ def trial():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+@pytest.fixture(scope="session")
+def examples():
+    """dev/examples.py as a module."""
+    spec = importlib.util.spec_from_file_location("examples", ROOT / "dev" / "examples.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module

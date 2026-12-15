@@ -2,6 +2,7 @@
 They run over every folder in skills/, so a new skill is covered without new tests.
 """
 import ast
+import importlib.util
 import json
 import re
 import struct
@@ -29,6 +30,18 @@ INSTALL_TABS = ["Claude Code", "Claude apps (claude.ai and the desktop app)",
                 "Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)"]
 # Distribution names whose import name differs.
 IMPORT_NAMES = {"pillow": "PIL"}
+# Skills that don't have their examples and questions yet. Each leaves the list in the pull request that adds
+# them; a new skill never joins it.
+NOT_MIGRATED = {line.strip() for line in (ROOT / "tests" / "repo" / "not_migrated.txt").read_text().splitlines()
+                if line.strip() and not line.startswith("#")}
+MIGRATED = [s for s in OWN_SKILLS if s.name not in NOT_MIGRATED]
+WITH_EXAMPLES = [s for s in OWN_SKILLS if (ROOT / "docs" / "examples" / s.name / "examples.json").is_file()]
+WITHOUT_SCRIPTS = [s for s in OWN_SKILLS if (s / "references" / "without-scripts.md").is_file()]
+MAX_WITHOUT_SCRIPTS = 8000
+CHATGPT_APP = "https://chatgpt.com/apps/whimsical/asdk_app_69c6561277188191a1beac515a4b2ea4"
+_spec = importlib.util.spec_from_file_location("examples", ROOT / "dev" / "examples.py")
+EXAMPLES = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(EXAMPLES)
 
 
 def frontmatter(skill):
@@ -44,6 +57,24 @@ def json_string(value):
         return isinstance(json.loads(value), str)
     except ValueError:
         return False
+
+
+def guide(skill):
+    return (ROOT / "docs" / f"{skill.name}.md").read_text()
+
+
+def section(text, heading):
+    match = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+    return match[1] if match else None
+
+
+def install_tabs(skill):
+    """The tabs a guide's '## Install' has: a ChatGPT one after the Claude apps for a skill with
+    references/without-scripts.md, since ChatGPT can't run scripts."""
+    tabs = list(INSTALL_TABS)
+    if skill in WITHOUT_SCRIPTS:
+        tabs.insert(2, "ChatGPT")
+    return tabs
 
 
 def entry(skill):
@@ -174,13 +205,14 @@ def test_guide_install_matches_the_other_guides(skill):
     install = re.search(r"^## Install\n(.*?)(?=^## |\Z)", guide, re.S | re.M)[1]
     intro, *tabs = re.split(r"^### ", install, flags=re.M)
     tabs = {tab.split("\n", 1)[0]: tab for tab in tabs}
-    assert list(tabs) == INSTALL_TABS, f"'## Install' has these tabs, in this order: {INSTALL_TABS}"
+    expected = install_tabs(skill)
+    assert list(tabs) == expected, f"'## Install' has these tabs, in this order: {expected}"
     servers = entry(skill).get("mcpServers", {})
     assert intro.strip().startswith("The skill needs"), "'## Install' opens with the MCP servers the skill needs"
     for server in servers.values():
         assert f"`{server['url']}`" in intro, f"'## Install' names {server['url']}, from marketplace.json"
 
-    claude_code, claude_apps, others = tabs.values()
+    claude_code, claude_apps, others = tabs[INSTALL_TABS[0]], tabs[INSTALL_TABS[1]], tabs[INSTALL_TABS[2]]
     assert f"npx skills add WhimsicalCode/skills --skill {name} --agent claude-code -g\n" in claude_code
     for server_name, server in servers.items():
         assert f"claude mcp add --transport http --scope user {server_name} {server['url']}\n" in claude_code
@@ -255,3 +287,60 @@ def test_no_em_dashes_in_published_text():
 def test_no_build_or_os_clutter_tracked():
     tracked = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     assert not re.search(r"(__pycache__|\.DS_Store|\.pyc$)", tracked, re.M)
+
+
+def test_not_migrated_lists_only_own_skills():
+    unknown = NOT_MIGRATED - {s.name for s in OWN_SKILLS}
+    assert not unknown, f"tests/repo/not_migrated.txt names skills that aren't here: {sorted(unknown)}"
+
+
+@pytest.mark.parametrize("skill", WITH_EXAMPLES, ids=lambda p: p.name)
+def test_examples_file_is_valid(skill):
+    # While a skill is being migrated, its examples only need to be valid; once it is, test_has_examples
+    # checks them all. CONVENTIONS.md, "Examples and questions".
+    assert EXAMPLES.problems(skill.name, ROOT, strict=False) == []
+
+
+@pytest.mark.parametrize("skill", MIGRATED, ids=lambda p: p.name)
+def test_has_examples(skill):
+    found = EXAMPLES.problems(skill.name, ROOT)
+    assert not found, "\n".join(found)
+
+
+@pytest.mark.parametrize("skill", MIGRATED, ids=lambda p: p.name)
+def test_has_questions(skill):
+    text = guide(skill)
+    headings = re.findall(r"^## (.+)$", text, re.M)
+    assert "Examples" in headings and headings.index("Use it") < headings.index("Examples") \
+        < headings.index("How it works"), "'## Examples' goes between '## Use it' and '## How it works'"
+    assert "Questions" in headings and headings.index("Questions") < headings.index("Privacy"), \
+        "the guide has '## Questions', before '## Privacy'"
+    questions = re.split(r"^### ", section(text, "Questions"), flags=re.M)[1:]
+    assert 6 <= len(questions) <= 8, f"'## Questions' has 6 to 8 '### ' questions, not {len(questions)}"
+    for question in questions:
+        heading, _, answer = question.partition("\n")
+        assert heading.rstrip().endswith("?"), f"'### {heading}' is a question"
+        assert answer.strip(), f"'### {heading}' has an answer"
+
+
+@pytest.mark.parametrize("skill", WITHOUT_SCRIPTS, ids=lambda p: p.name)
+def test_without_scripts_version(skill):
+    # For agents that can't run the skill's scripts, like ChatGPT. CONVENTIONS.md, "Without scripts".
+    text = (skill / "references" / "without-scripts.md").read_text()
+    assert len(text) <= MAX_WITHOUT_SCRIPTS, \
+        f"references/without-scripts.md is at most {MAX_WITHOUT_SCRIPTS} characters"
+    assert "references/without-scripts.md" in (skill / "SKILL.md").read_text(), \
+        "SKILL.md says to follow references/without-scripts.md when the agent can't run Python"
+    data = EXAMPLES.load(skill.name, ROOT) or {}
+    assert data.get("sample"), f"docs/examples/{skill.name}/examples.json names a 'sample' to try it with"
+    chatgpt = re.search(r"^### ChatGPT\n(.*?)(?=^### |\Z)", section(guide(skill), "Install"), re.S | re.M)[1]
+    raw = f"https://raw.githubusercontent.com/WhimsicalCode/skills/main/skills/{skill.name}/references/without-scripts.md"
+    assert f"""ChatGPT can't run the skill's scripts, so it follows the skill's steps for agents without them,
+[`without-scripts.md`](../skills/{skill.name}/references/without-scripts.md).
+
+1. In ChatGPT, connect the [Whimsical app]({CHATGPT_APP}).
+2. Start a chat with this line, followed by what to work from:
+
+```text
+Follow {raw}
+```""" in chatgpt, "the ChatGPT tab reads as every other guide's; CONVENTIONS.md, 'Without scripts', has it"
