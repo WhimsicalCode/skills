@@ -303,15 +303,30 @@ def cmd_write(args):
         print(f"Note: a finished skill has {MIN_EXAMPLES} or {MAX_EXAMPLES} examples; this one has {count}.")
 
 
+def not_migrated(root=ROOT):
+    """The skills tests/repo/not_migrated.txt lists: their examples only need to be valid so far."""
+    path = root / "tests" / "repo" / "not_migrated.txt"
+    lines = path.read_text().splitlines() if path.is_file() else []
+    return {line.strip() for line in lines if line.strip() and not line.startswith("#")}
+
+
 def cmd_check(args):
     skills = args.skills or sorted(p.parent.name for p in (ROOT / "docs" / "examples").glob("*/examples.json"))
+    pending = not_migrated()
     found = []
     for skill in skills:
         known(skill)
-        found += problems(skill)
+        found += problems(skill, strict=skill not in pending)
     if found:
         fail("\n  ".join(["the examples need work:", *found]))
-    print(f"Examples are in order for {', '.join(skills) or 'no skill yet'}.")
+    done = [s for s in skills if s not in pending]
+    started = [s for s in skills if s in pending]
+    if done:
+        print(f"Examples are in order for {', '.join(done)}.")
+    if started:
+        print(f"Valid so far, not finished (tests/repo/not_migrated.txt): {', '.join(started)}.")
+    if not skills:
+        print("No skill has examples yet.")
 
 
 def main(argv=None):

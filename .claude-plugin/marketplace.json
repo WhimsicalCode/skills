@@ -196,7 +196,7 @@
     },
     {
       "name": "process-map",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Turn an SOP, Slack thread or meeting transcript into a swimlane diagram in Whimsical: every role, decision point and hand-off, and what the source leaves out.",
       "source": "./",
       "strict": false,
@@ -219,8 +219,8 @@
     },
     {
       "name": "architecture-diagram",
-      "version": "0.1.0",
-      "description": "AI architecture diagram generator for your repo: your agent reads Terraform, docker-compose or Kubernetes and draws your services, databases, queues and data flows on an editable Whimsical board, with AWS, Azure and Google Cloud icons.",
+      "version": "0.1.1",
+      "description": "AI architecture diagram generator for your repo: reads Terraform, docker-compose or Kubernetes and draws your services, data stores and data flows on an editable Whimsical board.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/architecture-diagram"],
