@@ -104,8 +104,8 @@
     },
     {
       "name": "code-to-flowchart",
-      "version": "0.1.0",
-      "description": "Turn any function into an editable flowchart in Whimsical: every decision, loop, early return and error path, in plain words. Name a function in your repository, point at a file, or paste code in any language or a Mermaid diagram.",
+      "version": "0.1.1",
+      "description": "Turn any function, in any language, into an editable flowchart in Whimsical: every decision, loop, early return and error path, in plain words.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/code-to-flowchart"],

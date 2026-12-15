@@ -2,16 +2,17 @@
 
 # Code to Flowchart
 
-Turn code into a flowchart in [Whimsical](https://whimsical.com). Name a function in your
-repository, point at a file or paste some code, in any language, and your agent draws every
-decision, loop, early return and error path as an editable flowchart, each step in plain words,
-so anyone can follow what the code does.
+Code to Flowchart is an AI agent skill that turns any function, in any language, into an
+editable flowchart in [Whimsical](https://whimsical.com): every decision, loop, early return and
+error path, each step in plain words. Name a function in your repository, point at a file or
+paste some code in Claude Code, Cursor, Codex or another agent, so anyone can follow what the
+code does.
 
 ```text
 Make a flowchart of place_order in src/checkout.py
 ```
 
-![The checkout of a fictional shop as a flowchart, left to right: from the pink start, yellow decisions check the cart and the customer, a grey box holds the loop over the cart's items with its dotted orange arrow back, the order is priced and the payment method chosen, a second box holds up to 3 payment attempts, and the main path runs on to the green return, with red arrows off it for each refusal and error](code-to-flowchart.png)
+[![A left-to-right flowchart of a Python checkout function: a pink start, yellow decisions for the cart and the customer, a loop over the cart's items, the payment method chosen, a retry group for up to three payment attempts, and a green return, with red ends for each refusal and error](examples/code-to-flowchart/checkout-python.png)](https://whimsical.com/QN6NYy92vnhToidd2UBP42)
 
 Your agent reads the function, writes down its flow step by step with the lines each step stands
 for, checks that it covered every branch of the code, and draws it on a new board: the path the
@@ -149,6 +150,72 @@ Start your agent in a copy of this repository and ask:
 Make a flowchart of place_order in docs/examples/code-to-flowchart/checkout.py, and of price_order
 ```
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/code-to-flowchart/examples.json: change that file, then run `uv run dev/examples.py write code-to-flowchart`. -->
+
+### Python function flowchart: a shop's checkout
+
+[![A left-to-right flowchart of a Python checkout function: a pink start, yellow decisions for the cart and the customer, a loop over the cart's items, the payment method chosen, a retry group for up to three payment attempts, and a green return, with red ends for each refusal and error](examples/code-to-flowchart/checkout-python.png)](https://whimsical.com/QN6NYy92vnhToidd2UBP42)
+
+place_order from a shop's checkout, left to right: the guards that refuse an empty cart or an unknown customer, the loop that skips and trims items, the payment method chosen, up to three payment tries, and the order saved and confirmed. Each refusal and error branches off the main path in red.
+
+```text
+Make a flowchart of place_order in checkout.py
+```
+
+Made from [checkout.py, a fictional shop's code](examples/code-to-flowchart/checkout.py) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/QN6NYy92vnhToidd2UBP42)
+
+### Python flowchart of how the requests library follows redirects
+
+[![A wide flowchart of the requests library's redirect handling: a loop while the response is a redirect, reading and releasing the response, checking the redirect limit, building the new URL, rebuilding the method, headers, cookies, proxies and authentication as calls to other functions, and sending the next request](examples/code-to-flowchart/requests-redirects.png)](https://whimsical.com/FK8krhdrYmMu11eJ655DsV)
+
+resolve_redirects from the requests library: for each redirect, it reads and releases the old response, works out the new URL, rebuilds the method, headers, cookies, proxies and login details, and sends the next request. The agent noted that in request-only mode the loop keeps the same URL.
+
+```text
+Make a flowchart of resolve_redirects in requests/sessions.py
+```
+
+Made from [psf/requests, sessions.py](https://github.com/psf/requests/blob/76dfda3dbbe33933fa68700320ad889a3b97aa6a/src/requests/sessions.py) at commit `76dfda3` with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/FK8krhdrYmMu11eJ655DsV)
+
+### Go flowchart of Server.Serve in net/http
+
+[![A wide flowchart of Go's http Server.Serve: decisions on the kind of listener and HTTP/2 setup, checks that the server isn't shutting down, then an accept loop that waits for the next connection, retries temporary errors with a growing delay, returns when the server closes, and serves each accepted connection in the background](examples/code-to-flowchart/go-http-serve.png)](https://whimsical.com/BSnM5XeBhW4zmbDPeZM41C)
+
+Go's HTTP server loop, from the standard library: the listener and HTTP/2 set up, the checks before accepting, then the accept loop, which waits longer after each temporary network error, up to a second, and serves each connection in the background.
+
+```text
+Make a flowchart of the Serve method of Server in go/server.go
+```
+
+Made from [golang/go, net/http/server.go](https://github.com/golang/go/blob/51b09dc77e63b9fa0ec312f11af3e5fb318cc5f2/src/net/http/server.go) at commit `51b09dc` with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/BSnM5XeBhW4zmbDPeZM41C)
+
+### JavaScript flowchart of a retry function
+
+[![A left-to-right flowchart of a JavaScript retry function: option checks, a check for cancellation, a loop of attempts that runs the user's function, hands each failure to a callback, and either returns the result, retries, or throws one of several errors](examples/code-to-flowchart/p-retry-javascript.png)](https://whimsical.com/C4P4PAGu8jJhkPWLePs3fa)
+
+pRetry from the p-retry package: options checked, a cancelled call stopped early, then attempts in a loop, each failure handed to a callback that throws, retries or retries without counting it. Seven ways to end, one return and six errors, and the agent pointed out one error the code can never reach.
+
+```text
+Make a flowchart of pRetry in p-retry/index.js
+```
+
+Made from [sindresorhus/p-retry, index.js](https://github.com/sindresorhus/p-retry/blob/ac3c4cdb7f015e1f71825e4274e2323a49b615eb/index.js) at commit `ac3c4cd` with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/C4P4PAGu8jJhkPWLePs3fa)
+
+### A Mermaid flowchart, made editable
+
+[![A top-down flowchart of a deploy pipeline: push to main, tests, image build and scan, staging and smoke tests, a check for Friday afternoon, deploy to production and an error-rate check, with rollbacks and notifications on each failure](examples/code-to-flowchart/mermaid-pipeline.png)](https://whimsical.com/6wPVjWAqLM4pbEFcgtikwD)
+
+A deploy pipeline written in Mermaid, put on a board as it is: tests, an image scan, staging with smoke tests, a rule against Friday afternoon releases, and rollbacks, now an editable Whimsical flowchart to restyle and change.
+
+```text
+Turn the Mermaid flowchart in deploy-pipeline.mmd into a Whimsical flowchart
+```
+
+Made from [deploy-pipeline.mmd, a fictional Mermaid flowchart](examples/code-to-flowchart/deploy-pipeline.mmd) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/6wPVjWAqLM4pbEFcgtikwD)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## How it works
 
 ![How it works: a function, a file or pasted code goes to your agent, which writes function.json with its steps and links and their lines; codeflow.py check and build turn it into function.chart.json, which Whimsical draws on a new board](how-it-works/code-to-flowchart.png)
@@ -171,10 +238,58 @@ The script uses only Python's standard library and never calls Whimsical or any 
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it on the example above in
-Claude Code: it charted both functions with every branch, in under two minutes. Not yet in Codex
-or other agents, or on real code in other languages. If something breaks, please
-[open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+This is a new project, written mostly by coding agents. The examples above were made in Claude Code
+(Opus 5.5), on Python, Go and JavaScript from three open-source projects, a fictional checkout and
+a Mermaid flowchart, each in under two minutes. Not yet tried in Codex or other agents. If
+something breaks, please [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI generate a flowchart from code?
+
+Yes. Code to Flowchart has an AI agent such as Claude Code, Cursor or Codex read a function in
+your repository, or code you paste, and draw every decision, loop, early return and error path
+as an editable Whimsical flowchart, each step in plain words rather than code.
+
+### Which programming languages does it work with?
+
+Any language your agent can read: Python, JavaScript and TypeScript, Go, Java, C#, Ruby, PHP,
+Rust and more. Code to Flowchart charts what the code does, not its syntax, so the same shapes
+and colours mean the same thing in every language.
+
+### Can it turn a Mermaid flowchart into an editable diagram?
+
+Yes. Give Code to Flowchart a Mermaid flowchart, or another Mermaid diagram Whimsical draws, like
+a state or class diagram, and it goes on the board as it is, as an editable Whimsical flowchart
+you can restyle and change.
+
+### Does it miss branches?
+
+Code to Flowchart checks it covered every branch of the code before drawing: each step keeps the
+lines it stands for, and its script lists the `if`, `else`, `except` and loop lines no step
+covers, so the agent adds them or says why they're left out.
+
+### What about a function that calls other functions?
+
+A call to another function of your code is a dashed blue box on the flowchart. Ask for that
+function too, and Code to Flowchart draws it as its own flowchart, on the same board or another.
+
+### Can I use it in ChatGPT or Claude?
+
+In Claude, yes: upload the skill's zip and connect Whimsical, then paste the code. It's built for
+agents that can read your repository, such as Claude Code, Cursor and Codex. In ChatGPT, connect
+the Whimsical app and ask for a flowchart of the code you paste.
+
+### Can I edit the flowchart afterwards?
+
+Yes. The flowchart is a regular Whimsical board, so you can move, reword and restyle its steps, or
+ask your agent to change it. Run the skill again after the code changes to draw a new version.
+
+### What does Code to Flowchart cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 

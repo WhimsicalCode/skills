@@ -1,0 +1,15 @@
+flowchart TD
+  A[Push to main] --> B{Tests pass?}
+  B -- No --> C[Notify the author] --> Z[Stop]
+  B -- Yes --> D[Build the image]
+  D --> E{Image scan clean?}
+  E -- No --> F[Open a security ticket] --> Z
+  E -- Yes --> G[Deploy to staging]
+  G --> H{Smoke tests pass?}
+  H -- No --> I[Roll back staging] --> C
+  H -- Yes --> J{Friday after 3pm?}
+  J -- Yes --> K[Wait for Monday] --> L
+  J -- No --> L[Deploy to production]
+  L --> M{Error rate up?}
+  M -- Yes --> N[Roll back production] --> C
+  M -- No --> O[Done]
