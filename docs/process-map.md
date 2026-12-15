@@ -173,6 +173,48 @@ Turn the Slack thread in refund-thread.txt into a process map of how refunds wor
 Make a swimlane process map of the onboarding process in onboarding-kickoff.txt, and write it up as an SOP
 ```
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/process-map/examples.json: change that file, then run `uv run dev/examples.py write process-map`. -->
+
+### Purchase request process from an SOP
+
+[![A swimlane diagram of a purchase request process in seven lanes, from the requester, the ERP and the line manager to Finance, the CFO, Procurement and the supplier, with two threshold decisions, a dotted arrow back for a rejected request, and dashed red boxes where the SOP doesn't say what happens](examples/process-map/purchase-requests-sop.png)](https://whimsical.com/RVdtTcPo4agbCxYZZbb7j5)
+
+A two-page purchase request SOP becomes seven lanes, from the requester to the supplier, with both spending thresholds as decisions and a dotted arrow back when a manager rejects a request. Dashed red boxes mark the two outcomes the SOP never states, and six more questions for its owner sit above the map.
+
+```text
+Map our purchase request process from purchase-requests.md as a swimlane diagram
+```
+
+Made from [purchase-requests.md, a fictional SOP](examples/process-map/purchase-requests.md) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/RVdtTcPo4agbCxYZZbb7j5)
+
+### Refund process from a Slack thread
+
+[![A swimlane diagram of a refund process in four lanes, customer, support, refund approver and senior approver, with decisions for an open payment dispute, a charge under 30 days, an amount under 1,000 EUR and payment by invoice, and dashed red boxes for what the thread leaves out](examples/process-map/refund-slack-thread.png)](https://whimsical.com/SyJe5f7JJQi1bEJZsUEfQw)
+
+A Slack thread where three people explain refunds between other messages becomes a four-lane map: the dispute check first, the 30-day rule, the 1,000 EUR threshold and the bank transfer for invoices. The nine open questions above it include the one the thread asked and never answered: who tells the customer.
+
+```text
+Turn the Slack thread in refund-thread.txt into a process map of how refunds work
+```
+
+Made from [refund-thread.txt, a fictional Slack thread](examples/process-map/refund-thread.txt) with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/SyJe5f7JJQi1bEJZsUEfQw)
+
+### Customer onboarding from a meeting transcript, with its SOP
+
+[![A swimlane diagram of enterprise customer onboarding in five lanes, sales, customer success, solutions, customer and legal, with two starting points, single sign-on set up in parallel with admin training, a 30-day wait before a health check, and dashed red boxes for what the meeting left open](examples/process-map/onboarding-meeting-transcript.png)](https://whimsical.com/QJmiK4ZxF3pGLVmbFpDiWW)
+
+A meeting transcript about enterprise onboarding becomes five lanes with two starts: the signed contract, and the security questionnaire a customer can send at any time. Single sign-on setup runs alongside the admin training, and the written SOP sits on a second page of the same file.
+
+```text
+Make a swimlane process map of the onboarding process in onboarding-kickoff.txt, and write it up as an SOP
+```
+
+Made from [onboarding-kickoff.txt, a fictional meeting transcript](examples/process-map/onboarding-kickoff.txt) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/QJmiK4ZxF3pGLVmbFpDiWW)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## Which skill to use
 
 - **Process Map** maps a process people follow, across roles and teams, from something written

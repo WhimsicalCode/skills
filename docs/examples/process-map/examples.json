@@ -1,4 +1,44 @@
 {
   "sample": "refund-thread.txt",
-  "examples": []
+  "examples": [
+    {
+      "id": "purchase-requests-sop",
+      "title": "Purchase request process from an SOP",
+      "caption": "A two-page purchase request SOP becomes seven lanes, from the requester to the supplier, with both spending thresholds as decisions and a dotted arrow back when a manager rejects a request. Dashed red boxes mark the two outcomes the SOP never states, and six more questions for its owner sit above the map.",
+      "prompt": "Map our purchase request process from purchase-requests.md as a swimlane diagram",
+      "input": {"name": "purchase-requests.md, a fictional SOP", "file": "purchase-requests.md"},
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.4,
+      "board": "https://whimsical.com/RVdtTcPo4agbCxYZZbb7j5",
+      "alt": "A swimlane diagram of a purchase request process in seven lanes, from the requester, the ERP and the line manager to Finance, the CFO, Procurement and the supplier, with two threshold decisions, a dotted arrow back for a rejected request, and dashed red boxes where the SOP doesn't say what happens",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "refund-slack-thread",
+      "title": "Refund process from a Slack thread",
+      "caption": "A Slack thread where three people explain refunds between other messages becomes a four-lane map: the dispute check first, the 30-day rule, the 1,000 EUR threshold and the bank transfer for invoices. The nine open questions above it include the one the thread asked and never answered: who tells the customer.",
+      "prompt": "Turn the Slack thread in refund-thread.txt into a process map of how refunds work",
+      "input": {"name": "refund-thread.txt, a fictional Slack thread", "file": "refund-thread.txt"},
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.5,
+      "board": "https://whimsical.com/SyJe5f7JJQi1bEJZsUEfQw",
+      "alt": "A swimlane diagram of a refund process in four lanes, customer, support, refund approver and senior approver, with decisions for an open payment dispute, a charge under 30 days, an amount under 1,000 EUR and payment by invoice, and dashed red boxes for what the thread leaves out",
+      "date": "2026-12-14"
+    },
+    {
+      "id": "onboarding-meeting-transcript",
+      "title": "Customer onboarding from a meeting transcript, with its SOP",
+      "caption": "A meeting transcript about enterprise onboarding becomes five lanes with two starts: the signed contract, and the security questionnaire a customer can send at any time. Single sign-on setup runs alongside the admin training, and the written SOP sits on a second page of the same file.",
+      "prompt": "Make a swimlane process map of the onboarding process in onboarding-kickoff.txt, and write it up as an SOP",
+      "input": {"name": "onboarding-kickoff.txt, a fictional meeting transcript", "file": "onboarding-kickoff.txt"},
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.4,
+      "board": "https://whimsical.com/QJmiK4ZxF3pGLVmbFpDiWW",
+      "alt": "A swimlane diagram of enterprise customer onboarding in five lanes, sales, customer success, solutions, customer and legal, with two starting points, single sign-on set up in parallel with admin training, a 30-day wait before a health check, and dashed red boxes for what the meeting left open",
+      "date": "2026-12-14"
+    }
+  ]
 }
