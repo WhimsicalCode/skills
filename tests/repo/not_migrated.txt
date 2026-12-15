@@ -6,7 +6,6 @@ architecture-diagram
 code-to-flowchart
 markdown-diagram
 org-chart
-process-map
 renewal-timeline
 sequence-diagram
 tech-tree

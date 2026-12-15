@@ -2,12 +2,10 @@
 
 # Process Map and Swimlane Diagram
 
-Process Map is an AI agent skill that turns a written process into a swimlane diagram in
-[Whimsical](https://whimsical.com). Give Claude Code, Cursor, Codex or another agent an SOP, a
-Slack thread or a meeting transcript, and it maps who does what: a lane for each role, team or
-system, every step and decision point with its branches, the hand-offs between lanes and the
-waits, as an editable flowchart. Where the source doesn't say what happens, the map shows a gap
-to fill in, not a guess.
+Process Map is an AI agent skill that turns an SOP, a Slack thread or a meeting transcript into
+an editable swimlane diagram in [Whimsical](https://whimsical.com): a lane for each role, every
+decision and hand-off, and the waits. Use it in Claude, ChatGPT, Cursor, Codex or another agent.
+Where the source doesn't say what happens, the map shows a gap to fill in, not a guess.
 
 ```text
 Map our purchase request process from purchase-requests.md as a swimlane diagram
@@ -102,6 +100,21 @@ Not tested there yet. If you try it, please
 
 Then paste the SOP, the thread or the transcript into the chat, or attach the file.
 
+### ChatGPT
+
+ChatGPT can't run the skill's scripts, so it follows the skill's steps for agents without them,
+[`without-scripts.md`](../skills/process-map/references/without-scripts.md).
+
+1. In ChatGPT, connect the [Whimsical app](https://chatgpt.com/apps/whimsical/asdk_app_69c6561277188191a1beac515a4b2ea4).
+2. Start a chat with this line, followed by what to work from:
+
+```text
+Follow https://raw.githubusercontent.com/WhimsicalCode/skills/main/skills/process-map/references/without-scripts.md
+```
+
+Then paste the SOP, the thread or the transcript. The map follows the same rules, without the
+script's checks against the source.
+
 ### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
 
 With [Node.js](https://nodejs.org) installed, run this in a terminal:
@@ -160,6 +173,60 @@ Turn the Slack thread in refund-thread.txt into a process map of how refunds wor
 Make a swimlane process map of the onboarding process in onboarding-kickoff.txt, and write it up as an SOP
 ```
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/process-map/examples.json: change that file, then run `uv run dev/examples.py write process-map`. -->
+
+### Purchase request process from an SOP
+
+[![A swimlane diagram of a purchase request process in seven lanes, from the requester, the ERP and the line manager to Finance, the CFO, Procurement and the supplier, with two threshold decisions, a dotted arrow back for a rejected request, and dashed red boxes where the SOP doesn't say what happens](examples/process-map/purchase-requests-sop.png)](https://whimsical.com/RVdtTcPo4agbCxYZZbb7j5)
+
+A two-page purchase request SOP becomes seven lanes, from the requester to the supplier, with both spending thresholds as decisions and a dotted arrow back when a manager rejects a request. Dashed red boxes mark the two outcomes the SOP never states, and six more questions for its owner sit above the map.
+
+```text
+Map our purchase request process from purchase-requests.md as a swimlane diagram
+```
+
+Made from [purchase-requests.md, a fictional SOP](examples/process-map/purchase-requests.md) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/RVdtTcPo4agbCxYZZbb7j5)
+
+### Refund process from a Slack thread
+
+[![A swimlane diagram of a refund process in four lanes, customer, support, refund approver and senior approver, with decisions for an open payment dispute, a charge under 30 days, an amount under 1,000 EUR and payment by invoice, and dashed red boxes for what the thread leaves out](examples/process-map/refund-slack-thread.png)](https://whimsical.com/SyJe5f7JJQi1bEJZsUEfQw)
+
+A Slack thread where three people explain refunds between other messages becomes a four-lane map: the dispute check first, the 30-day rule, the 1,000 EUR threshold and the bank transfer for invoices. The nine open questions above it include the one the thread asked and never answered: who tells the customer.
+
+```text
+Turn the Slack thread in refund-thread.txt into a process map of how refunds work
+```
+
+Made from [refund-thread.txt, a fictional Slack thread](examples/process-map/refund-thread.txt) with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/SyJe5f7JJQi1bEJZsUEfQw)
+
+### Customer onboarding from a meeting transcript, with its SOP
+
+[![A swimlane diagram of enterprise customer onboarding in five lanes, sales, customer success, solutions, customer and legal, with two starting points, single sign-on set up in parallel with admin training, a 30-day wait before a health check, and dashed red boxes for what the meeting left open](examples/process-map/onboarding-meeting-transcript.png)](https://whimsical.com/QJmiK4ZxF3pGLVmbFpDiWW)
+
+A meeting transcript about enterprise onboarding becomes five lanes with two starts: the signed contract, and the security questionnaire a customer can send at any time. Single sign-on setup runs alongside the admin training, and the written SOP sits on a second page of the same file.
+
+```text
+Make a swimlane process map of the onboarding process in onboarding-kickoff.txt, and write it up as an SOP
+```
+
+Made from [onboarding-kickoff.txt, a fictional meeting transcript](examples/process-map/onboarding-kickoff.txt) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/QJmiK4ZxF3pGLVmbFpDiWW)
+
+### The Rust RFC process from its public README
+
+[![A wide swimlane diagram of the Rust RFC process in five lanes, RFC author, community and stakeholders, sub-team, implementer and Not said who, from the idea through the pull request, the final comment period and merging, to the feature landing in Rust, with dashed red boxes where the README doesn't say what happens](examples/process-map/rust-rfc-process.png)](https://whimsical.com/U3AbCwVFi3GhqAW8nZAY2K)
+
+The Rust project's README on proposing language changes becomes five lanes and 35 steps, from the idea to the feature shipping, with the final comment period, its ten-day wait and the ways back to revise. Four steps land in "Not said who", and ten questions list what the README leaves open, like who advertises the comment period.
+
+```text
+Map the Rust RFC process described in rust-rfc-process.md as a swimlane diagram
+```
+
+Made from [the rust-lang/rfcs README](https://github.com/rust-lang/rfcs/blob/21abb49e2d1942abb598e0d0182a8683e1098193/README.md) at commit `21abb49` with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/U3AbCwVFi3GhqAW8nZAY2K)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## Which skill to use
 
 - **Process Map** maps a process people follow, across roles and teams, from something written
@@ -174,43 +241,6 @@ To learn more about the maps themselves, Whimsical's guides cover
 [how to map a process](https://whimsical.com/learn/guides/how-to-map-a-process),
 [service blueprints](https://whimsical.com/learn/guides/service-blueprint) and
 [how to write an SOP](https://whimsical.com/learn/guides/standard-operating-procedure).
-
-## Questions
-
-**Can AI turn a written process into a flowchart with decision points and swimlanes?**
-Yes. With this skill, an AI agent such as Claude Code, Cursor or Codex reads the process (an SOP,
-a how-to, a Slack thread, an email chain, a meeting transcript or a description you type) and
-draws it in Whimsical as a swimlane flowchart: a lane per role, team or system, each decision
-point with its branches labelled, and the hand-offs between lanes. It's an editable board, not
-an image.
-
-**What's the difference between a process map, a swimlane diagram and a workflow diagram?**
-They overlap. A process map or workflow diagram shows the steps of a process in order; a
-swimlane diagram, or cross-functional flowchart, adds a lane for each role or team, so you see
-who does each step and where the work changes hands. This skill draws the swimlane kind.
-Whimsical's guide on [how to map a process](https://whimsical.com/learn/guides/how-to-map-a-process)
-compares them.
-
-**Does the agent make up the parts the source leaves out?**
-No. A branch with no outcome becomes a dashed red box saying what's missing, a step nobody is
-named for goes in a lane called "Not said who", and the board lists the open questions. Its
-script checks the map against the source and points out decisions, waits and approvals the
-source mentions that the map leaves out.
-
-**Can it write an SOP from a meeting or a Slack thread?**
-Yes. Ask for the SOP along with the map, and your agent writes the process as a numbered
-procedure, with who does each step, where each decision leads and the open questions, in a doc
-next to the map.
-
-**Can I edit the process map afterwards?**
-Yes. It's a regular Whimsical flowchart, so you can move, rename and restyle its steps and lanes,
-or ask your agent to change it. Your agent also saves the map as Mermaid (`process.mmd`) for a
-repository or a wiki.
-
-**What does it cost?**
-The skill is free and open source (MIT). It needs a Whimsical account, connected through the
-Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
-covers its usage.
 
 ## How it works
 
@@ -237,11 +267,70 @@ The script uses only Python's standard library and never calls Whimsical or any 
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it on the three examples above
-in Claude Code, which mapped each in about a minute and a half, wrote the SOP next to the map when
-asked, and drew the map at the top of this page; and on the SOP and the thread in Codex. Not yet in
-other agents, or on long real-world SOPs. If something breaks, please
+This is a new project, written mostly by coding agents. The examples above were made in Claude Code
+(Opus 5.5), each in one to two minutes. It has also mapped the purchase request SOP in Codex
+(GPT-5.6), and the refund thread as a new user would, from a blank Claude Code set up with the
+install steps above. Without scripts, following `without-scripts.md` with no code run, Claude drew
+the refund thread as the full skill does: the same lanes, steps and open questions. Not yet tried
+on long real-world SOPs. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI turn a written process into a flowchart with swimlanes and decision points?
+
+Yes. Process Map has an AI agent, such as Claude, ChatGPT, Cursor or Codex, read the process (an
+SOP, a how-to, a Slack thread, an email chain, a meeting transcript or a description you type)
+and draw it in Whimsical as a swimlane flowchart: a lane per role, team or system, each decision
+point with its branches labelled, and the hand-offs between lanes. It's an editable board, not an
+image.
+
+### Can I use Process Map in ChatGPT or Claude?
+
+Yes. In Claude, upload the skill's zip and connect Whimsical, then paste or attach the process.
+In ChatGPT, connect the Whimsical app and ask it to follow the skill's steps for agents without
+scripts, as the ChatGPT tab under Install shows. ChatGPT can't run the skill's checks, so the
+map there follows the same rules without them.
+
+### What's the difference between a process map, a swimlane diagram and a workflow diagram?
+
+They overlap. A process map or workflow diagram shows the steps of a process in order; a
+swimlane diagram, or cross-functional flowchart, adds a lane for each role or team, so you see
+who does each step and where the work changes hands. Process Map draws the swimlane kind.
+Whimsical's guide on [how to map a process](https://whimsical.com/learn/guides/how-to-map-a-process)
+compares them.
+
+### Does the agent make up the parts the source leaves out?
+
+No. A branch with no outcome becomes a dashed red box saying what's missing, a step nobody is
+named for goes in a lane called "Not said who", and the board lists the open questions. The
+skill's script checks the map against the source and points out decisions, waits and approvals
+the source mentions that the map leaves out.
+
+### Can Process Map write an SOP from a meeting or a Slack thread?
+
+Yes. Ask for the SOP along with the map, and your agent writes the process as a numbered
+procedure, with who does each step, where each decision leads and the open questions, in a
+Whimsical doc next to the map.
+
+### Can I edit the process map afterwards?
+
+Yes. The map is a regular Whimsical flowchart, so you can move, rename and restyle its steps and
+lanes, or ask your agent to change it. Your agent also saves the map as Mermaid (`process.mmd`)
+for a repository or a wiki.
+
+### Does my process document leave my machine?
+
+Only what goes on the board. Your agent reads the source on your machine or through the tools
+you've connected, and sends Whimsical the steps in short phrases, the roles and the source's
+name, never the full text. In a chat app such as ChatGPT or Claude, what you paste also goes to
+that app, as anything you paste there does.
+
+### What does Process Map cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 

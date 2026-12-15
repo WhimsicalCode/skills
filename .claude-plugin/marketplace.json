@@ -196,7 +196,7 @@
     },
     {
       "name": "process-map",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Turn an SOP, Slack thread or meeting transcript into a swimlane diagram in Whimsical: every role, decision point and hand-off, and what the source leaves out.",
       "source": "./",
       "strict": false,
