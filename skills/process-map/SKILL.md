@@ -5,6 +5,8 @@ description: Turn a written process into a swimlane process map on a new Whimsic
 
 # Process Map
 
+If you can't run Python, follow `references/without-scripts.md` instead.
+
 Turns a written process into a swimlane process map on a new Whimsical board: a lane for each
 role, team or system that takes part, the steps in the lane that does them, each decision with
 its answers, the hand-offs from one lane to the next, the waits, and every way the process ends.
