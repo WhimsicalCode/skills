@@ -127,8 +127,8 @@
     },
     {
       "name": "org-chart",
-      "version": "0.1.2",
-      "description": "Turn your HR tool's export, a spreadsheet or a list of people into an org chart in Whimsical: who reports to whom, coloured by department, compact enough to read even for a whole company.",
+      "version": "0.1.3",
+      "description": "Turn your HR tool's export, a spreadsheet or a list of people into an org chart in Whimsical: who reports to whom, with photos, coloured by department",
       "source": "./",
       "strict": false,
       "skills": ["./skills/org-chart"],

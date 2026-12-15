@@ -1,0 +1,11 @@
+Acme Robotics, 10 people:
+Maya Lin, CEO
+Tom Becker, CTO, reports to Maya
+Sara Okafor, VP Sales, reports to Maya
+Leo Duarte, Head of Design, reports to Maya
+Ana Petrov, Engineering Manager, reports to Tom
+Raj Iyer, Senior Engineer, reports to Ana
+Chloe Weber, Engineer, reports to Ana
+Ben Castillo, Account Executive, reports to Sara
+Ivy Nakamura, Account Executive, reports to Sara (contractor)
+Open role: Product Designer, reports to Leo

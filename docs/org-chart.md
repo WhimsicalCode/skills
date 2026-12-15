@@ -2,16 +2,17 @@
 
 # Org Chart
 
-Turn your company's people into an org chart in [Whimsical](https://whimsical.com). Start from
-your HR tool's export (Rippling, BambooHR, HiBob, Personio, Workday...), a Google Sheet or an
-Excel file, or an HR tool your agent is connected to. Everyone gets a card with their name,
-title and photo, coloured by department, under the person they report to.
+Org Chart is an AI agent skill that turns your HR tool's export, an Excel file, a Google Sheet or
+a list of names into an org chart in [Whimsical](https://whimsical.com), with everyone's photo
+and title, coloured by department. It works from Rippling, BambooHR, HiBob, Personio, Workday
+and other HR tools, in Claude, ChatGPT, Cursor, Codex or another agent. Everyone gets a card under
+the person they report to.
 
 ```text
 Here's our people export from Rippling: make an org chart of Acme in Whimsical
 ```
 
-![Part of a fictional company's org chart: the CTO over the heads of Data and Design and the VP Engineering, whose three engineering managers each have a column of engineers under them, and the VP Marketing's team on the right. Each card has a photo or the person's initials, their name and title, and a colour for their department; a contractor's card is dashed](org-chart.png)
+[![Part of a fictional company's org chart: the CTO over the heads of Data and Design and the VP Engineering, whose three engineering managers each have a column of engineers under them, and the VP Marketing's team on the right. Each card has a photo or the person's initials, their name and title, and a colour for their department; a contractor's card is dashed](org-chart.png)](https://whimsical.com/KAZN5Mu97bt22S4mo9tFLB)
 
 Your agent reads the people and who they report to, checks it for gaps (a manager who isn't in
 the export, two people reporting to each other), shows you what it found, and draws the chart
@@ -136,6 +137,21 @@ Not tested there yet. If you try it, please
 3. Still in **Customize**, under **Connectors**, add Whimsical, and the connector for Google
    Drive, your HR tool or your company's chat if you'll read from it.
 
+### ChatGPT
+
+ChatGPT can't run the skill's scripts, so it follows the skill's steps for agents without them,
+[`without-scripts.md`](../skills/org-chart/references/without-scripts.md).
+
+1. In ChatGPT, connect the [Whimsical app](https://chatgpt.com/apps/whimsical/asdk_app_69c6561277188191a1beac515a4b2ea4).
+2. Start a chat with this line, followed by what to work from:
+
+```text
+Follow https://raw.githubusercontent.com/WhimsicalCode/skills/main/skills/org-chart/references/without-scripts.md
+```
+
+Then paste the list of people, or attach the export. The cards have no photos there, and a big
+company is best drawn one part at a time.
+
 ### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
 
 With [Node.js](https://nodejs.org) installed, run this in a terminal:
@@ -174,6 +190,60 @@ Each chart gets a folder, `org-charts/<name>/`: the agent's reading of the peopl
 (`people.json`) and the layout (`plan.json`). To redraw after a change, ask again: the agent
 updates `people.json` and draws the chart on a new board.
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/org-chart/examples.json: change that file, then run `uv run dev/examples.py write org-chart`. -->
+
+### Org chart from an HR export, with everyone's photo
+
+[![An org chart of a fictional 74-person company: the CEO over six direct reports, each with their team in columns below, every card with a photo or initials, a name and a title, coloured by department, with a colour key above](examples/org-chart/acme-hr-export.png)](https://whimsical.com/KAZN5Mu97bt22S4mo9tFLB)
+
+A fictional company's 74-person HR export becomes one chart: the CEO's six direct reports side by side and everyone else in columns under their manager, coloured by department with a key. The person marked as having left is out, and the eight people without a photo in the export show their initials.
+
+```text
+Here's our people export from our HR tool, acme-hr-export.csv: make an org chart of Acme in Whimsical, with everyone's photo
+```
+
+Made from [acme-hr-export.csv, a fictional HR export](examples/org-chart/acme-hr-export.csv) with Claude Code (Opus 5.5), in about 4 minutes. [Open the board](https://whimsical.com/KAZN5Mu97bt22S4mo9tFLB)
+
+### One team's org chart from a company export
+
+[![An engineering org chart: the VP Engineering over three engineering managers for mobile, payments and platform, each with four to six engineers in a column below, every card with a photo or initials, and one contractor's card dashed](examples/org-chart/acme-engineering-org.png)](https://whimsical.com/WjbCpvPNhLAuadTDFn54B)
+
+Asked for just the engineering org, the agent drew the VP Engineering's 19 people from the same export: three engineering managers side by side, each with their engineers in a column, and the one contractor's card dashed.
+
+```text
+From acme-hr-export.csv, make an org chart of just the engineering org, under the VP Engineering
+```
+
+Made from [acme-hr-export.csv, a fictional HR export](examples/org-chart/acme-hr-export.csv) with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/WjbCpvPNhLAuadTDFn54B)
+
+### Org chart from a list pasted in a chat
+
+[![A small org chart: the CEO over the CTO, the Head of Design and the VP Sales; the CTO over an engineering manager with two engineers, the Head of Design over a dashed open role for a Product Designer, and the VP Sales over two account executives, one of them a contractor with a dashed card](examples/org-chart/acme-robotics-pasted-list.png)](https://whimsical.com/E8DQ9cHtiaVjxeUT8eJGy7)
+
+Ten lines typed in a chat become a small company's chart: the CEO over the CTO, the Head of Design and the VP Sales. The list named no departments, so the agent inferred them from the titles and said so; the contractor and the open Product Designer role have dashed cards.
+
+```text
+Make an org chart of this team in Whimsical: (the ten lines of acme-robotics-team.txt)
+```
+
+Made from [acme-robotics-team.txt, a fictional team](examples/org-chart/acme-robotics-team.txt) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/E8DQ9cHtiaVjxeUT8eJGy7)
+
+### Org chart from an Excel export
+
+[![An org chart of a fictional 20-person company: the CEO over the COO, the CTO and the VP Product, with operations, support, engineering and product teams below, coloured by department, and two freelancers' cards dashed](examples/org-chart/initech-excel-export.png)](https://whimsical.com/PJ68hDPy4ZMKZ4AMPMR3ng)
+
+A 21-row Excel export from an HR tool, matched by supervisor ID: 20 active people over five levels and four departments plus the CEO. The agent converted the file itself, left out the one inactive person, and read "Freelance" as contractor, so two cards are dashed.
+
+```text
+Make an org chart of Initech from our Personio export, initech-personio-export.xlsx
+```
+
+Made from [initech-personio-export.xlsx, a fictional Personio export](examples/org-chart/initech-personio-export.xlsx) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/PJ68hDPy4ZMKZ4AMPMR3ng)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## How it works
 
 ![How it works: an HR export, a sheet, an HR tool or a list goes to your agent, which writes people.json with managers, titles, departments and photos; orgchart.py check and layout turn it into plan.json, and the agent draws it on a new Whimsical board as planned](how-it-works/org-chart.png)
@@ -194,11 +264,65 @@ The script uses only Python's standard library and never calls Whimsical or any 
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it on a fictional company
-of 74 people, exported as CSV: in Claude Code with and without photos, and in Codex without. Not yet on
-a real HR tool's export or MCP server, a Google Sheet, or photos from Slack or Teams: the agent
-reads those with its own tools, and the skill hasn't had a run with them. If something breaks,
-please [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+This is a new project, written mostly by coding agents. The examples above were made in Claude Code
+(Opus 5.5): a fictional 74-person HR export with photos, one team from it, an Excel export and a
+list pasted in a chat, in one to four and a half minutes. Earlier versions ran in Codex on the
+same export, without photos. Without scripts, following `without-scripts.md` with no code run,
+Claude drew the pasted list as the full skill does, without photos. Not yet tried on a real HR
+tool's MCP server, a Google Sheet, or photos from Slack or Teams. If something breaks, please
+[open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI make an org chart from my HR data?
+
+Yes. Org Chart has an AI agent such as Claude, ChatGPT, Cursor or Codex read your HR tool's
+export, a spreadsheet, an HR tool it's connected to or a list you paste, and draw everyone under
+the person they report to on an editable Whimsical board, coloured by department, with photos
+when the source has them.
+
+### Can I make an org chart from Excel or Google Sheets?
+
+Yes, as long as the sheet has a column for each person's manager. Org Chart reads a Google Sheet
+through your agent's Google Drive connector, or the CSV you download from it, and an Excel file
+once it's saved as CSV, which your agent can do for you.
+
+### Can I use Org Chart in ChatGPT or Claude?
+
+Yes. In Claude, upload the skill's zip and connect Whimsical, then paste or attach your list. In
+ChatGPT, connect the Whimsical app and ask it to follow the skill's steps for agents without
+scripts, as the ChatGPT tab under Install shows. Without scripts there are no photos, and big
+companies are best drawn one part at a time.
+
+### Does it work with Rippling, BambooHR, Workday or HiBob?
+
+Yes. Org Chart works with any HR tool that exports a list of people with their managers, such as
+Rippling, BambooHR, HiBob, Personio, Workday, Gusto or Deel. If your agent is connected to the
+tool's MCP server, it can read the people directly.
+
+### How does it show contractors and open roles?
+
+A contractor's card has a dashed border in their department's colour, and an open role is a
+dashed card that says "Open role" with the title being hired for. A key above the chart explains
+the colours and the dashes.
+
+### Can it chart a whole company?
+
+Yes. Org Chart stacks the people with no reports in a column under their manager, so a company of
+a hundred or more stays readable on one board. Past 150 people it offers one part, such as
+someone's organisation, or the top levels.
+
+### Does my HR data leave my machine?
+
+Only what goes on the board: each person's name, title, manager, department and photo. Org Chart
+never reads pay, personal emails, home addresses or birth dates into its files or onto the board,
+and the board goes in your Private section unless you say otherwise.
+
+### What does Org Chart cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 

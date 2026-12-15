@@ -5,6 +5,8 @@ description: Turn a company's people into an org chart on a new Whimsical board,
 
 # Org Chart
 
+If you can't run Python, follow `references/without-scripts.md` instead.
+
 Turns a list of people and their managers into an org chart on a new Whimsical board: a card per
 person with their name and title, coloured by department, managers side by side over the people
 who report to them, and the people with no reports stacked in a column under their manager so
