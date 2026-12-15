@@ -1,0 +1,68 @@
+{
+  "examples": [
+    {
+      "id": "tcp-state-diagram",
+      "title": "TCP's ASCII state diagram from RFC 793, redrawn",
+      "caption": "The most famous ASCII diagram in networking, Figure 6 of RFC 793, replaced in a doc by a clear diagram: every TCP connection state, from CLOSED through LISTEN, SYN SENT and ESTAB to TIME WAIT, with each arrow's event over the action it sends, as the RFC writes them.",
+      "prompt": "Replace the ASCII diagram in tcp-notes/tcp-states.md with a Whimsical diagram",
+      "input": {
+        "name": "RFC 793, Figure 6",
+        "url": "https://www.rfc-editor.org/rfc/rfc793"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.6,
+      "board": "https://whimsical.com/HKiP3dQmmh7qXRAgzPtLn",
+      "alt": "The TCP connection state diagram as a top-down flowchart: CLOSED, LISTEN, SYN SENT, SYN RCVD, ESTAB, FIN WAIT-1, FIN WAIT-2, CLOSING, CLOSE WAIT, LAST-ACK and TIME WAIT, joined by arrows labelled with the event and the action, such as rcv SYN then snd SYN,ACK",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "acme-order-flow",
+      "title": "An ASCII order flow in a README, redrawn",
+      "caption": "A shop's README explained its order flow in dashes, pipes and plus signs. The agent wrote it in Mermaid, had Whimsical draw it, and put the image in the doc with the Mermaid file next to it: the stock check as a decision, the database, the worker, the carrier and the emails.",
+      "prompt": "Replace the ASCII diagram in acme-docs/architecture.md with a Whimsical diagram",
+      "input": {
+        "name": "architecture.md, a fictional README",
+        "file": "architecture.md"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.7,
+      "board": "https://whimsical.com/C134znNi2SwaThppt5H5FY",
+      "alt": "A flowchart of an order: the customer places an order through the Orders API, a stock check sends missing items to a back-order email, otherwise the order is saved, the fulfilment worker books a carrier and the customer gets an on-its-way email",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "shop-er-diagram",
+      "title": "An ER diagram for a README, from the SQL schema",
+      "caption": "Asked to add the database to a README, the agent read the SQL schema and drew an ER diagram: six tables with their columns, keys and types, and the relations between them, from a customer's addresses to an order's items and its payment.",
+      "prompt": "Add an ER diagram of the database in shop-db/db/schema.sql to shop-db/README.md",
+      "input": {
+        "name": "schema.sql, a fictional shop's database",
+        "file": "shop-db"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.8,
+      "board": "https://whimsical.com/V4BbGTJWjAKg7SvEYeeqqy",
+      "alt": "An ER diagram of a shop database: customers, addresses, products, orders, order items and payments, each table with its columns, types and keys, joined by relations labelled has, places, ships to, contains, sold as and paid by",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "ci-pipeline",
+      "title": "A CI pipeline diagram for a contributing guide",
+      "caption": "Drawn from a GitHub Actions workflow for the repository's CONTRIBUTING.md: lint and tests in parallel, the build, the end-to-end tests, then the deploys to staging and production, which run only on main.",
+      "prompt": "Add a diagram of the CI pipeline in ci-repo/.github/workflows/ci.yml to ci-repo/CONTRIBUTING.md",
+      "input": {
+        "name": "ci.yml, a fictional GitHub Actions workflow",
+        "file": "ci-repo"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.1,
+      "board": "https://whimsical.com/AhiZTCr6Rt2tNbFtW2mt1a",
+      "alt": "A flowchart of a CI pipeline: a pull request or push to main runs lint and tests on two Node versions, then the build, then end-to-end tests, then a check for the main branch that leads to deploying to staging and production, or to no deploy",
+      "date": "2026-12-15"
+    }
+  ]
+}

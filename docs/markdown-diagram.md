@@ -2,16 +2,17 @@
 
 # Markdown Diagram
 
-Put clear diagrams in your Markdown docs, drawn by [Whimsical](https://whimsical.com) from
-Mermaid. Your agent writes each diagram in Mermaid, has Whimsical draw it, and puts the image in
-the doc with the Mermaid next to it, so the diagram stays plain text you can review and change.
-It replaces the ASCII diagrams already there, and draws new ones for the docs it writes with you.
+Markdown Diagram is an AI agent skill that replaces the ASCII diagrams in your Markdown docs, and
+draws new ones, as clear images made by [Whimsical](https://whimsical.com) from Mermaid. Your
+agent writes each diagram in Mermaid, has Whimsical draw it, and puts the image in the doc with
+the Mermaid next to it, so the diagram stays plain text you can review and change, in Claude
+Code, Cursor, Codex or another agent.
 
 ```text
 Replace the ASCII diagrams in our docs with Whimsical diagrams
 ```
 
-![Before and after: an ASCII diagram of a fictional shop's order flow, made of dashes, pipes and plus signs, and the same flow as a Whimsical flowchart, from the customer placing an order through the Orders API, a stock check, the orders database and the fulfilment worker, to the carrier and the emails](markdown-diagram.png)
+[![Before and after: an ASCII diagram of a fictional shop's order flow, made of dashes, pipes and plus signs, and the same flow as a Whimsical flowchart, from the customer placing an order through the Orders API, a stock check, the orders database and the fulfilment worker, to the carrier and the emails](markdown-diagram.png)](https://whimsical.com/C134znNi2SwaThppt5H5FY)
 
 The images render anywhere Markdown does, GitHub included. To change a diagram, change its
 Mermaid and ask your agent to draw it again, or open its board in Whimsical and edit it by hand.
@@ -147,6 +148,60 @@ Replace the ASCII diagram in architecture.md with a Whimsical diagram
 
 It replaces the diagram, as in the picture above, and leaves the file tree as it is.
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/markdown-diagram/examples.json: change that file, then run `uv run dev/examples.py write markdown-diagram`. -->
+
+### TCP's ASCII state diagram from RFC 793, redrawn
+
+[![The TCP connection state diagram as a top-down flowchart: CLOSED, LISTEN, SYN SENT, SYN RCVD, ESTAB, FIN WAIT-1, FIN WAIT-2, CLOSING, CLOSE WAIT, LAST-ACK and TIME WAIT, joined by arrows labelled with the event and the action, such as rcv SYN then snd SYN,ACK](examples/markdown-diagram/tcp-state-diagram.png)](https://whimsical.com/HKiP3dQmmh7qXRAgzPtLn)
+
+The most famous ASCII diagram in networking, Figure 6 of RFC 793, replaced in a doc by a clear diagram: every TCP connection state, from CLOSED through LISTEN, SYN SENT and ESTAB to TIME WAIT, with each arrow's event over the action it sends, as the RFC writes them.
+
+```text
+Replace the ASCII diagram in tcp-notes/tcp-states.md with a Whimsical diagram
+```
+
+Made from [RFC 793, Figure 6](https://www.rfc-editor.org/rfc/rfc793) with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/HKiP3dQmmh7qXRAgzPtLn)
+
+### An ASCII order flow in a README, redrawn
+
+[![A flowchart of an order: the customer places an order through the Orders API, a stock check sends missing items to a back-order email, otherwise the order is saved, the fulfilment worker books a carrier and the customer gets an on-its-way email](examples/markdown-diagram/acme-order-flow.png)](https://whimsical.com/C134znNi2SwaThppt5H5FY)
+
+A shop's README explained its order flow in dashes, pipes and plus signs. The agent wrote it in Mermaid, had Whimsical draw it, and put the image in the doc with the Mermaid file next to it: the stock check as a decision, the database, the worker, the carrier and the emails.
+
+```text
+Replace the ASCII diagram in acme-docs/architecture.md with a Whimsical diagram
+```
+
+Made from [architecture.md, a fictional README](examples/markdown-diagram/architecture.md) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/C134znNi2SwaThppt5H5FY)
+
+### An ER diagram for a README, from the SQL schema
+
+[![An ER diagram of a shop database: customers, addresses, products, orders, order items and payments, each table with its columns, types and keys, joined by relations labelled has, places, ships to, contains, sold as and paid by](examples/markdown-diagram/shop-er-diagram.png)](https://whimsical.com/V4BbGTJWjAKg7SvEYeeqqy)
+
+Asked to add the database to a README, the agent read the SQL schema and drew an ER diagram: six tables with their columns, keys and types, and the relations between them, from a customer's addresses to an order's items and its payment.
+
+```text
+Add an ER diagram of the database in shop-db/db/schema.sql to shop-db/README.md
+```
+
+Made from [schema.sql, a fictional shop's database](examples/markdown-diagram/shop-db) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/V4BbGTJWjAKg7SvEYeeqqy)
+
+### A CI pipeline diagram for a contributing guide
+
+[![A flowchart of a CI pipeline: a pull request or push to main runs lint and tests on two Node versions, then the build, then end-to-end tests, then a check for the main branch that leads to deploying to staging and production, or to no deploy](examples/markdown-diagram/ci-pipeline.png)](https://whimsical.com/AhiZTCr6Rt2tNbFtW2mt1a)
+
+Drawn from a GitHub Actions workflow for the repository's CONTRIBUTING.md: lint and tests in parallel, the build, the end-to-end tests, then the deploys to staging and production, which run only on main.
+
+```text
+Add a diagram of the CI pipeline in ci-repo/.github/workflows/ci.yml to ci-repo/CONTRIBUTING.md
+```
+
+Made from [ci.yml, a fictional GitHub Actions workflow](examples/markdown-diagram/ci-repo) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/AhiZTCr6Rt2tNbFtW2mt1a)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## How it works
 
 ![How it works: a doc, or the ASCII diagram in it, goes to your agent, which writes the Mermaid; mddiagram.py build checks it and adds its colours, and a new Whimsical board draws it; the board's PNG goes through mddiagram.py save and replace, and the doc ends up with the image](how-it-works/markdown-diagram.png)
@@ -168,12 +223,54 @@ The script uses only Python's standard library and never calls Whimsical or any 
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it in Claude Code on the
-example above, which took under a minute, and on writing a README for a small fictional project,
-with a diagram drawn from its code, in about three minutes. Claude Code saves the image itself.
-Not yet in Codex, Cursor or other agents, which may ask you to export the image, or on other
-repositories. If something breaks, please
+This is a new project, written mostly by coding agents. The examples above were made in Claude Code
+(Opus 5.5), two replacing ASCII diagrams and two drawing new ones from a schema and a workflow,
+each in under two minutes. Claude Code saves the image itself. Not yet tried in Codex, Cursor or
+other agents, which may ask you to export the image. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI replace ASCII diagrams in a README?
+
+Yes. Markdown Diagram has an AI agent such as Claude Code, Cursor or Codex find the ASCII diagrams
+in your Markdown docs, write each one in Mermaid, have Whimsical draw it, and replace the ASCII
+with the image and a link to its Mermaid. File trees, tables and sample output stay as they are.
+
+### Why not keep Mermaid in the Markdown?
+
+You can: Markdown Diagram keeps the Mermaid in a `.mmd` file next to each image, so it stays
+plain text you review in a diff. The image is what readers see, the same everywhere Markdown
+renders, including places that don't draw Mermaid, and laid out by Whimsical.
+
+### Which kinds of diagrams can it draw?
+
+Most are flowcharts, state machines included, like the TCP example above. Data and its relations,
+like a database schema, become an ER diagram, and a hierarchy a mind map, using the Mermaid
+diagram made for each.
+
+### Can it draw a diagram from my code?
+
+Yes. When it writes a new diagram for a doc, like the architecture in a README or a CI pipeline
+in a contributing guide, Markdown Diagram reads the code or the config the doc explains, so each
+arrow is one that exists.
+
+### How do I change a diagram later?
+
+Change its Mermaid and ask your agent to draw it again, or open its board in Whimsical and edit
+it by hand. Each diagram has a board, in a folder for your repository's diagrams.
+
+### Can I use it in ChatGPT or Claude?
+
+It's made for agents that work in your repository, such as Claude Code, Cursor and Codex, since
+it edits your docs and saves images next to them. In Claude, upload the skill's zip and connect
+Whimsical to draw a diagram from Mermaid or a description you paste.
+
+### What does Markdown Diagram cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 

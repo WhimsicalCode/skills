@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "app-wireframe",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "Turn any app into editable Whimsical wireframes: name an app to pull its screens from Mobbin, or bring your own screenshots.",
       "source": "./",
       "strict": false,
@@ -35,8 +35,8 @@
     },
     {
       "name": "renewal-timeline",
-      "version": "0.2.4",
-      "description": "Turn a customer, client or contract renewal into a Whimsical timeline: every offer and counter-offer from your emails or CRM, a pricing table, and a renewal summary with NRR and open items.",
+      "version": "0.2.5",
+      "description": "Turn a contract renewal into a Whimsical timeline: every offer and counter-offer from your emails or CRM, a pricing table, and a summary with NRR and open items",
       "source": "./",
       "strict": false,
       "skills": ["./skills/renewal-timeline"],
@@ -58,8 +58,8 @@
     },
     {
       "name": "website-sitemap",
-      "version": "0.2.2",
-      "description": "Draw any website's sitemap in Whimsical, as a mind map or a flowchart of section tables, from its sitemap.xml: main pages and sections first, repeated pages grouped and the rest counted, so even big sites fit on one board.",
+      "version": "0.2.3",
+      "description": "Draw any website's sitemap in Whimsical from its sitemap.xml, as a mind map or a flowchart of section tables. Repeated pages are grouped, so even big sites fit.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/website-sitemap"],
@@ -81,8 +81,8 @@
     },
     {
       "name": "tech-tree",
-      "version": "0.2.1",
-      "description": "Turn any list of tasks into a tech tree in Whimsical. Start from a Whimsical board, a kanban, a markdown or text to-do list, Linear issues or another tool. See what depends on what, what you can start now, and the critical path.",
+      "version": "0.2.2",
+      "description": "Turn any list of tasks into a dependency diagram in Whimsical: what depends on what, what can start now, and the critical path, from a board, a list or Linear.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/tech-tree"],
@@ -104,8 +104,8 @@
     },
     {
       "name": "code-to-flowchart",
-      "version": "0.1.0",
-      "description": "Turn any function into an editable flowchart in Whimsical: every decision, loop, early return and error path, in plain words. Name a function in your repository, point at a file, or paste code in any language or a Mermaid diagram.",
+      "version": "0.1.1",
+      "description": "Turn any function, in any language, into an editable flowchart in Whimsical: every decision, loop, early return and error path, in plain words.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/code-to-flowchart"],
@@ -150,8 +150,8 @@
     },
     {
       "name": "markdown-diagram",
-      "version": "0.1.0",
-      "description": "Put clear diagrams in your Markdown docs, in place of ASCII art: your agent writes each in Mermaid, Whimsical draws it, and the image goes next to the doc with its Mermaid.",
+      "version": "0.1.1",
+      "description": "Replace ASCII art in your Markdown docs with clear diagrams: your agent writes the Mermaid, Whimsical draws it, and the image goes next to the doc.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/markdown-diagram"],
@@ -173,8 +173,8 @@
     },
     {
       "name": "sequence-diagram",
-      "version": "0.1.0",
-      "description": "Draw how a request, an API call or a process flows, as an editable sequence diagram in Whimsical: who talks to whom and in what order, with replies, branches, loops and parallel steps. From your code, a test, a doc or a conversation.",
+      "version": "0.1.1",
+      "description": "Turn your code, a test, a doc or a conversation into an editable sequence diagram in Whimsical: who talks to whom, in order, with replies, branches and loops.",
       "source": "./",
       "strict": false,
       "skills": ["./skills/sequence-diagram"],

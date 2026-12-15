@@ -1,10 +1,3 @@
 # Skills that don't have their examples and questions yet (CONVENTIONS.md, "Examples and questions").
 # Each one leaves this list in the pull request that adds them. Don't add a skill to it: a new skill
 # comes with its examples and questions.
-app-wireframe
-code-to-flowchart
-markdown-diagram
-renewal-timeline
-sequence-diagram
-tech-tree
-website-sitemap

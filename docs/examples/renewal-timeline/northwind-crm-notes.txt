@@ -1,0 +1,30 @@
+CRM notes export: Northwind Freight renewal (fictional). Vendor: Acme Analytics. Customer: Northwind Freight.
+Contract: Platform plan, 60 seats, $30,000 a year, renews 31 December 2026. Owner: Sam Ortiz (Customer Success).
+
+2026-09-01  Sam Ortiz  Call note
+QBR with Lin Chen (IT Director, Northwind). Active users down from 52 to 31 since the reorg in July.
+Lin says leadership is reviewing every tool over $20k. Risk: high.
+
+2026-09-08  Sam Ortiz  Email logged
+Sent Lin a usage report and offered a training session for the two teams that stopped using it.
+
+2026-09-22  Sam Ortiz  Meeting note
+Training done for the support team (14 people). Lin asked what a renewal at 35 seats would cost.
+
+2026-09-29  Sam Ortiz  Email logged
+Quoted 35 seats on the Platform plan, $19,250 a year, or 40 seats at $20,000 with the support add-on included.
+
+2026-10-13  Lin Chen  Email logged (from customer)
+Finance approved up to $18,000. Could you do 35 seats for that? Otherwise we'll move to the free tier of a competitor.
+
+2026-10-20  Sam Ortiz  Internal note
+Deal desk approved a floor of $17,500 for 35 seats on a one-year term, no add-ons.
+
+2026-10-21  Sam Ortiz  Email logged
+Offered 35 seats at $17,800 for one year, with a review in six months to add seats back at the same price.
+
+2026-11-04  Lin Chen  Email logged (from customer)
+Accepted. Please send the paperwork before end of November.
+
+2026-11-10  Sam Ortiz  Task
+Order form drafted, waiting on legal for the six-month review clause. Not sent yet.

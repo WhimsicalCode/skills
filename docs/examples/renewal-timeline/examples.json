@@ -1,0 +1,68 @@
+{
+  "examples": [
+    {
+      "id": "globex-email-thread",
+      "title": "A three-year renewal, from an email thread",
+      "caption": "Nine emails between a vendor and its customer, from the first proposal to the e-signature notice, laid out as a timeline: six price proposals in the table, a security review that held up a longer term, and the signed order form. The summary put NRR at 122.5%, with 20 more seats and SSO included.",
+      "prompt": "Build the renewal timeline for Globex from the email thread I exported to globex-renewal-emails.txt. Our company is Acme Analytics.",
+      "input": {
+        "name": "globex-renewal-emails.txt, a fictional email thread",
+        "file": "globex-renewal-emails.txt"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.6,
+      "board": "https://whimsical.com/HAUkc8duHeKJfVF1Hi5mAW",
+      "alt": "A renewal timeline: a pricing table of six offers and counter-offers from 150 seats at $45 down to the agreed 140 seats at $42, then the vendor's cards on the left and the customer's on the right along a dated center line, through a security review to the signed order form and the contract expiry",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "northwind-crm-notes",
+      "title": "A downsell still waiting for its paperwork, from CRM notes",
+      "caption": "A customer success manager's CRM notes on a shrinking account: usage down after a reorg, training, a quote, a competitor's free tier as the threat, and a smaller deal accepted. The board flags the order form that was drafted but never sent, and the summary puts NRR at 59.3% with the contract ending in 16 days.",
+      "prompt": "Build the renewal timeline for Northwind Freight from our CRM notes in northwind-crm-notes.txt. Our company is Acme Analytics.",
+      "input": {
+        "name": "northwind-crm-notes.txt, fictional CRM notes",
+        "file": "northwind-crm-notes.txt"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.3,
+      "board": "https://whimsical.com/7e1juxNZfe2TbpuFWrFYUU",
+      "alt": "A renewal timeline for a downsell from 60 seats at $30,000 a year to 35 seats at $17,800, with a pricing table, a usage review phase, the negotiation, and a yellow warning card saying the order form was drafted but not sent, before the December 31 contract expiry",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "harbor-retainer",
+      "title": "An agency retainer priced in hours, from a pasted thread",
+      "caption": "A design agency's monthly retainer, pasted into the prompt as it is. The pricing table counts hours and monthly fees instead of seats, from the agency's first proposal to the client's 12-month counter with unused hours carried over, then the signed contract and the PO. NRR: 110%.",
+      "prompt": "Build the renewal timeline for Harbor Coffee from this thread. Our company is Brightline Studio. (the thread, pasted)",
+      "input": {
+        "name": "harbor-retainer-thread.txt, a fictional thread",
+        "file": "harbor-retainer-thread.txt"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.3,
+      "board": "https://whimsical.com/Hb172hYXY3SiSjajYECJRs",
+      "alt": "A renewal timeline for a design retainer: a pricing table of hours a month, hourly price and monthly fee, from 40 hours at $8,000 to the agreed 45 hours at $8,800, then the agency's and the client's cards along a dated center line, the signed contract, the PO and the October 31 expiry",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "initech-events-json",
+      "title": "A 22-step expansion, from an events.json",
+      "caption": "The skill's own example deal, given as an events.json: 22 steps over three months, from the kickoff through a security review and seven price proposals to the countersigned order form. The summary adds the usage numbers: 298 people on 250 paid seats, 94% of them active in the last 90 days.",
+      "prompt": "Make a renewal timeline from ./events.json",
+      "input": {
+        "name": "full-deal.example.json, the skill's fictional example",
+        "url": "https://github.com/WhimsicalCode/skills/blob/main/skills/renewal-timeline/examples/full-deal.example.json"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.3,
+      "board": "https://whimsical.com/4AKHpcir8T3gfAExBCjw8e",
+      "alt": "A long renewal timeline in four phases, kickoff, security review, negotiation and close, with a pricing table of seven proposals from 320 seats at $180 to the agreed $168, and cards on both sides of a dated center line ending at the countersigned order form",
+      "date": "2026-12-15"
+    }
+  ]
+}

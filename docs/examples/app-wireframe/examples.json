@@ -1,0 +1,68 @@
+{
+  "examples": [
+    {
+      "id": "duolingo-onboarding",
+      "title": "An app's onboarding as wireframes, from Mobbin",
+      "caption": "Asked for six screens of Duolingo's onboarding, the agent found them on Mobbin and rebuilt each as an editable iPhone wireframe: the welcome, the course and level pickers, the motivation checklist, the reminder prompt and the starting point, each linked to its screen on Mobbin.",
+      "prompt": "Make wireframes of Duolingo's onboarding, 6 screens",
+      "input": {
+        "name": "Duolingo's iOS screens on Mobbin",
+        "url": "https://mobbin.com"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 5.7,
+      "board": "https://whimsical.com/KVuq4oGRN8RYA3zhXiuREL",
+      "alt": "Six lo-fi iPhone wireframes of a language app's onboarding: a welcome screen, a list of courses, a level picker, a checklist of reasons to learn, a notification prompt, and a choice between starting at lesson one and a placement check",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "strava-mobbin",
+      "title": "Six screens of a well-known app, from Mobbin",
+      "caption": "Asked for six Strava screens, the agent picked the feed, maps, recording, an activity, challenges and progress on Mobbin, and rebuilt each as an editable iPhone wireframe with placeholder copy and maps. The skill's reviewer compared every wireframe with its screenshot; all six passed, three after a fix.",
+      "prompt": "Make wireframes of Strava, 6 screens",
+      "input": {
+        "name": "Strava's iOS screens on Mobbin",
+        "url": "https://mobbin.com"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 13.4,
+      "board": "https://whimsical.com/BKDM7KGhBAGCbShBRs6Bqq",
+      "alt": "Three of six lo-fi iPhone wireframes of a fitness app: a home feed with a run's stats and route map, a maps screen with route filters and a suggested path, and a recording screen with the live map, time, pace and distance above a Pause button",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "globex-bank-screenshots",
+      "title": "Wireframes from your own screenshots",
+      "caption": "Three screenshots of a banking app, the home screen, sending money and budgets, rebuilt as wireframes with their shared header, cards and tab bar grouped. The skill's reviewer compared each wireframe with its screenshot, and all three passed; names and account numbers became placeholders.",
+      "prompt": "Make wireframes of our banking app from the screenshots in globex-bank/",
+      "input": {
+        "name": "three screenshots of a fictional banking app",
+        "file": "globex-bank"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 3.8,
+      "board": "https://whimsical.com/FCDzvBjCTaXGQLDU2dhofj",
+      "alt": "Three lo-fi iPhone wireframes of a banking app: a home screen with the balance, quick actions and today's transactions, a send money form with recipient, IBAN, amount and reference, and a budgets screen with progress bars per category",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "whimsical-mobile-site",
+      "title": "A mobile website, from your own screenshots",
+      "caption": "Three iPhone screenshots of whimsical.com, the home, pricing and skills pages, rebuilt as wireframes with the page copy kept and the brand names as placeholders. All three passed the skill's reviewer, the pricing page after a fix to the menu button.",
+      "prompt": "Make wireframes of our mobile site from the screenshots in whimsical-mobile/: the home, pricing and skills pages, in that order",
+      "input": {
+        "name": "three iPhone screenshots of whimsical.com",
+        "file": "whimsical-mobile"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 5.2,
+      "board": "https://whimsical.com/Bvc8yToboRNHWha1PyKEMc",
+      "alt": "Three lo-fi iPhone wireframes of a website's mobile pages: a home page with a large headline, a call to action and a diagram preview, a pricing page with an annual or monthly switch and a free plan card, and a skills page with a headline and the first skill card",
+      "date": "2026-12-15"
+    }
+  ]
+}

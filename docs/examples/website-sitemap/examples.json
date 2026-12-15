@@ -1,0 +1,69 @@
+{
+  "sample": "plausible-io.txt",
+  "examples": [
+    {
+      "id": "kubernetes-docs",
+      "title": "Sitemap example: an open-source docs site, Kubernetes",
+      "caption": "Kubernetes' sitemap lists 7,073 pages in 16 languages. Asked for a quick overview, the agent drew the 1,900 English pages in about 150 nodes: Docs with its reference, tasks and concepts, the blog by year, and releases, with the rest counted.",
+      "prompt": "Make a quick overview sitemap of kubernetes.io as a mind map, about 150 nodes",
+      "input": {
+        "name": "kubernetes.io/sitemap.xml",
+        "url": "https://kubernetes.io/sitemap.xml"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 0.9,
+      "board": "https://whimsical.com/rRoKRBxkJ9w8THfW4hkbB",
+      "alt": "A mind map sitemap of the Kubernetes website: the site in the middle, Docs on the right with Reference, Tasks, Concepts, Tutorials, Contribute and Setup, the Blog on the left by year and month, and Releases, Community, Examples, Partners, Training, Careers and Search, with page counts",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "linear-flowchart",
+      "title": "Sitemap example: a SaaS website as a flowchart, for planning a rebuild",
+      "caption": "Linear's 1,075 pages as a flowchart: a table per section listing its pages, with arrows to its subsections. Integrations, the changelog, the blog, docs and customer stories hold most of the site, the kind of view that helps scope templates for a rebuild.",
+      "prompt": "Make a sitemap of linear.app as a flowchart, for planning a rebuild",
+      "input": {
+        "name": "linear.app/sitemap.xml",
+        "url": "https://linear.app/sitemap.xml"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.2,
+      "board": "https://whimsical.com/TK9sZ9nMJpViyTNG5iK738",
+      "alt": "A flowchart sitemap of the Linear website: the home page's table at the top, with arrows to a table for each section, Integrations, Changelog, Now, Docs, Customers, Careers, Developers, Method, Quality, Learn, Releases and more, each listing its pages and how many others it holds",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "allbirds-store",
+      "title": "Sitemap example: an online store",
+      "caption": "Allbirds' online store, 2,159 pages, opened in full: its stores, the 1,347 product collections, the products, and two blogs. Collections and products made from one pattern are grouped, and the agent pointed out a hundred navigation image lists published as pages.",
+      "prompt": "Make a sitemap of allbirds.com as a mind map, and open everything",
+      "input": {
+        "name": "allbirds.com/sitemap.xml",
+        "url": "https://www.allbirds.com/sitemap.xml"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 1.2,
+      "board": "https://whimsical.com/U7uspiJGYPxupGggf1Ru8",
+      "alt": "A mind map sitemap of the Allbirds online store: the store in the middle, with Pages listing its retail stores and company pages, Collections with its product collections, Products listing shoes and accessories, and Blogs with The Perch articles and news releases",
+      "date": "2026-12-15"
+    },
+    {
+      "id": "nasa-big-site",
+      "title": "Sitemap example: a 95,000-page website on one board",
+      "caption": "NASA's sitemap lists 95,068 pages in 79 files. The agent drew the top of the site in 1,000 nodes, every section and its main pages, with image articles, news releases and blogs grouped and counted, and long branches folded to open on the board.",
+      "prompt": "Make a sitemap of nasa.gov as a mind map",
+      "input": {
+        "name": "nasa.gov/sitemap.xml",
+        "url": "https://www.nasa.gov/sitemap.xml"
+      },
+      "agent": "Claude Code",
+      "model": "Opus 5.5",
+      "minutes": 3.2,
+      "board": "https://whimsical.com/X8YNFG2kvCFLWnmgGjRLX5",
+      "alt": "A large mind map sitemap of the NASA website: the site in the middle and dozens of colored branches for its sections, such as Missions, Earth, History, Centers and Facilities, Directorates and Learning Resources, each with subsections and counts of the pages not drawn",
+      "date": "2026-12-15"
+    }
+  ]
+}

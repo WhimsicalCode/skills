@@ -2,16 +2,16 @@
 
 # Sequence Diagram
 
-Draw how a request, an API call or a process flows, as a sequence diagram in
-[Whimsical](https://whimsical.com). Point your agent at a route in your code, a test, a doc or a
-conversation, and it draws who talks to whom and in what order: every call and its reply, the
-branches, loops and steps that run at once, and the early exits, as an editable diagram.
+Sequence Diagram is an AI agent skill that turns a route in your code, a test, a doc or a
+conversation into an editable sequence diagram in [Whimsical](https://whimsical.com): who talks
+to whom and in what order. It draws every call and its reply, the branches, loops and steps that
+run at once, and the early exits, in Claude Code, Cursor, Codex or another agent.
 
 ```text
 Draw a sequence diagram of what happens on POST /orders
 ```
 
-![The order route of a fictional shop as a sequence diagram: the web app calls the Orders API, which finds the customer and the cart in the database, refuses early when there's no customer, no cart or no stock, reserves the stock item by item in a loop, charges the card with Globex Pay up to 3 times, releases the reservation if the payment fails, creates the order, then at the same time publishes a confirmation event and closes the cart, and answers 201 Created](sequence-diagram.png)
+[![A sequence diagram of an order API: the web app calls the Orders API, which reads the customer and cart from the database, stops early with errors when one is missing or stock runs out, reserves stock in a loop, charges the card with a payment provider in a retry loop, releases the stock if payment fails, then creates the order and answers 201 Created](examples/sequence-diagram/orders-route.png)](https://whimsical.com/71mh2zBrYnkdN8cmKuVNzg)
 
 Your agent follows the flow through the files it touches, writes down each message with the
 line it comes from, checks that nothing secret ended up in it, and draws it on a new board:
@@ -146,6 +146,60 @@ Draw a sequence diagram of POST /orders in docs/examples/sequence-diagram
 Draw the refund process in docs/examples/sequence-diagram/refunds.md as a sequence diagram
 ```
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/sequence-diagram/examples.json: change that file, then run `uv run dev/examples.py write sequence-diagram`. -->
+
+### API sequence diagram of an order route, from code
+
+[![A sequence diagram of an order API: the web app calls the Orders API, which reads the customer and cart from the database, stops early with errors when one is missing or stock runs out, reserves stock in a loop, charges the card with a payment provider in a retry loop, releases the stock if payment fails, then creates the order and answers 201 Created](examples/sequence-diagram/orders-route.png)](https://whimsical.com/71mh2zBrYnkdN8cmKuVNzg)
+
+A shop's POST /orders route followed through three files: the customer and cart lookups, the early refusals, stock reserved item by item in a loop, the card charged with up to three tries, the reservation released if payment fails, and the order confirmed while the cart closes. The agent also flagged that retries send no idempotency key.
+
+```text
+Draw a sequence diagram of what happens on POST /orders
+```
+
+Made from [orders.ts, inventory.ts and payments.ts, a fictional shop's code](examples/sequence-diagram/orders.ts) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/71mh2zBrYnkdN8cmKuVNzg)
+
+### OAuth 2.0 authorization code flow, from the RFC
+
+[![A sequence diagram of the OAuth 2.0 authorization code flow between the resource owner, the browser, the client and the authorization server: the redirect to the authorization endpoint, the owner signing in and granting access, the redirect back with a code, the client posting the code to the token endpoint and receiving an access token, with break frames for each error](examples/sequence-diagram/oauth-rfc.png)](https://whimsical.com/9q1NENiAyuQ6MNGHaWR1jS)
+
+Section 4.1 of RFC 6749 drawn as the spec lays it out, steps A to E: the browser sent to the authorization server, the owner granting access, the code coming back, and the client exchanging it for a token. Every error the spec defines is an early exit, and notes carry its advice on state and the code's lifetime.
+
+```text
+Draw a sequence diagram of the OAuth 2.0 authorization code flow, from section 4.1 of RFC 6749: https://datatracker.ietf.org/doc/html/rfc6749#section-4.1
+```
+
+Made from [RFC 6749, section 4.1](https://datatracker.ietf.org/doc/html/rfc6749#section-4.1) with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/9q1NENiAyuQ6MNGHaWR1jS)
+
+### Stripe webhook handler in an open-source Next.js app
+
+[![A sequence diagram of a Stripe webhook in a Next.js app: Stripe posts to the webhook route, which verifies the signature and stops on errors, then in alternative frames per event type finds the user in Supabase, retrieves the subscription from the Stripe API, saves it, updates billing details, upserts products and prices with a retry loop, or deletes them, and answers 200](examples/sequence-diagram/stripe-webhook.png)](https://whimsical.com/QXjJLm8yUoEbbFwaJviYS8)
+
+Vercel's subscription starter, followed from its webhook route: the signature check, then a branch per Stripe event, saving subscriptions and billing details to Supabase, calling the Stripe API back, and retrying a price that arrives before its product, up to three times.
+
+```text
+Draw a sequence diagram of what happens when Stripe sends a webhook to the app in nextjs-subscription-payments/
+```
+
+Made from [vercel/nextjs-subscription-payments](https://github.com/vercel/nextjs-subscription-payments/tree/bdd0813206e47e6b218d42f15a7976c8a0d3c3eb) at commit `bdd0813` with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/QXjJLm8yUoEbbFwaJviYS8)
+
+### A process between teams, from a written doc
+
+[![A sequence diagram of a refund process between the customer, support, a billing tool, the billing team and a payment provider: the customer asks for a refund, support looks up the order, then within 30 days billing sends the refund and support emails the customer, and after 30 days support offers store credit, which billing adds if the customer accepts](examples/sequence-diagram/refund-doc.png)](https://whimsical.com/8QboG1HUZPsZx132pRPk8A)
+
+A one-page refund policy becomes the messages between the customer, support, the billing team, its tool and the payment provider: a refund within 30 days, store credit after. The agent named what the doc leaves open, like who tells billing to add the credit.
+
+```text
+Draw a sequence diagram of the refund process described in refunds.md
+```
+
+Made from [refunds.md, a fictional process doc](examples/sequence-diagram/refunds.md) with Claude Code (Opus 5.5), in under a minute. [Open the board](https://whimsical.com/8QboG1HUZPsZx132pRPk8A)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## Secrets
 
 Code, tests and conversations can hold tokens, keys and personal details, and a board is
@@ -178,11 +232,61 @@ The script uses only Python's standard library and never calls Whimsical or any 
 
 ## Status
 
-This is a new project, written mostly by coding agents. We've tried it on the example above in
-Claude Code: it followed the route through all three files, kept the payment provider's key off
-the board, and drew the diagram at the top of this page in about a minute. Not yet in Codex or
-other agents, or on real code in other languages. If something breaks,
-please [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+This is a new project, written mostly by coding agents. The examples above were made in Claude Code
+(Opus 5.5), from code, an open-source app, an RFC and a written process, each in one to two and a
+half minutes. Not yet tried in Codex or other agents. If something breaks, please
+[open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+
+## Questions
+
+### Can AI generate a sequence diagram from code?
+
+Yes. Sequence Diagram has an AI agent such as Claude Code, Cursor or Codex follow a route, a
+handler or a job through the files it touches, across services, databases, queues and outside
+APIs, and draw every call and reply in order on an editable Whimsical board.
+
+### Can it draw a sequence diagram from documentation or an RFC?
+
+Yes. Give Sequence Diagram a design doc, a README, an API's docs or a spec like an OAuth RFC, and
+it draws the flow the text describes, with each message from the part of the document it comes
+from. A Mermaid sequence diagram goes on the board as it is, as an editable diagram.
+
+### Does it show branches, loops and retries?
+
+Yes. Sequence Diagram draws what happens only sometimes, again and again, at the same time or
+stops the flow early as frames around the messages (`alt`, `opt`, `loop`, `par`, `break`), so a
+retry, a refusal or a parallel step reads at a glance.
+
+### Can I use it in ChatGPT or Claude?
+
+In Claude, yes: upload the skill's zip and connect Whimsical, then paste the code, the doc or the
+conversation. It's built for agents that can read your repository, such as Claude Code, Cursor and
+Codex. In ChatGPT, connect the Whimsical app and ask for a sequence diagram of what you paste.
+
+### Will my tokens or keys end up on the board?
+
+No. Sequence Diagram writes what a value is (`Bearer <token>`, "the customer's email"), never the
+value, and its script refuses a diagram that holds anything that looks like a token, a key, a
+password or a card number before it reaches Whimsical.
+
+### How is it different from a flowchart?
+
+A sequence diagram shows the messages between people or systems in the order they're sent, with
+a column per participant. Code to Flowchart charts the logic inside one function, and Process Map
+charts who does what in a process people follow. Sequence Diagram is the one for requests, API
+calls and protocols.
+
+### Can I edit the diagram afterwards?
+
+Yes. The diagram is a regular Whimsical sequence diagram, so you can rename participants, move
+and reword messages, or ask your agent to change it. Run the skill again after the code changes
+to draw a new version.
+
+### What does Sequence Diagram cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Your agent's own plan
+covers its usage.
 
 ## Privacy
 

@@ -1,0 +1,11 @@
+ID,Title,Status,Blocked by,Project
+GLX-101,Design the new billing data model,Done,,Usage-based billing
+GLX-102,Migrate existing plans to the new model,In Progress,GLX-101,Usage-based billing
+GLX-103,Meter API calls per workspace,Todo,GLX-101,Usage-based billing
+GLX-104,Show usage in the billing settings,Todo,GLX-103,Usage-based billing
+GLX-105,Send usage alerts at 80% and 100%,Todo,GLX-103,Usage-based billing
+GLX-106,Invoice usage through the payment provider,Todo,"GLX-102, GLX-103",Usage-based billing
+GLX-107,Update the pricing page,Todo,GLX-106,Usage-based billing
+GLX-108,Write the migration email to customers,Todo,GLX-102,Usage-based billing
+GLX-109,Load-test the meter,Todo,GLX-103,Usage-based billing
+GLX-110,Launch usage-based billing,Todo,"GLX-104, GLX-105, GLX-107, GLX-108, GLX-109",Usage-based billing

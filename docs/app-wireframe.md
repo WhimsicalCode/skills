@@ -2,15 +2,17 @@
 
 # App Wireframe
 
-Turn any app into editable wireframes in [Whimsical](https://whimsical.com). Name an
-app and the skill pulls its key screens from [Mobbin](https://mobbin.com), or bring
-your own screenshots.
+App Wireframe is an AI agent skill that turns any iPhone app, or your own screenshots, into
+editable lo-fi wireframes in [Whimsical](https://whimsical.com), each one checked against its
+screen and grouped into parts you can move. Name an app and it pulls the
+app's key screens from [Mobbin](https://mobbin.com), or point it at screenshots, in Claude
+Code, Codex, Cursor or another agent.
 
 ```text
 Make wireframes of Airbnb
 ```
 
-[![The Airbnb board: 15 wireframes, each next to its screenshot from Mobbin](app-wireframe.png)](https://whimsical.com/templates/vacation-rental-app-wireframe)
+[![Six lo-fi iPhone wireframes of a language app's onboarding: a welcome screen, a list of courses, a level picker, a checklist of reasons to learn, a notification prompt, and a choice between starting at lesson one and a placement check](examples/app-wireframe/duolingo-onboarding.png)](https://whimsical.com/KVuq4oGRN8RYA3zhXiuREL)
 
 That one line gets you a Whimsical board with up to 15 Airbnb screens, in the order
 you'd move through the app, each rebuilt as a lo-fi iPhone wireframe. Cards, tab bars
@@ -53,38 +55,6 @@ right.
 
 One screen takes a few minutes. A 15-screen app takes about an hour and a fair amount
 of model usage, so try a single screen first.
-
-## Examples
-
-We ran the skill on 20 well-known iOS apps, one per category, and published the boards in
-the [Whimsical template gallery](https://whimsical.com/templates/wireframes). Each one is free
-to duplicate and edit, with every wireframe next to its screenshot and linked to the screen on
-Mobbin.
-
-| Template | Based on | Screens |
-| --- | --- | --- |
-| [Ecommerce app wireframe](https://whimsical.com/templates/ecommerce-app-wireframe) | Shop | 15 |
-| [Marketplace app wireframe](https://whimsical.com/templates/marketplace-app-wireframe) | Vinted | 15 |
-| [Food delivery app wireframe](https://whimsical.com/templates/food-delivery-app-wireframe) | Deliveroo | 15 |
-| [Grocery delivery app wireframe](https://whimsical.com/templates/grocery-delivery-app-wireframe) | Instacart | 15 |
-| [Taxi app wireframe](https://whimsical.com/templates/taxi-app-wireframe) | Bolt | 14 |
-| [Vacation rental app wireframe](https://whimsical.com/templates/vacation-rental-app-wireframe) | Airbnb | 15 |
-| [Flight booking app wireframe](https://whimsical.com/templates/flight-booking-app-wireframe) | Hopper | 15 |
-| [Restaurant reservation app wireframe](https://whimsical.com/templates/restaurant-reservation-app-wireframe) | OpenTable | 15 |
-| [Salon booking app wireframe](https://whimsical.com/templates/salon-booking-app-wireframe) | Fresha | 14 |
-| [Doctor appointment app wireframe](https://whimsical.com/templates/doctor-appointment-app-wireframe) | Zocdoc | 15 |
-| [Event ticketing app wireframe](https://whimsical.com/templates/event-ticketing-app-wireframe) | DICE | 15 |
-| [Banking app wireframe](https://whimsical.com/templates/banking-app-wireframe) | Monzo | 15 |
-| [Budget app wireframe](https://whimsical.com/templates/budget-app-wireframe) | YNAB | 14 |
-| [Chat app wireframe](https://whimsical.com/templates/chat-app-wireframe) | WhatsApp | 15 |
-| [Social media app wireframe](https://whimsical.com/templates/social-media-app-wireframe) | Instagram | 15 |
-| [Dating app wireframe](https://whimsical.com/templates/dating-app-wireframe) | Hinge | 15 |
-| [Fitness app wireframe](https://whimsical.com/templates/fitness-app-wireframe) | Fitbod | 15 |
-| [Language learning app wireframe](https://whimsical.com/templates/language-learning-app-wireframe) | Duolingo | 15 |
-| [Music streaming app wireframe](https://whimsical.com/templates/music-streaming-app-wireframe) | Spotify | 15 |
-| [To-do list app wireframe](https://whimsical.com/templates/to-do-list-app-wireframe) | Todoist | 15 |
-
-The apps belong to their makers. Whimsical isn't affiliated with any of them.
 
 ## Requirements
 
@@ -199,6 +169,90 @@ Arrange the screenshots on the Airbnb board
 The agent works out which image belongs to which wireframe, puts each one next to
 its wireframe at the same size, and moves its Mobbin link underneath.
 
+## Examples
+
+We ran the skill on 20 well-known iOS apps, one per category, and published the boards in
+the [Whimsical template gallery](https://whimsical.com/templates/wireframes). Each one is free
+to duplicate and edit, with every wireframe next to its screenshot and linked to the screen on
+Mobbin.
+
+| Template | Based on | Screens |
+| --- | --- | --- |
+| [Ecommerce app wireframe](https://whimsical.com/templates/ecommerce-app-wireframe) | Shop | 15 |
+| [Marketplace app wireframe](https://whimsical.com/templates/marketplace-app-wireframe) | Vinted | 15 |
+| [Food delivery app wireframe](https://whimsical.com/templates/food-delivery-app-wireframe) | Deliveroo | 15 |
+| [Grocery delivery app wireframe](https://whimsical.com/templates/grocery-delivery-app-wireframe) | Instacart | 15 |
+| [Taxi app wireframe](https://whimsical.com/templates/taxi-app-wireframe) | Bolt | 14 |
+| [Vacation rental app wireframe](https://whimsical.com/templates/vacation-rental-app-wireframe) | Airbnb | 15 |
+| [Flight booking app wireframe](https://whimsical.com/templates/flight-booking-app-wireframe) | Hopper | 15 |
+| [Restaurant reservation app wireframe](https://whimsical.com/templates/restaurant-reservation-app-wireframe) | OpenTable | 15 |
+| [Salon booking app wireframe](https://whimsical.com/templates/salon-booking-app-wireframe) | Fresha | 14 |
+| [Doctor appointment app wireframe](https://whimsical.com/templates/doctor-appointment-app-wireframe) | Zocdoc | 15 |
+| [Event ticketing app wireframe](https://whimsical.com/templates/event-ticketing-app-wireframe) | DICE | 15 |
+| [Banking app wireframe](https://whimsical.com/templates/banking-app-wireframe) | Monzo | 15 |
+| [Budget app wireframe](https://whimsical.com/templates/budget-app-wireframe) | YNAB | 14 |
+| [Chat app wireframe](https://whimsical.com/templates/chat-app-wireframe) | WhatsApp | 15 |
+| [Social media app wireframe](https://whimsical.com/templates/social-media-app-wireframe) | Instagram | 15 |
+| [Dating app wireframe](https://whimsical.com/templates/dating-app-wireframe) | Hinge | 15 |
+| [Fitness app wireframe](https://whimsical.com/templates/fitness-app-wireframe) | Fitbod | 15 |
+| [Language learning app wireframe](https://whimsical.com/templates/language-learning-app-wireframe) | Duolingo | 15 |
+| [Music streaming app wireframe](https://whimsical.com/templates/music-streaming-app-wireframe) | Spotify | 15 |
+| [To-do list app wireframe](https://whimsical.com/templates/to-do-list-app-wireframe) | Todoist | 15 |
+
+The apps belong to their makers. Whimsical isn't affiliated with any of them.
+
+<!-- Written by dev/examples.py from examples/app-wireframe/examples.json: change that file, then run `uv run dev/examples.py write app-wireframe`. -->
+
+### An app's onboarding as wireframes, from Mobbin
+
+[![Six lo-fi iPhone wireframes of a language app's onboarding: a welcome screen, a list of courses, a level picker, a checklist of reasons to learn, a notification prompt, and a choice between starting at lesson one and a placement check](examples/app-wireframe/duolingo-onboarding.png)](https://whimsical.com/KVuq4oGRN8RYA3zhXiuREL)
+
+Asked for six screens of Duolingo's onboarding, the agent found them on Mobbin and rebuilt each as an editable iPhone wireframe: the welcome, the course and level pickers, the motivation checklist, the reminder prompt and the starting point, each linked to its screen on Mobbin.
+
+```text
+Make wireframes of Duolingo's onboarding, 6 screens
+```
+
+Made from [Duolingo's iOS screens on Mobbin](https://mobbin.com) with Claude Code (Opus 5.5), in about 6 minutes. [Open the board](https://whimsical.com/KVuq4oGRN8RYA3zhXiuREL)
+
+### Six screens of a well-known app, from Mobbin
+
+[![Three of six lo-fi iPhone wireframes of a fitness app: a home feed with a run's stats and route map, a maps screen with route filters and a suggested path, and a recording screen with the live map, time, pace and distance above a Pause button](examples/app-wireframe/strava-mobbin.png)](https://whimsical.com/BKDM7KGhBAGCbShBRs6Bqq)
+
+Asked for six Strava screens, the agent picked the feed, maps, recording, an activity, challenges and progress on Mobbin, and rebuilt each as an editable iPhone wireframe with placeholder copy and maps. The skill's reviewer compared every wireframe with its screenshot; all six passed, three after a fix.
+
+```text
+Make wireframes of Strava, 6 screens
+```
+
+Made from [Strava's iOS screens on Mobbin](https://mobbin.com) with Claude Code (Opus 5.5), in about 13 minutes. [Open the board](https://whimsical.com/BKDM7KGhBAGCbShBRs6Bqq)
+
+### Wireframes from your own screenshots
+
+[![Three lo-fi iPhone wireframes of a banking app: a home screen with the balance, quick actions and today's transactions, a send money form with recipient, IBAN, amount and reference, and a budgets screen with progress bars per category](examples/app-wireframe/globex-bank-screenshots.png)](https://whimsical.com/FCDzvBjCTaXGQLDU2dhofj)
+
+Three screenshots of a banking app, the home screen, sending money and budgets, rebuilt as wireframes with their shared header, cards and tab bar grouped. The skill's reviewer compared each wireframe with its screenshot, and all three passed; names and account numbers became placeholders.
+
+```text
+Make wireframes of our banking app from the screenshots in globex-bank/
+```
+
+Made from [three screenshots of a fictional banking app](examples/app-wireframe/globex-bank) with Claude Code (Opus 5.5), in about 4 minutes. [Open the board](https://whimsical.com/FCDzvBjCTaXGQLDU2dhofj)
+
+### A mobile website, from your own screenshots
+
+[![Three lo-fi iPhone wireframes of a website's mobile pages: a home page with a large headline, a call to action and a diagram preview, a pricing page with an annual or monthly switch and a free plan card, and a skills page with a headline and the first skill card](examples/app-wireframe/whimsical-mobile-site.png)](https://whimsical.com/Bvc8yToboRNHWha1PyKEMc)
+
+Three iPhone screenshots of whimsical.com, the home, pricing and skills pages, rebuilt as wireframes with the page copy kept and the brand names as placeholders. All three passed the skill's reviewer, the pricing page after a fix to the menu button.
+
+```text
+Make wireframes of our mobile site from the screenshots in whimsical-mobile/: the home, pricing and skills pages, in that order
+```
+
+Made from [three iPhone screenshots of whimsical.com](examples/app-wireframe/whimsical-mobile) with Claude Code (Opus 5.5), in about 5 minutes. [Open the board](https://whimsical.com/Bvc8yToboRNHWha1PyKEMc)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## How it works
 
 1. The agent searches the app's main journeys with the Mobbin MCP and picks up to 15
@@ -240,8 +294,50 @@ keep `wireframes/` out of it.
 ## Status
 
 This is a new project, and most of it was written by coding agents. We've used it at
-Whimsical to [wireframe 20 apps](#examples), but it hasn't been tested much with other agents or
-setups. If something breaks, please [open an issue](https://github.com/WhimsicalCode/skills/issues).
+Whimsical to [wireframe 20 apps](#examples), and the four newer examples above in Claude Code
+(Opus 5.5), but it hasn't been tested much with other agents or setups. If something breaks, please [open an issue](https://github.com/WhimsicalCode/skills/issues).
+
+## Questions
+
+### Can AI turn a screenshot into a wireframe?
+
+Yes. App Wireframe has an AI agent such as Claude Code, Codex or Cursor look at each iPhone
+screenshot and rebuild it as an editable lo-fi wireframe on a Whimsical board, with cards, tab
+bars and list rows grouped so you can move them, next to the screenshot it came from.
+
+### Can it wireframe an app I don't have screenshots of?
+
+Yes, with a Mobbin plan. Name the app, and App Wireframe searches Mobbin's library of real iOS
+app screens through the Mobbin MCP, picks the ones that show how the app works, from creating an account to
+settings, and wireframes up to 15 of them in the order you'd move through the app.
+
+### Do I need a Mobbin account?
+
+Only to wireframe apps by name. App Wireframe uses Mobbin's Standard Search, which needs a Pro,
+Team or Enterprise plan but no AI credits. With your own screenshots, you don't need Mobbin.
+
+### Does it work for Android apps or websites?
+
+It's made for iPhone screens: Android, tablet and desktop screenshots get squeezed into an iPhone
+frame, so they don't come out well. For a website's structure rather than its screens, the
+Website Sitemap skill draws its pages.
+
+### Can I edit the wireframes afterwards?
+
+Yes. Each wireframe is a regular Whimsical wireframe, so you can move, restyle and change its
+elements, or ask your agent to. Every wireframe links back to its screen on Mobbin.
+
+### Can I use it in ChatGPT or Claude?
+
+In Claude, yes: upload the skill's zip and connect Whimsical, and Mobbin if you use it. It needs
+an agent that can run its scripts and look at images, so it works best in Claude Code, Codex or
+Cursor, with the strongest vision model you have.
+
+### What does App Wireframe cost?
+
+The skill is free and open source (MIT). It needs a Whimsical account, connected through the
+Whimsical MCP; the Free plan works, within its limits on new board objects. Naming apps needs a
+paid Mobbin plan; your own screenshots don't.
 
 ## Privacy
 

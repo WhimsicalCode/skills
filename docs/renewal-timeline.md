@@ -2,8 +2,9 @@
 
 # Renewal Timeline
 
-Turn the emails behind a customer, client or contract renewal into a timeline in
-[Whimsical](https://whimsical.com), and a renewal summary to go with it.
+Renewal Timeline is an AI agent skill that turns the emails and CRM notes behind a customer or
+contract renewal into a timeline in [Whimsical](https://whimsical.com), with a renewal summary, in
+Claude Code, claude.ai, Cursor or another agent.
 
 ```text
 Build the renewal timeline for Initech
@@ -15,7 +16,7 @@ price, the contract expiry date, and what's still open. A pricing table at the t
 the negotiation moved, with the agreed terms highlighted. The summary covers the deal terms,
 NRR, usage if you have the numbers, and the open items.
 
-![A renewal timeline on a Whimsical board: a fictional Initech contract renewal, with the pricing table on top and every offer and counter-offer below](renewal-timeline.png)
+[![A renewal timeline on a Whimsical board: a fictional Initech contract renewal, with the pricing table on top and every offer and counter-offer below](renewal-timeline.png)](https://whimsical.com/4AKHpcir8T3gfAExBCjw8e)
 
 ## Who it's for
 
@@ -150,6 +151,60 @@ The agent builds a new board unless you name one, with a link or "update the Ini
 renewal board". It will probably ask permission for each tool the first time. Allowing the
 Whimsical tools and `python3` for the session keeps it moving.
 
+## Examples
+
+<!-- Written by dev/examples.py from examples/renewal-timeline/examples.json: change that file, then run `uv run dev/examples.py write renewal-timeline`. -->
+
+### A three-year renewal, from an email thread
+
+[![A renewal timeline: a pricing table of six offers and counter-offers from 150 seats at $45 down to the agreed 140 seats at $42, then the vendor's cards on the left and the customer's on the right along a dated center line, through a security review to the signed order form and the contract expiry](examples/renewal-timeline/globex-email-thread.png)](https://whimsical.com/HAUkc8duHeKJfVF1Hi5mAW)
+
+Nine emails between a vendor and its customer, from the first proposal to the e-signature notice, laid out as a timeline: six price proposals in the table, a security review that held up a longer term, and the signed order form. The summary put NRR at 122.5%, with 20 more seats and SSO included.
+
+```text
+Build the renewal timeline for Globex from the email thread I exported to globex-renewal-emails.txt. Our company is Acme Analytics.
+```
+
+Made from [globex-renewal-emails.txt, a fictional email thread](examples/renewal-timeline/globex-renewal-emails.txt) with Claude Code (Opus 5.5), in about 2 minutes. [Open the board](https://whimsical.com/HAUkc8duHeKJfVF1Hi5mAW)
+
+### A downsell still waiting for its paperwork, from CRM notes
+
+[![A renewal timeline for a downsell from 60 seats at $30,000 a year to 35 seats at $17,800, with a pricing table, a usage review phase, the negotiation, and a yellow warning card saying the order form was drafted but not sent, before the December 31 contract expiry](examples/renewal-timeline/northwind-crm-notes.png)](https://whimsical.com/7e1juxNZfe2TbpuFWrFYUU)
+
+A customer success manager's CRM notes on a shrinking account: usage down after a reorg, training, a quote, a competitor's free tier as the threat, and a smaller deal accepted. The board flags the order form that was drafted but never sent, and the summary puts NRR at 59.3% with the contract ending in 16 days.
+
+```text
+Build the renewal timeline for Northwind Freight from our CRM notes in northwind-crm-notes.txt. Our company is Acme Analytics.
+```
+
+Made from [northwind-crm-notes.txt, fictional CRM notes](examples/renewal-timeline/northwind-crm-notes.txt) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/7e1juxNZfe2TbpuFWrFYUU)
+
+### An agency retainer priced in hours, from a pasted thread
+
+[![A renewal timeline for a design retainer: a pricing table of hours a month, hourly price and monthly fee, from 40 hours at $8,000 to the agreed 45 hours at $8,800, then the agency's and the client's cards along a dated center line, the signed contract, the PO and the October 31 expiry](examples/renewal-timeline/harbor-retainer.png)](https://whimsical.com/Hb172hYXY3SiSjajYECJRs)
+
+A design agency's monthly retainer, pasted into the prompt as it is. The pricing table counts hours and monthly fees instead of seats, from the agency's first proposal to the client's 12-month counter with unused hours carried over, then the signed contract and the PO. NRR: 110%.
+
+```text
+Build the renewal timeline for Harbor Coffee from this thread. Our company is Brightline Studio. (the thread, pasted)
+```
+
+Made from [harbor-retainer-thread.txt, a fictional thread](examples/renewal-timeline/harbor-retainer-thread.txt) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/Hb172hYXY3SiSjajYECJRs)
+
+### A 22-step expansion, from an events.json
+
+[![A long renewal timeline in four phases, kickoff, security review, negotiation and close, with a pricing table of seven proposals from 320 seats at $180 to the agreed $168, and cards on both sides of a dated center line ending at the countersigned order form](examples/renewal-timeline/initech-events-json.png)](https://whimsical.com/4AKHpcir8T3gfAExBCjw8e)
+
+The skill's own example deal, given as an events.json: 22 steps over three months, from the kickoff through a security review and seven price proposals to the countersigned order form. The summary adds the usage numbers: 298 people on 250 paid seats, 94% of them active in the last 90 days.
+
+```text
+Make a renewal timeline from ./events.json
+```
+
+Made from [full-deal.example.json, the skill's fictional example](https://github.com/WhimsicalCode/skills/blob/main/skills/renewal-timeline/examples/full-deal.example.json) with Claude Code (Opus 5.5), in about 1 minute. [Open the board](https://whimsical.com/4AKHpcir8T3gfAExBCjw8e)
+
+<!-- End of the examples written by dev/examples.py. -->
+
 ## How it works
 
 ![How it works: email, CRM or a pasted thread, and optionally usage numbers, become events.json; build_board.py turns it into the Whimsical board, and the renewal summary is written from the same file](how-it-works/renewal-timeline.png)
@@ -177,26 +232,55 @@ talks to Whimsical and hands the results to the script.
 
 ## Questions
 
-**Does it work if our pricing isn't per seat?** Yes. Each offer needs a total; seats and a
-price per seat are optional. Tiered prices, flat fees, monthly retainers and project fees
-all fit, and the pricing table labels the amounts to match.
+### Does it work if our pricing isn't per seat?
 
-**Can it show a downsell or churn risk, not only an expansion?** Yes. The summary gives the
-change in revenue and NRR either way, and when the customer cuts seats it sets what they
-said next to the usage numbers, if you have them.
+Yes. Each offer needs a total; seats and a price per seat are optional. Tiered prices, flat
+fees, monthly retainers and project fees all fit, and the pricing table labels the amounts to
+match.
 
-**Does it change anything in our CRM or send emails?** No. It only reads your email and CRM.
-The one thing it writes is the Whimsical board.
+### Can it show a downsell or churn risk, not only an expansion?
 
-**Can several people work on the same renewal?** The board is a normal Whimsical board, so
-your team can comment on it and share it. Updates work best when they come from the same
-`renewals/<Customer>/` folder, since `events.json` there is what the next update builds on.
+Yes. The summary gives the change in revenue and NRR either way, and when the customer cuts
+seats it sets what they said next to the usage numbers, if you have them.
+
+### Does it change anything in our CRM or send emails?
+
+No. It only reads your email and CRM. The one thing it writes is the Whimsical board.
+
+### What if my agent can't reach our email or CRM?
+
+Paste the thread, or give it an export: an .eml or .mbox file, a PDF, or a CSV of CRM
+activities. The Northwind example above was made from a text export of CRM notes.
+
+### Do I need Whimsical connected?
+
+For the board, yes. Without it, the agent still reads the conversations, writes and checks
+`events.json` and gives you the summary; the board is one step away once you connect Whimsical,
+without reading the emails again.
+
+### Can I update the board as the renewal moves on?
+
+Yes. Name the board, with its link or "update the Initech renewal board", and the agent reads
+only what's new since the last event on it, adds those events, moves the expiry marker and
+redraws the pricing table if prices changed.
+
+### Does it guess usage numbers?
+
+No. If you have them, from an admin dashboard or a BI tool, the summary compares what's billed
+with what's used. Without them, it says usage wasn't checked.
+
+### Can several people work on the same renewal?
+
+The board is a normal Whimsical board, so your team can comment on it and share it. Updates
+work best when they come from the same `renewals/<Customer>/` folder, since `events.json` there
+is what the next update builds on.
 
 ## Status
 
 This is a new project, and most of it was written by coding agents. We've used it at
-Whimsical on real renewals, in Claude Code and on claude.ai, but it hasn't been tested much
-with other agents or tools. If something breaks, please
+Whimsical on real renewals, in Claude Code and on claude.ai. The examples above were made in
+Claude Code (Opus 5.5) from fictional emails, CRM notes and an `events.json`. It hasn't been
+tested much with other agents or tools. If something breaks, please
 [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 ## Privacy

@@ -5,6 +5,8 @@ description: Turn any list of tasks into a tech tree on a new Whimsical board, s
 
 # Tech Tree
 
+If you can't run Python, follow `references/without-scripts.md` instead.
+
 Turns a set of tasks into a tech tree on a new Whimsical board: each task one column after the
 last thing it needs, arrows from what it needs, similar tasks to do side by side in a dashed
 rectangle, the critical path in orange, and each card coloured by where it stands (done, in
