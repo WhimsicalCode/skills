@@ -7,6 +7,20 @@ sitemaps and wireframes. Each one is a
 standard [Agent Skills](https://agentskills.io) folder, so it works in Claude, Cursor,
 Codex, GitHub Copilot, Gemini CLI and other agents that read skills.
 
+## From code to a diagram in Claude Code or Codex
+
+Try the Acme Shop example in [Claude Code](docs/examples/architecture-diagram/acme-shop/#claude-code)
+or [Codex](docs/examples/architecture-diagram/acme-shop/#codex). Compare the
+[Terraform](docs/examples/architecture-diagram/acme-shop/infra/services.tf) with the
+[generated Whimsical board](https://whimsical.com/Qdz9P9mdKHpSZPRWMksiD3), then
+[update your board after a code change](docs/examples/architecture-diagram/acme-shop/#update-the-board-after-a-code-change).
+
+For a technical design doc, use [Architecture Diagram](docs/architecture-diagram.md) to show
+where services run, [Sequence Diagram](docs/sequence-diagram.md) to trace one request, or
+[Markdown Diagram](docs/markdown-diagram.md) to keep a diagram and its Mermaid source in Git.
+
+## Skills
+
 | Skill | What it does | Try |
 | --- | --- | --- |
 | [App Wireframe](docs/app-wireframe.md) | Turns any app into editable lo-fi wireframes: name an app to pull its screens from Mobbin, or bring your own screenshots. [See examples](https://whimsical.com/KwknAhfET9B3dit8BoWxmW) and [20 template boards](https://whimsical.com/templates/wireframes). | `Make wireframes of Airbnb` |
