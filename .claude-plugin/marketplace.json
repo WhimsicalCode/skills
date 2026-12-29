@@ -173,7 +173,7 @@
     },
     {
       "name": "sequence-diagram",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "description": "Turn your code, a test, a doc or a conversation into an editable sequence diagram in Whimsical: who talks to whom, in order, with replies, branches and loops.",
       "source": "./",
       "strict": false,

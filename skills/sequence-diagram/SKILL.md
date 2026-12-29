@@ -5,6 +5,8 @@ description: Draw a sequence diagram on a new Whimsical board, showing who talks
 
 # Sequence Diagram
 
+If you can't run Python, follow `references/without-scripts.md` instead.
+
 Draws a flow as a sequence diagram on a new Whimsical board: its participants side by side
 (people, apps, services, databases, queues, teams), and what they say to each other from top to
 bottom, with each answer dashed, and frames around what happens only sometimes, several times

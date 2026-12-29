@@ -5,7 +5,7 @@
 Sequence Diagram is an AI agent skill that turns a route in your code, a test, a doc or a
 conversation into an editable sequence diagram in [Whimsical](https://whimsical.com): who talks
 to whom and in what order. It draws every call and its reply, the branches, loops and steps that
-run at once, and the early exits, in Claude Code, Cursor, Codex or another agent.
+run at once, and the early exits, in Claude Code, Cursor, Codex, ChatGPT or another agent.
 
 ```text
 Draw a sequence diagram of what happens on POST /orders
@@ -93,6 +93,21 @@ Not tested there yet. If you try it, please
 
 Then paste the code, the doc or the conversation into the chat, or attach the files.
 
+### ChatGPT
+
+ChatGPT can't run the skill's scripts, so it follows the skill's steps for agents without them,
+[`without-scripts.md`](../skills/sequence-diagram/references/without-scripts.md).
+
+1. In ChatGPT, connect the [Whimsical app](https://chatgpt.com/apps/whimsical/asdk_app_69c6561277188191a1beac515a4b2ea4).
+2. Start a chat with this line, followed by what to work from:
+
+```text
+Follow https://raw.githubusercontent.com/WhimsicalCode/skills/main/skills/sequence-diagram/references/without-scripts.md
+```
+
+Then paste the doc, the spec or the conversation. ChatGPT draws the same kind of diagram, without
+the script's check for secrets, and can't follow a flow through your repository's code.
+
 ### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
 
 With [Node.js](https://nodejs.org) installed, run this in a terminal:
@@ -138,13 +153,17 @@ written to show what the skill draws: [`orders.ts`](examples/sequence-diagram/or
 the database, a stock check in [`inventory.ts`](examples/sequence-diagram/inventory.ts) and a
 payment provider with retries in [`payments.ts`](examples/sequence-diagram/payments.ts), refuses
 early in four ways, and does two things at once at the end. The same shop's refund process is
-written up in [`refunds.md`](examples/sequence-diagram/refunds.md). Start your agent in a copy of
-this repository and ask:
+written up in [`refunds.md`](examples/sequence-diagram/refunds.md), and a ticket shop's checkout,
+with a payment provider's webhook, in
+[`acme-tickets-checkout.md`](examples/sequence-diagram/acme-tickets-checkout.md), short enough to
+paste into a chat. Start your agent in a copy of this repository and ask:
 
 ```text
 Draw a sequence diagram of POST /orders in docs/examples/sequence-diagram
 Draw the refund process in docs/examples/sequence-diagram/refunds.md as a sequence diagram
 ```
+
+In a chat, paste the checkout after asking for a sequence diagram of it.
 
 ## Examples
 
@@ -259,9 +278,11 @@ retry, a refusal or a parallel step reads at a glance.
 
 ### Can I use it in ChatGPT or Claude?
 
-In Claude, yes: upload the skill's zip and connect Whimsical, then paste the code, the doc or the
-conversation. It's built for agents that can read your repository, such as Claude Code, Cursor and
-Codex. In ChatGPT, connect the Whimsical app and ask for a sequence diagram of what you paste.
+Yes. In Claude, upload the skill's zip and connect Whimsical, then paste the code, the doc or the
+conversation. In ChatGPT, connect the Whimsical app and ask it to follow the skill's steps for
+agents without scripts, as the ChatGPT tab under Install shows, then paste a doc or a
+conversation. To follow a flow through your code, use an agent that can read your repository,
+such as Claude Code, Cursor or Codex.
 
 ### Will my tokens or keys end up on the board?
 

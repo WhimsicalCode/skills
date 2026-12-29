@@ -1,4 +1,5 @@
 {
+  "sample": "acme-tickets-checkout.md",
   "examples": [
     {
       "id": "orders-route",
