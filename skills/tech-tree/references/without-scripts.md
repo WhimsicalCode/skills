@@ -1,7 +1,8 @@
 # Tech Tree without scripts
 
 This is the skill for an agent that can't run its script, such as ChatGPT or Claude without code
-execution: you write the tree in Mermaid yourself, and Whimsical lays it out. With Python, follow
+execution: you write the tree as a flowchart, Whimsical lays it out, and you turn its boxes into task
+cards. With Python, follow
 `SKILL.md` instead: its script lays the tree out like a metro map, with the fewest bends and
 crossings and groups in dashed rectangles, which this can't.
 
@@ -38,32 +39,28 @@ Then sort the tasks:
 
 ## 3. Write the tree
 
-Mermaid, left to right, one node per task, one arrow from each task to each task that needs it:
+A flowchart, left to right, with one node per task and one edge from each task to each task that
+needs it:
 
-```
-flowchart LR
-  t_lease["Sign the lease"]:::done
-  t_movers["Book the movers"]:::ready
-  t_boxes["Buy boxes"]:::ready
-  t_pack["Pack the kitchen"]:::waiting
-  t_move["Moving day"]:::waiting
-  t_lease --> t_movers
-  t_boxes --> t_pack
-  t_movers --> t_move
-  t_pack --> t_move
-  linkStyle 1,3 stroke:#fd7e14,stroke-width:3px
-  classDef done fill:#f1f3f5,stroke:#adb5bd,color:#868e96
-  classDef doing fill:#fff3bf,stroke:#fab005
-  classDef ready fill:#d3f9d8,stroke:#2f9e44
-  classDef waiting fill:#ffffff,stroke:#adb5bd
+```json
+{"direction": "left-right",
+ "nodes": [
+  {"id": "lease", "label": "Sign the lease", "color": "silver", "deco": "fill"},
+  {"id": "movers", "label": "Book the movers", "color": "green", "deco": "fill"},
+  {"id": "boxes", "label": "Buy boxes", "color": "green", "deco": "fill"},
+  {"id": "pack", "label": "Pack the kitchen"},
+  {"id": "move", "label": "Moving day"}],
+ "edges": [
+  {"from": "lease", "to": "movers"},
+  {"from": "boxes", "to": "pack", "color": "orange", "main": true},
+  {"from": "movers", "to": "move"},
+  {"from": "pack", "to": "move", "color": "orange", "main": true}]}
 ```
 
-- Ids: `t_` plus a short name (letters, digits, `_`). In text, write `#` as `#35;`, `&` as
-  `&amp;` and `"` as `#quot;`.
-- Each task gets one class: `done` (grey), `doing` (yellow), `ready` (green, start now) or
-  `waiting` (white).
-- `linkStyle <numbers> stroke:#fd7e14,stroke-width:3px` on the arrows along the critical path,
-  numbered from 0 in the order the arrows are written.
+- Each task's colour, with `"deco": "fill"`: `silver` done, `yellow` doing, `green` start now.
+  A waiting task has no colour: it's white.
+- The edges along the critical path get `"color": "orange", "main": true`.
+- Give no two tasks the same label: in step 4 you match each box to its task by its label.
 - Past about 60 tasks the tree gets hard to read: offer to draw one part (a project, a milestone)
   or only what isn't done.
 
@@ -73,18 +70,28 @@ With the Whimsical tools:
 
 1. Create a board titled `<list or project> tech tree` (`create_resource`,
    `resource_type: "board"`), in the user's private files unless they say where.
-2. Add the tree: `add_board_content` with the board's id, `type: "flowchart"` and
-   `data: {"mermaid": <the tree>}`. Note the `bounds` it returns.
-3. Add a key above it: `edit_board` with one operation, `{"op": "add", "type": "text", "text":
-   <the key>, "width": 600, "text_align": "left", "placement": {"relative_to": <the bounds>,
-   "direction": "above", "align": "start", "gap": 40}}`. The key: `**<Name>**, <n> tasks`, then
-   "Green: start now. Yellow: in progress. White: waiting. Grey: done. Orange arrows: the
-   critical path, the longest chain left."
-4. Check it: `fetch` the board with `image: true`. Every task should be on it, after what it
-   needs. If a call fails, `fetch` the board before trying again.
+2. Add the tree: `add_board_content` with the board's id, `type: "flowchart"` and the tree as
+   `data`. Whimsical lays it out, with as few crossings as it can. Its reply lists each box's
+   `id`, `text` and `bounds`, and the chart's `bounds`.
+3. Read the arrows: `fetch` the board with `select_kinds: ["conn"]`. Each arrow has its `id`,
+   `from_id`, `to_id`, `from_rel` and `to_rel`.
+4. Turn the boxes into task cards, all in one `edit_board` call, with these operations in order:
+   - for each box, `{"op": "add", "type": "task", "temp_id": "c_<box id>", "title": <its
+     text>, "color": <its task's colour, or "white">, "x", "y", "width", "height": <its bounds>}`;
+   - for each arrow, `{"op": "update", "id": <its id>, "from_id": "c_<from_id>", "to_id":
+     "c_<to_id>", "from_rel": <its from_rel>, "to_rel": <its to_rel>}`, so it keeps its route;
+   - for each box, `{"op": "delete", "id": <its id>}`;
+   - the key: `{"op": "add", "type": "text", "text": <the key>, "width": 600, "text_align":
+     "left", "placement": {"relative_to": <the chart's bounds>, "direction": "above", "align":
+     "start", "gap": 40}}`. The key: `**<Name>**, <n> tasks`, then "Green: start now. Yellow: in
+     progress. White: waiting. Grey: done. Orange arrows: the critical path, the longest chain
+     left."
+5. Check it: `fetch` the board with `image: true`. Every task should be a card, after what it
+   needs, with no box left. If a call fails, `fetch` the board before trying again.
 
 ## 5. Report
 
 Give the board's link, then in a few lines: how many tasks, how many you can start now, the
 critical path in a sentence, and the dependencies you inferred rather than read. Don't show the
-Mermaid unless the user asks for it. Don't use em-dashes.
+flowchart unless the user asks for it. Don't use em-dashes. End with one sentence saying that the
+full skill, in Claude Code or Claude with code execution, lays the tree out more cleanly.
