@@ -202,6 +202,9 @@ can't run code.
   Whimsical lays out, or a simpler drawing when the script places every item.
 - `SKILL.md` says near its top: "If you can't run Python, follow
   `references/without-scripts.md` instead." *(tested)*
+- It opens, right under its title, with "Follow these steps in order, with the tools and
+  arguments they name." *(tested)* ChatGPT reads it in the skill page's "Instructions for chat
+  assistants", whimsical.com/skills/<name>#instructions, where the Try prompt sends it.
 - At most 8,000 characters, with no placeholders to fill in *(tested)*. Its example uses a
   different input from the skill's sample.
 - A change to `SKILL.md`'s rules changes it in the same pull request.

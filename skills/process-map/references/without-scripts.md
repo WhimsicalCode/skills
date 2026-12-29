@@ -1,5 +1,7 @@
 # Process Map without scripts
 
+Follow these steps in order, with the tools and arguments they name.
+
 Turn a written process (an SOP, a Slack thread, an email chain, meeting notes or a description)
 into a swimlane process map on a new Whimsical board: a lane for each role, team or system, every
 step and decision in the lane that does it, the hand-offs between lanes, the waits, and every way

@@ -1,5 +1,7 @@
 # Org Chart without scripts
 
+Follow these steps in order, with the tools and arguments they name.
+
 This is the skill for an agent that can't run its script, such as ChatGPT or Claude without code
 execution: you write the chart in Mermaid yourself, and Whimsical lays it out. With Python, follow
 `SKILL.md` instead: its script stacks the people with no reports in columns, so big companies stay

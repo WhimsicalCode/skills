@@ -1,5 +1,7 @@
 # Tech Tree without scripts
 
+Follow these steps in order, with the tools and arguments they name.
+
 This is the skill for an agent that can't run its script, such as ChatGPT or Claude without code
 execution: you write the tree as a flowchart, Whimsical lays it out, and you turn its boxes into task
 cards. With Python, follow
@@ -71,13 +73,17 @@ With the Whimsical tools:
 1. Create a board titled `<list or project> tech tree` (`create_resource`,
    `resource_type: "board"`), in the user's private files unless they say where.
 2. Add the tree: `add_board_content` with the board's id, `type: "flowchart"` and the tree as
-   `data`. Whimsical lays it out, with as few crossings as it can. Its reply lists each box's
-   `id`, `text` and `bounds`, and the chart's `bounds`.
-3. Read the arrows: `fetch` the board with `select_kinds: ["conn"]`. Each arrow has its `id`,
-   `from_id`, `to_id`, `from_rel` and `to_rel`.
+   `data`. Whimsical lays it out, with as few crossings as it can: run `layout_flowchart` again
+   only if you move a box, and never after step 4, since it doesn't move task cards. Note the
+   chart's `bounds` in the reply.
+3. Read the boxes and arrows: `fetch` the board with `scope: <any box's id>`, `detail:
+   "detailed"` and `limit: 200`. Each box has its `id`, text, `x`, `y`, `width` and `height`;
+   each arrow its `id`, the two boxes it joins and where it attaches to each (`from_rel` and
+   `to_rel`, written `fromRel` and `toRel` in the text).
 4. Turn the boxes into task cards, all in one `edit_board` call, with these operations in order:
    - for each box, `{"op": "add", "type": "task", "temp_id": "c_<box id>", "title": <its
-     text>, "color": <its task's colour, or "white">, "x", "y", "width", "height": <its bounds>}`;
+     text>, "color": <its task's colour, or "white">, "x", "y", "width", "height": <the box's>}`,
+     never a position of your own;
    - for each arrow, `{"op": "update", "id": <its id>, "from_id": "c_<from_id>", "to_id":
      "c_<to_id>", "from_rel": <its from_rel>, "to_rel": <its to_rel>}`, so it keeps its route;
    - for each box, `{"op": "delete", "id": <its id>}`;
