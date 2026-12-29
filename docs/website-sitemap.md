@@ -259,9 +259,9 @@ sitemap's pages are drawn. To see what's counted in a section, ask for that sect
 
 This is a new project, written mostly by coding agents. The examples above were made in Claude Code
 (Opus 5.5), on sites from 1,075 to 95,068 pages, in one to three minutes. Without scripts,
-following `without-scripts.md` with only its web tool, Claude drew plausible.io's 172 pages as a
-mind map with its blog and tools grouped. Not tried much in other agents yet. If something
-breaks, please [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
+following `without-scripts.md` with only its web tool, Claude Code drew vuejs.org's 110 pages as
+a mind map, with its guide and API sections, in about a minute. Not tried much in other agents
+yet. If something breaks, please [open an issue](https://github.com/WhimsicalCode/skills/issues/new/choose).
 
 ## Questions
 
