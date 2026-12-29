@@ -119,4 +119,5 @@ Give the board's link, then in a few lines: the process and who takes part; how 
 decisions and hand-offs, and the usual path in a sentence; and the whole numbered list of what
 the source doesn't say, as questions to take back to the process's owner. Offer to write the
 process as a short numbered SOP in a Whimsical doc next to the board. Don't show the Mermaid
-unless the user asks for it. Don't use em-dashes.
+unless the user asks for it. Don't use em-dashes. End with one sentence saying that the full
+skill, in Claude Code or Claude with code execution, also checks the map against the source.
