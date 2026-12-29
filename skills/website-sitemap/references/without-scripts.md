@@ -1,5 +1,7 @@
 # Website Sitemap without scripts
 
+Follow these steps in order, with the tools and arguments they name.
+
 This is the skill for an agent that can't run its script, such as ChatGPT or Claude without code
 execution: you read the site's sitemap with your web tool and write the mind map yourself, and
 Whimsical lays it out. With Python, follow `SKILL.md` instead: its script reads every nested

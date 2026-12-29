@@ -329,6 +329,8 @@ def test_without_scripts_version(skill):
     text = (skill / "references" / "without-scripts.md").read_text()
     assert len(text) <= MAX_WITHOUT_SCRIPTS, \
         f"references/without-scripts.md is at most {MAX_WITHOUT_SCRIPTS} characters"
+    assert text.split("\n")[2] == "Follow these steps in order, with the tools and arguments they name.", \
+        "references/without-scripts.md opens with the line to follow its steps as written"
     assert "references/without-scripts.md" in (skill / "SKILL.md").read_text(), \
         "SKILL.md says to follow references/without-scripts.md when the agent can't run Python"
     data = EXAMPLES.load(skill.name, ROOT) or {}
