@@ -1,0 +1,26 @@
+Acme Analytics (the vendor) and its customer Initech, both fictional. Current contract: 80 seats at $500 a year
+($40,000), ending 31 January 2027.
+
+3 Nov 2026, Priya Shah (Acme Analytics) to Marco Diaz (Head of Operations, Initech):
+Your contract ends on 31 January. 92 of your people use Acme on 80 seats, so we'd propose 100 seats at $520 a
+year, $52,000.
+
+10 Nov 2026, Marco Diaz to Priya Shah:
+100 seats works, but $520 is over our budget. Could you do $460 a seat on a two-year term?
+
+17 Nov 2026, Priya Shah to Marco Diaz:
+Two years works for us. We can do $480 a seat, $48,000 a year, with the price fixed for both years.
+
+24 Nov 2026, Marco Diaz to Priya Shah, cc Jen Okafor (Procurement, Initech):
+Agreed: 100 seats at $480 for two years. Jen will send our vendor security questionnaire; we can't sign until
+it's approved.
+
+1 Dec 2026, Jen Okafor to Priya Shah:
+Questionnaire attached, 40 questions. Please return it by 12 December.
+
+9 Dec 2026, Priya Shah to Jen Okafor:
+Questionnaire done and our SOC 2 report attached. The order form for 100 seats at $480 a year, two years, is
+attached too.
+
+16 Dec 2026, Jen Okafor to Priya Shah:
+Security review approved, and the order form is signed. Our PO number follows in the first week of January.

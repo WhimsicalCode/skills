@@ -5,6 +5,8 @@ description: Build or update a timeline of a B2B customer, client or contract re
 
 # Renewal Timeline
 
+If you can't run Python, follow `references/without-scripts.md` instead.
+
 Turns a customer's renewal conversation history into a visual timeline on a Whimsical board and writes a renewal summary alongside it.
 
 Always deliver both parts: the timeline (created or updated) and the write-up.
