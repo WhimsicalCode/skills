@@ -4,7 +4,7 @@
 
 Renewal Timeline is an AI agent skill that turns the emails and CRM notes behind a customer or
 contract renewal into a timeline in [Whimsical](https://whimsical.com), with a renewal summary, in
-Claude Code, claude.ai, Cursor or another agent.
+Claude Code, claude.ai, ChatGPT, Cursor or another agent.
 
 ```text
 Build the renewal timeline for Initech
@@ -115,6 +115,21 @@ If you already had Whimsical configured, you'll see it twice in `/mcp`; disable 
    click **Add**, then **Upload skill**, drop the zip and click **Upload**.
 3. Still in **Customize**, under **Connectors**, add Whimsical, and the connector for your
    email or CRM.
+
+### ChatGPT
+
+ChatGPT can't run the skill's scripts, so it follows the skill's steps for agents without them,
+[`without-scripts.md`](../skills/renewal-timeline/references/without-scripts.md).
+
+1. In ChatGPT, connect the [Whimsical app](https://chatgpt.com/apps/whimsical/asdk_app_69c6561277188191a1beac515a4b2ea4).
+2. Start a chat with this line, followed by what to work from:
+
+```text
+Follow https://raw.githubusercontent.com/WhimsicalCode/skills/main/skills/renewal-timeline/references/without-scripts.md
+```
+
+Then paste the renewal thread or the CRM notes, or attach an export. ChatGPT draws a new board
+with the same layout and writes the summary, but doesn't update an earlier board.
 
 ### Other agents (Cursor, Codex, GitHub Copilot, Gemini CLI and more)
 
@@ -269,11 +284,12 @@ redraws the pricing table if prices changed.
 No. If you have them, from an admin dashboard or a BI tool, the summary compares what's billed
 with what's used. Without them, it says usage wasn't checked.
 
-### Can several people work on the same renewal?
+### Can I use Renewal Timeline in ChatGPT or Claude?
 
-The board is a normal Whimsical board, so your team can comment on it and share it. Updates
-work best when they come from the same `renewals/<Customer>/` folder, since `events.json` there
-is what the next update builds on.
+Yes. In Claude, upload the skill's zip and connect Whimsical and your email or CRM. In ChatGPT,
+connect the Whimsical app and ask it to follow the skill's steps for agents without scripts, as
+the ChatGPT tab under Install shows, then paste the thread: it draws the same timeline and
+summary on a new board, but can't update an earlier one.
 
 ## Status
 
